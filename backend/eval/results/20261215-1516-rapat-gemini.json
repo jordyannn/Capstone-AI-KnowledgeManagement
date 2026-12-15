@@ -1,0 +1,223 @@
+{
+  "summary": {
+    "label": "rapat-gemini",
+    "model": "gemini",
+    "answered_by_requested": 11,
+    "n": 11,
+    "retrieval_n": 11,
+    "top1": 10,
+    "top3": 11,
+    "top6": 11,
+    "mrr": 0.955,
+    "pass": 11,
+    "answer_pass": 11,
+    "answer_n": 11,
+    "false_escalate": 0,
+    "missed_escalate": 0,
+    "strict_pass": 10,
+    "fact_citation_ok": 10,
+    "fact_citation_n": 11,
+    "seconds_median": 1.2,
+    "seconds_max": 2.1
+  },
+  "rows": [
+    {
+      "id": "rapat-01",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 0.6,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Batas KRS untuk semester genap 2026-2 adalah 12 Februari 2027 [1].",
+      "cited": [
+        "Jadwal registrasi, perwalian, dan KRS ta hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-02",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.3,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Flexible Study (FS) Week atau flexible week pada semester ganjil 2026/2027 ditandai pada pekan 21 - 26 Desember 2026, yaitu di antara minggu kuliah ke-14 dan minggu ke-15 [1]. Tanggal ini dibaca dari kolom minggu pada kalender, bukan dari agenda tertulis, sehingga perlu dikonfirmasi ke program studi [1]. Sementara itu, kalender tersebut belum memuat FS Week untuk semester genap 2026/2027 [1].",
+      "cited": [
+        "Flexible Study (FS) Week atau flexible w hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-03",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 0.8,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Flexible Study (FS) Week atau flexible week pada semester ganjil 2026/2027 adalah pada pekan 21 - 26 Desember 2026, yaitu di antara minggu kuliah ke-14 dan minggu ke-15 [2].",
+      "cited": [
+        "Flexible Study (FS) Week atau flexible w hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-04",
+      "topic": "kppm",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.3,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Alur pelaksanaan Kerja Praktek (KP/KPPM) S1 Sistem Informasi Kampus Jakarta untuk semester ganjil 2026/2027 adalah sebagai berikut [1]:\n1. Buat surat pengantar magang/KP melalui TOSS (toss.telkomuniversity.ac.id). Surat ditujukan ke bagian HR/SDM/pimpinan, bukan ke posisi magang yang dilamar [1].\n2. Kirim surat pengantar ke perusahaan [1].\n3. Tunggu konfirmasi diterima atau ditolak melalui email, ",
+      "cited": [
+        "Alur Kerja Praktek (KP/KPPM) S1 Sistem I hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": true
+    },
+    {
+      "id": "rapat-05",
+      "topic": "kppm",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 2.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Link TOSS untuk membuat surat pengantar adalah toss.telkomuniversity.ac.id [1].",
+      "cited": [
+        "Dokumen dan link penting Kerja Praktek ( hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-06",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.9,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Daftar mata kuliah semester 3 S1 Sistem Informasi Kampus Jakarta (Kurikulum 2024) dengan total 20 SKS adalah sebagai berikut [1]:\n1. Analisis dan Perancangan Sistem Informasi (3 SKS) [1]\n2. Etika Profesi, Regulasi Teknologi Informasi dan Properti Intelektual (2 SKS) [1]\n3. Pemodelan Proses Bisnis (3 SKS) [1]\n4. Pengembangan Aplikasi Website (3 SKS) [1]\n5. Perancangan Interaksi (3 SKS) [1]\n6. Siste",
+      "cited": [
+        "Daftar mata kuliah semester 3 S1 Sistem  hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-07",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Berdasarkan Kurikulum 2024, daftar mata kuliah semester 6 untuk mahasiswa Program Studi S1 Sistem Informasi Kampus Jakarta dengan total 19 SKS adalah sebagai berikut [1]:\n1. Bahasa Indonesia (2 SKS) [1]\n2. Bahasa Inggris II (3 SKS) [1]\n3. Kecerdasan Artifisial dan Penerapannya (3 SKS) [1]\n4. Kerja Praktek dan Pengabdian Masyarakat (2 SKS) [1]\n5. Tata Kelola dan Manajemen Teknologi Informasi (3 SKS",
+      "cited": [
+        "Daftar mata kuliah semester 6 S1 Sistem  hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-08",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Mata kuliah pilihan prodi (MK pilihan, peminatan) S1 Sistem Informasi Kampus Jakarta, Kurikulum 2024, masing-masing 3 SKS adalah sebagai berikut [1]:\n1. Arsitektur dan Pengembangan Backend [1]\n2. Pengembangan UI Lanjut [1]\n3. Penambangan Data Lanjut [1]\n4. Pengantar Deep Learning [1]\n5. Implementasi Arsitektur Enterprise [1]\n6. Manajemen Layanan Teknologi Informasi [1]\n7. Teknologi Terbaru Sistem ",
+      "cited": [
+        "Daftar mata kuliah pilihan prodi (pemina hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-09",
+      "topic": "ta",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Berdasarkan Buku Panduan Tugas Akhir FRI 2024, syarat skor EPrT untuk mengikuti sidang Tugas Akhir bagi mahasiswa program sarjana (S1) reguler adalah skor EPrT ≥ 450 yang masih berlaku, dan khusus untuk kelas internasional skor EPrT ≥ 500 [1].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 16"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-10",
+      "topic": "lab",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Laboratorium SAGE (Software and IT Governance Engineering) S1 Sistem Informasi mengerjakan tiga bidang:\n1. Software dan sistem informasi: analisis kebutuhan, rekayasa perangkat lunak, basis data, dan dashboard [1].\n2. ERP dan integrasi proses bisnis: pemodelan proses, implementasi ERP, dan integrasi sistem [1].\n3. Framework dan tata kelola TI: IT governance, manajemen risiko, audit, dan keamanan i",
+      "cited": [
+        "Laboratorium SAGE (Software and IT Gover hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-11",
+      "topic": "lab",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.4,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Jika tertarik dengan *machine learning*, mahasiswa Program Studi S1 Sistem Informasi Telkom University Jakarta cocok bergabung dengan Laboratorium DELTA (Data Exploration, Learning and Translational Analytics) karena laboratorium ini berfokus di bidang *data science* dan *analytics*, dengan bidang yang dipelajari meliputi *machine learning* dan AI (termasuk *deep learning* dan NLP) [1].",
+      "cited": [
+        "Laboratorium DELTA (Data Exploration, Le hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    }
+  ]
+}
