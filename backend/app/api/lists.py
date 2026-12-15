@@ -50,10 +50,17 @@ def _words(text: str) -> set[str]:
     return {w for w in re.findall(r"\w+", text.lower()) if len(w) > 2 and not w.isdigit()}
 
 
-def source_lists(text: str) -> list[tuple[str, list[tuple[str, str]]]]:
-    """Daftar di teks dokumen: (kalimat pengantar, [(label, isi butir), ...]).
+def source_lists(text: str) -> list[tuple[str, list[tuple[str, str]], bool]]:
+    """Daftar di teks dokumen: (kalimat pengantar, [(label, isi butir), ...], utuh).
 
-    Daftar yang terpotong di akhir potongan dokumen kehilangan butir terakhirnya (bisa jadi belum utuh).
+    Daftar yang sampai di ujung potongan dokumen dianggap utuh bila butir terakhirnya diakhiri titik atau
+    titik koma. Kalau tidak, butir terakhir dibuang (bisa jadi terpotong) dan daftar ditandai tidak utuh.
+    Sejak dokumen dipotong per judul bagian (15 Des), daftar memang sering berada di ujung potongan.
+
+    Paragraf biasa sesudah daftar tidak ikut masuk ke butir terakhir: butir terakhir dipotong di baris
+    pertama yang diawali huruf kapital sesudah kalimat yang ditutup titik. Hanya butir terakhir, karena
+    butir di tengah daftar memang bisa terdiri dari beberapa kalimat; dan tidak untuk ayat "(1)", "(2)",
+    karena satu ayat sering berisi beberapa kalimat.
     """
     lines = text.splitlines()
     found = []
@@ -65,6 +72,7 @@ def source_lists(text: str) -> list[tuple[str, list[tuple[str, str]]]]:
             continue
         intro = " ".join(lines[max(0, i - 2):i])
         items: list[list[str]] = []
+        paragraph_at: int | None = None  # posisi kemungkinan paragraf baru di butir terakhir
         nested: tuple[str, str] | None = None
         ended = False
         while i < len(lines):
@@ -74,7 +82,7 @@ def source_lists(text: str) -> list[tuple[str, list[tuple[str, str]]]]:
                     ended = True
                     break
                 items.append([m.label, m.text.strip()])
-                nested = None
+                nested = paragraph_at = None
             elif _STOP.match(lines[i]):
                 ended = True
                 break
@@ -85,12 +93,18 @@ def source_lists(text: str) -> list[tuple[str, list[tuple[str, str]]]]:
                 ended = True
                 break
             else:
+                if paragraph_at is None and items[-1][1].rstrip().endswith(".") and lines[i].lstrip()[:1].isupper():
+                    paragraph_at = len(items[-1][1])
                 items[-1][1] += " " + lines[i].strip()
             i += 1
-        if not ended:
+        if paragraph_at is not None and start.style != ("()", "angka"):
+            items[-1][1] = items[-1][1][:paragraph_at]
+            ended = True
+        complete = ended or bool(items and re.search(r"[.;]\s*$", items[-1][1]))
+        if not complete:
             items = items[:-1]
         if len(items) >= 2:
-            found.append((intro, [(label, re.sub(r"\s+", " ", t).strip()) for label, t in items]))
+            found.append((intro, [(label, re.sub(r"\s+", " ", t).strip()) for label, t in items], complete))
     return found
 
 
@@ -112,8 +126,9 @@ def complete_lists(question: str, answer: str, hits: list[dict]) -> str:
     first, last, items = found
     answer_words = set().union(*(_words(t) for t in items))
     for number, hit in enumerate(hits, start=1):
-        for intro, src in source_lists(hit["text"]):
-            if not any(n in intro.lower() for n in nouns):
+        for intro, src, complete in source_lists(hit["text"]):
+            # Daftar yang mungkin terpotong tidak dipakai: menggantinya bisa menghilangkan butir terakhir.
+            if not complete or not any(n in intro.lower() for n in nouns):
                 continue
             src_words = set().union(*(_words(t) for _, t in src))
             # Tiap butir jawaban harus berasal dari daftar ini.

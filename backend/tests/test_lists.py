@@ -34,14 +34,24 @@ ONE = ("1. Peserta KPPM adalah mahasiswa aktif Program S1 yang sudah lulus mata 
 
 
 def test_daftar_dibaca_dari_teks_pdf_yang_terbungkus():
-    [(intro, items)] = source_lists(KPPM)
-    assert "persyaratan" in intro and len(items) == 4
+    [(intro, items, complete)] = source_lists(KPPM)
+    assert "persyaratan" in intro and len(items) == 4 and complete
     assert items[1][1].startswith("Durasi pelaksanaan KPPM") and items[1][1].endswith("(5 hari per minggu)")
 
 
 def test_butir_terakhir_yang_terpotong_dibuang():
-    [(_, items)] = source_lists(KPPM.split("Pengabdian Masyarakat pada registrasi")[0])
-    assert len(items) == 3
+    [(_, items, complete)] = source_lists(KPPM.split("Pengabdian Masyarakat pada registrasi")[0])
+    assert len(items) == 3 and not complete
+
+
+def test_daftar_di_ujung_potongan_tetap_utuh_bila_diakhiri_titik():
+    [(_, items, complete)] = source_lists(KPPM.split("III.2.")[0].rstrip())
+    assert len(items) == 4 and complete
+
+
+def test_daftar_yang_mungkin_terpotong_tidak_dipakai_melengkapi():
+    hits = [{"text": KPPM.split("Pengabdian Masyarakat pada registrasi")[0]}]
+    assert complete_lists("Apa syarat KPPM?", ONE, hits) == ONE
 
 
 def test_syarat_kppm_dilengkapi_dari_dokumen():
@@ -61,7 +71,7 @@ def test_butir_yang_dipecah_model_juga_dilengkapi():
 
 
 def test_jawaban_lengkap_tidak_diubah():
-    [(_, items)] = source_lists(KPPM)
+    [(_, items, _)] = source_lists(KPPM)
     full = "\n".join(f"{label}. {t} [2]" for label, t in items)
     assert complete_lists("Apa syarat KPPM?", full, HITS) == full
 
@@ -93,7 +103,7 @@ d) Tidak memiliki tunggakan BPP.
 
 
 def test_daftar_berhuruf_dengan_sub_butir_dan_ayat_berikutnya():
-    [(intro, items)] = source_lists(SIDANG)
+    [(intro, items, _)] = source_lists(SIDANG)
     assert "prasyarat" in intro and [label for label, _ in items] == ["a", "b", "c", "d"]
     assert items[0][1] == "Lulus seluruh mata kuliah minimal 140 SKS dengan IPK minimal 2,00;"
     assert "1) poin TAK minimal 60" in items[2][1] and "2) sudah divalidasi" in items[2][1]
@@ -109,3 +119,29 @@ def test_syarat_sidang_berhuruf_dilengkapi():
         "c. Memenuhi poin TAK sesuai ketentuan: 1) poin TAK minimal 60; 2) sudah divalidasi kemahasiswaan [1].",
         "d. Tidak memiliki tunggakan BPP [1].",
     ]
+
+
+def test_paragraf_sesudah_daftar_tidak_masuk_butir_terakhir():
+    text = (
+        "terbagi menjadi 4 jenis pembelajaran, yaitu:\n"
+        "a. Dalam program studi yang berbeda di dalam Universitas Telkom;\n"
+        "b. Pada unit-unit internal di lingkungan\n"
+        "Universitas Telkom;\n"
+        "c. Pada institusi/lembaga di luar Universitas.\n"
+        "Dari 4 (empat) jenis pembelajaran di luar program studi ini dibagi\n"
+        "menjadi dua tipe"
+    )
+    [(_, items, complete)] = source_lists(text)
+    assert [t for _, t in items][-1] == "Pada institusi/lembaga di luar Universitas."
+    assert "Universitas Telkom;" in items[1][1] and complete
+
+
+def test_ayat_boleh_berisi_beberapa_kalimat():
+    text = (
+        "Pasal 10 Kewajiban Lulus Ujian\n"
+        "(1) Mahasiswa wajib memiliki EPrT dengan skor minimal.\n"
+        "Pengecualian hanya diberikan apabila selang waktu antartes 30 hari.\n"
+        "(2) Persyaratan EPrT dapat digantikan dengan tes lain yang setara.\n"
+    )
+    [(_, items, _)] = source_lists(text)
+    assert len(items) == 2 and "Pengecualian" in items[0][1]
