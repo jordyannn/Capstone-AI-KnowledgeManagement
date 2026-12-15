@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "label": "lanjutan-gemini",
+    "model": "gemini",
+    "n": 10,
+    "pass_without_memory": 2,
+    "pass": 8,
+    "seconds_median": 1.2
+  },
+  "rows": [
+    {
+      "id": "lanjut-01",
+      "question": "kalau 3,00 atau kurang?",
+      "interpreted_as": "Berapa SKS maksimal yang boleh diambil jika IPS semester lalu 3,00 atau kurang?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Bagi mahasiswa jenjang sarjana dengan IPS $\\le 3,00$ pada semester sebelumnya, kuota beban belajar maksimum yang boleh diambil adalah 20 SKS [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "seconds": 1.1,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "lanjut-02",
+      "question": "kalau untuk mahasiswa magister?",
+      "interpreted_as": "Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00 untuk mahasiswa magister?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Untuk mahasiswa jenjang magister dengan Indeks Prestasi Semester (IPS) di atas 3,00, kuota beban belajar maksimum yang boleh diambil adalah 18 SKS [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "seconds": 1.3,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "lanjut-03",
+      "question": "terus kalau di semester antara?",
+      "interpreted_as": "Berapa SKS maksimal yang boleh diambil pada semester antara jika IPS semester lalu di atas 3,00?",
+      "pass_without_memory": true,
+      "pass": false,
+      "escalate": true,
+      "answer": "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi.",
+      "cited": [],
+      "seconds": 3.2,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "lanjut-04",
+      "question": "tetap harus bayar nggak?",
+      "interpreted_as": "Apakah pengajuan cuti akademik tetap harus membayar biaya kuliah?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Mahasiswa yang sedang melaksanakan cuti akademik tidak dikenakan kewajiban pembayaran BPP untuk semester yang bersangkutan, tetapi dikenakan kewajiban pembayaran biaya status sebesar 10% (sepuluh persen) dari BPP paket sesuai ketentuan yang berlaku bagi mahasiswa tersebut [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "seconds": 1.1,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "lanjut-05",
+      "question": "durasinya berapa lama?",
+      "interpreted_as": "Berapa lama durasi pelaksanaan Kerja Praktek dan Pengabdian Masyarakat (KPPM)?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Durasi pelaksanaan Kerja Praktek dan Pengabdian Masyarakat (KPPM) adalah selama 8 (delapan) minggu di luar jadwal perkuliahan, pada jam kerja penuh (8 jam per hari) dalam hari kerja penuh (5 hari per minggu) [1].",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "seconds": 1.0,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "lanjut-06",
+      "question": "pendaftarannya kapan?",
+      "interpreted_as": "Kapan pendaftaran Wisuda I Tahun Akademik 2026/2027 dilaksanakan?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Pendaftaran Wisuda Periode I Tahun Akademik 2026/2027 dilaksanakan pada tanggal 5 – 9 Oktober 2026 [2][4].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 6",
+        "Kalender Pendidikan Universitas Telkom 2 hal. 2"
+      ],
+      "seconds": 1.2,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "lanjut-07",
+      "question": "prasyaratnya apa?",
+      "interpreted_as": "Apa prasyarat untuk mengambil mata kuliah Tugas Akhir?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Prasyarat untuk mengambil mata kuliah Tugas Akhir bagi mahasiswa tingkat sarjana (S1) Fakultas Rekayasa Industri adalah sebagai berikut:\na) Sudah mengambil Mata Kuliah Penyusunan Proposal Ilmiah [2].\nb) Sudah lulus Mata Kuliah minimal 125 SKS [2].\nc) Sudah lulus seluruh Mata Kuliah Tingkat Pertama [2].\nd) Sudah lulus seluruh Mata Kuliah Praktikum [2].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 15"
+      ],
+      "seconds": 1.4,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "lanjut-08",
+      "question": "bikinnya di mana?",
+      "interpreted_as": "Di mana membuat SK Tugas Akhir?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Mahasiswa diwajibkan untuk membuat SK Tugas Akhir di iGracias [1].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 18"
+      ],
+      "seconds": 1.1,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "ganti-01",
+      "question": "Apa akreditasi prodi SI?",
+      "interpreted_as": null,
+      "pass_without_memory": false,
+      "pass": false,
+      "escalate": false,
+      "answer": "Program Studi S1 Sistem Informasi Universitas Telkom memiliki akreditasi A [2]. Selain itu, Prodi S1 Sistem Informasi memiliki akreditasi unggul di tingkat nasional dan pengakuan internasional [1]. Sementara itu, pada tahun 2023, prodi S1 Sistem Informasi Kampus Jakarta telah terakreditasi Baik dari Lam-Infokom [4].",
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 97",
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 79",
+        "Sejarah hal. 1"
+      ],
+      "seconds": 1.2,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    },
+    {
+      "id": "ganti-02",
+      "question": "cuaca Jakarta besok gimana?",
+      "interpreted_as": null,
+      "pass_without_memory": true,
+      "pass": true,
+      "escalate": true,
+      "answer": "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi.",
+      "cited": [],
+      "seconds": 1.4,
+      "llm_used": "Gemini (gemini-flash-lite-latest)"
+    }
+  ]
+}

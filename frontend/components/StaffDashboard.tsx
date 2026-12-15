@@ -20,6 +20,7 @@ type Stats = {
   support_ticket: number;
   first_reply_median_minutes: number | null;
   by_category: Record<string, number>;
+  by_topic: { code: string; label: string; questions: number; escalated: number }[];
   per_day: { date: string; questions: number; escalated: number }[];
 };
 
@@ -48,6 +49,7 @@ export default function StaffDashboard() {
 
   const max = Math.max(1, ...s.per_day.map((d) => d.questions));
   const minutes = s.first_reply_median_minutes;
+  const maxTopic = Math.max(1, ...s.by_topic.map((t) => t.questions));
 
   return (
     <section className="mt-6 space-y-4">
@@ -72,6 +74,35 @@ export default function StaffDashboard() {
           value={minutes === null ? "-" : minutes < 60 ? `${minutes} mnt` : `${(minutes / 60).toFixed(1)} jam`}
           note={`median · ${s.support_livechat} livechat, ${s.support_ticket} tiket`}
         />
+      </div>
+      <div className="rounded-lg border border-gray-200 bg-white p-4">
+        <h3 className="text-sm font-medium">Topik yang paling sering ditanyakan</h3>
+        <p className="mt-0.5 flex flex-wrap gap-x-4 text-xs text-gray-600">
+          <span><span aria-hidden className="mr-1 inline-block h-2 w-2 rounded-sm bg-gray-700" />terjawab</span>
+          <span><span aria-hidden className="mr-1 inline-block h-2 w-2 rounded-sm bg-red-500" />tidak terjawab (mahasiswa ditawari bantuan staf)</span>
+        </p>
+        {s.by_topic.length === 0 && <p className="mt-2 text-sm text-gray-500">Belum ada pertanyaan pada periode ini.</p>}
+        <ul className="mt-3 space-y-2">
+          {s.by_topic.map((t) => (
+            <li
+              key={t.code}
+              title={`${t.label}: ${t.questions} pertanyaan, ${t.escalated} tidak terjawab`}
+              className="grid grid-cols-[8rem_1fr_auto] items-center gap-3 text-xs sm:grid-cols-[12rem_1fr_auto]"
+            >
+              <span className="truncate text-gray-700">{t.label}</span>
+              <span className="flex h-3 gap-0.5">
+                {t.questions > t.escalated && <span className="rounded-r bg-gray-700" style={{ width: `${(100 * (t.questions - t.escalated)) / maxTopic}%` }} />}
+                {t.escalated > 0 && <span className="rounded-r bg-red-500" style={{ width: `${(100 * t.escalated) / maxTopic}%` }} />}
+              </span>
+              <span className="w-32 text-right tabular-nums text-gray-700">
+                {t.questions}{t.escalated > 0 && ` (${t.escalated} tak terjawab)`}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs text-gray-500">
+          Topik ditentukan dari kata kunci pertanyaan. Topik dengan banyak bagian merah menandakan dokumennya perlu dilengkapi.
+        </p>
       </div>
       <div className="grid gap-3 lg:grid-cols-2">
         <div className="rounded-lg border border-gray-200 bg-white p-4">

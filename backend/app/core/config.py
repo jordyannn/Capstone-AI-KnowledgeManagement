@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     ollama_keep_alive: str = "30m"
     chat_top_k: int = 4  # 4 potongan: akurasi sama dengan 6, waktu baca model turun (eval 10 Nov)
     chat_min_score: float = 0.80
+    # Memori percakapan: jumlah tanya-jawab terakhir yang dipakai memahami pertanyaan lanjutan (0 = mati).
+    chat_memory_turns: int = 3
+    # Cari sekali lagi dengan istilah lain sebelum mengeskalasi ke staf.
+    chat_retry_search: bool = True
 
     # Pilihan model (seperti proyek KP): lokal (Ollama) selalu ada dan menjadi bawaan. Model komersial
     # hanya muncul bila COMMERCIAL_LLM_ENABLED=true DAN API key penyedianya terisi. Pertanyaan yang

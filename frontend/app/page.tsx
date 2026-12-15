@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import AppShell, { isStaff } from "@/components/AppShell";
 import StaffDashboard from "@/components/StaffDashboard";
+import StudentHome from "@/components/StudentHome";
 import { fetchMe, User } from "@/lib/auth";
 
 export default function HomePage() {
@@ -24,12 +25,22 @@ export default function HomePage() {
   return (
     <AppShell user={user} active="home">
       <main className="flex-1 overflow-y-auto p-4 md:p-8">
-        <h1 className="text-xl font-semibold">Beranda</h1>
-        <p className="mt-2 text-sm text-gray-500">Anda masuk sebagai {user.role.name}.</p>
-        <Link href="/chat" className="mt-6 inline-block rounded bg-red-600 px-4 py-2 text-sm font-medium text-white">
-          Buka Chat Asisten
-        </Link>
-        {isStaff(user) && <StaffDashboard />}
+        {isStaff(user) ? (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 className="text-xl font-semibold">Beranda</h1>
+                <p className="mt-1 text-sm text-gray-500">Anda masuk sebagai {user.role.name}.</p>
+              </div>
+              <Link href="/admin" className="rounded bg-red-600 px-4 py-2 text-sm font-medium text-white">
+                Buka antrean bantuan
+              </Link>
+            </div>
+            <StaffDashboard />
+          </>
+        ) : (
+          <StudentHome user={user} />
+        )}
       </main>
     </AppShell>
   );

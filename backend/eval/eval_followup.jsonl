@@ -1,0 +1,10 @@
+{"id": "lanjut-01", "turns": ["Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00?", "kalau 3,00 atau kurang?"], "must": [["20"]], "sources": [{"title": "Pedoman Akademik", "pages": [20]}], "expect": "answer"}
+{"id": "lanjut-02", "turns": ["Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00?", "kalau untuk mahasiswa magister?"], "must": [["18"]], "sources": [{"title": "Pedoman Akademik", "pages": [20]}], "expect": "answer"}
+{"id": "lanjut-03", "turns": ["Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00?", "terus kalau di semester antara?"], "must": [["9"]], "sources": [{"title": "Pedoman Akademik", "pages": [20]}], "expect": "answer"}
+{"id": "lanjut-04", "turns": ["Bagaimana cara mengajukan cuti akademik?", "tetap harus bayar nggak?"], "must": [["10"]], "sources": [{"title": "Pedoman Akademik", "pages": [51]}], "expect": "answer"}
+{"id": "lanjut-05", "turns": ["Apa syarat mengambil Kerja Praktek dan Pengabdian Masyarakat (KPPM)?", "durasinya berapa lama?"], "must": [["8"], ["minggu"]], "sources": [{"title": "KPPM", "pages": [19]}], "expect": "answer"}
+{"id": "lanjut-06", "turns": ["Kapan Wisuda I tahun akademik 2026/2027 dilaksanakan?", "pendaftarannya kapan?"], "must": [["oktober"]], "sources": [{"title": "Kalender Pendidikan", "pages": [3, 6]}], "expect": "answer"}
+{"id": "lanjut-07", "turns": ["Berapa SKS mata kuliah Tugas Akhir?", "prasyaratnya apa?"], "must": [["proposal ilmiah"]], "sources": [{"title": "Panduan Tugas Akhir", "pages": [15]}], "expect": "answer"}
+{"id": "lanjut-08", "turns": ["Apa itu SK Tugas Akhir?", "bikinnya di mana?"], "must": [["igracias"]], "sources": [{"title": "Panduan Tugas Akhir", "pages": [18]}], "expect": "answer"}
+{"id": "ganti-01", "turns": ["Berapa poin TAK minimal untuk lulus program sarjana reguler?", "Apa akreditasi prodi SI?"], "must": [["baik sekali"]], "sources": [{"title": "FAQ", "pages": []}], "expect": "answer"}
+{"id": "ganti-02", "turns": ["Berapa poin TAK minimal untuk lulus program sarjana reguler?", "cuaca Jakarta besok gimana?"], "must": [], "sources": [], "expect": "escalate"}

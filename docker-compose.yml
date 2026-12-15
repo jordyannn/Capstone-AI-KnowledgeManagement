@@ -37,6 +37,9 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
       # Jumlah potongan dokumen yang dikirim ke model. Lebih sedikit = lebih cepat dibaca model.
       CHAT_TOP_K: ${CHAT_TOP_K:-4}
+      # Memori percakapan (jumlah tanya-jawab terakhir, 0 = mati) dan pencarian ulang sebelum eskalasi.
+      CHAT_MEMORY_TURNS: ${CHAT_MEMORY_TURNS:-3}
+      CHAT_RETRY_SEARCH: ${CHAT_RETRY_SEARCH:-true}
       # Pilihan model komersial (mati bawaannya). API key hanya dari .env, jangan di-commit.
       COMMERCIAL_LLM_ENABLED: ${COMMERCIAL_LLM_ENABLED:-false}
       GROQ_API_KEY: ${GROQ_API_KEY:-}

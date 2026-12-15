@@ -123,20 +123,21 @@ def test_chat_stream_hides_not_found_and_escalates(client, make_user, monkeypatc
     monkeypatch.setattr(chat_module.httpx, "post", fake_post([hit(1)], ""))
     monkeypatch.setattr(chat_module.httpx, "stream", lambda *a, **k: FakeStream(ollama_lines("TIDAK_", "DITEMUKAN")))
     events = parse_sse(client.post("/api/chat/stream", json={"question": "resep rendang?"}).text)
-    assert [e[0] for e in events] == ["done"]
-    assert events[0][1]["escalate"] is True
+    # Tidak ada token yang bocor. "status" = pemberitahuan pencarian ulang sebelum eskalasi.
+    assert [e[0] for e in events] == ["status", "done"]
+    assert events[-1][1]["escalate"] is True
 
 
-def test_chat_stream_low_score_escalates_without_llm(client, make_user, monkeypatch):
+def test_chat_stream_low_score_escalates_without_answering(client, make_user, monkeypatch):
     login(client, make_user)
     monkeypatch.setattr(chat_module.httpx, "post", fake_post([hit(1, score=0.5)], ""))
 
     def no_llm(*a, **k):
-        raise AssertionError("LLM tidak boleh dipanggil")
+        raise AssertionError("model tidak boleh menulis jawaban tanpa konteks")
 
     monkeypatch.setattr(chat_module.httpx, "stream", no_llm)
     events = parse_sse(client.post("/api/chat/stream", json={"question": "cuaca besok?"}).text)
-    assert len(events) == 1 and events[0][0] == "done" and events[0][1]["escalate"] is True
+    assert [e[0] for e in events] == ["status", "done"] and events[-1][1]["escalate"] is True
 
 
 def test_chat_503_when_retrieval_down(client, make_user, monkeypatch):

@@ -171,3 +171,7 @@ def test_choose_hanya_bisa_memindah_ke_lokal(monkeypatch):
     assert p.code == "groq" and note is None
     p, note = llm.choose("lokal", "jadwal wisuda?", [])
     assert p.code == "lokal"
+
+
+def test_simbol_latex_gemini_dinormalkan():
+    assert chat_module._normalize(r"IPS $\le$ 3,50 dan $>$ 3,50 [1]") == "IPS ≤ 3,50 dan > 3,50 [1]"

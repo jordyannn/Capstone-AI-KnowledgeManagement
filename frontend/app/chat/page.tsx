@@ -17,6 +17,8 @@ type Reply = {
   masked?: string[];
   llm_used?: string | null;
   llm_note?: string | null;
+  // Pertanyaan lanjutan yang sudah dilengkapi dari percakapan sebelumnya.
+  interpreted_as?: string | null;
 };
 type ModelOption = { code: string; label: string; model: string; local: boolean };
 
@@ -60,6 +62,7 @@ export default function ChatPage() {
   const [history, setHistory] = useState<ConversationSummary[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState<string | null>(null); // mis. "Mencari lagi dengan istilah lain..."
   // Indeks pesan asisten yang sedang dibuka form eskalasinya (F-10).
   const [escalating, setEscalating] = useState<number | null>(null);
   // Pilihan model (seperti proyek KP). Pemilih hanya tampil bila admin mengaktifkan model komersial.
@@ -129,6 +132,7 @@ export default function ChatPage() {
     setMessages((m) => [...m, { role: "user", text: question }, { role: "assistant", text: "" }]);
     setInput("");
     setBusy(true);
+    setStatus(null);
     const started = performance.now();
     try {
       // Server-Sent Events lewat fetch (EventSource tidak mendukung POST).
@@ -156,7 +160,9 @@ export default function ChatPage() {
           buffer = buffer.slice(cut + 2);
           const event = /^event: (.*)$/m.exec(block)?.[1];
           const data = JSON.parse(/^data: (.*)$/m.exec(block)?.[1] ?? "{}");
-          if (event === "token") {
+          if (event === "status") {
+            setStatus(data.text);
+          } else if (event === "token") {
             updateLast((m) => ({ ...m, text: m.text + data.text, firstMs: m.firstMs ?? performance.now() - started }));
           } else if (event === "done") {
             // Teks final dari server: sama dengan yang di-stream, atau pesan eskalasi.
@@ -174,6 +180,22 @@ export default function ChatPage() {
       loadHistory();
     }
   }
+
+  // Dari beranda: /chat#tanya=... langsung bertanya, /chat#percakapan=<id> membuka riwayat. Memakai hash,
+  // bukan query string, supaya isi pertanyaan tidak tercatat di log server. Hash dihapus dulu agar muat
+  // ulang halaman tidak mengirim pertanyaan yang sama dua kali.
+  useEffect(() => {
+    if (!user) return;
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const question = params.get("tanya");
+    const conversation = params.get("percakapan");
+    if (!question && !conversation) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    if (question) ask(question);
+    else if (conversation) openConversation(conversation);
+    // Hanya sekali, setelah sesi dipastikan ada.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -264,6 +286,9 @@ export default function ChatPage() {
           {messages.map((m, i) => (m.role === "assistant" && !m.text) ? null : (
             <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
               <div className={`max-w-[90%] break-words rounded-lg px-4 py-3 text-sm md:max-w-2xl ${m.role === "user" ? "bg-red-600 text-white" : "border border-gray-200 bg-white"}`}>
+                {m.reply?.interpreted_as && (
+                  <p className="mb-2 border-l-2 border-gray-300 pl-2 text-xs text-gray-500">Dipahami sebagai: {m.reply.interpreted_as}</p>
+                )}
                 <p className="whitespace-pre-wrap">{m.text}</p>
                 {m.reply && m.reply.sources.length > 0 && (
                   <div className="mt-3 border-t border-gray-100 pt-2">
@@ -308,7 +333,7 @@ export default function ChatPage() {
               </div>
             </div>
           ))}
-          {busy && !messages[messages.length - 1]?.text && <p className="text-sm text-gray-500">Asisten sedang mencari jawaban...</p>}
+          {busy && !messages[messages.length - 1]?.text && <p className="text-sm text-gray-500">{status ?? "Asisten sedang mencari jawaban..."}</p>}
           <div ref={bottom} />
         </div>
 

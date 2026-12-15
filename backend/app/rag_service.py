@@ -68,6 +68,14 @@ SYNONYMS = {
     "her registrasi": "registrasi ulang pembayaran BPP",
     "ukt": "BPP biaya penyelenggaraan pendidikan",
     "sidang ta": "sidang tugas akhir",
+    "skripsi": "tugas akhir",
+    "matkul": "mata kuliah kurikulum",
+    "kp": "kerja praktek KPPM pengabdian masyarakat",
+    "magang": "kerja praktek KPPM MBKM",
+    "dospem": "dosen pembimbing",
+    "doswal": "dosen wali",
+    "toefl": "EPrT skor bahasa Inggris",
+    "flexible week": "FS Flexible Study Week kalender akademik",
 }
 
 

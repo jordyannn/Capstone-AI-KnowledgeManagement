@@ -88,13 +88,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="run")
     ap.add_argument("--only", default="")
+    ap.add_argument("--set", default="eval_set.jsonl", help="file soal, mis. eval_rapat.jsonl (pertanyaan yang gagal 27 Nov)")
     ap.add_argument("--no-chat", action="store_true", help="hanya ukur retrieval")
     ap.add_argument("--model", default=None, help="kode model (lokal|groq|gemini|mistral|cloudflare); kosong = lokal")
     ap.add_argument("--sleep", type=float, default=0.0,
                     help="jeda antar pertanyaan (detik); untuk model cloud gratis yang dibatasi token/menit")
     args = ap.parse_args()
 
-    items = [json.loads(l) for l in (HERE / "eval_set.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    items = [json.loads(l) for l in (HERE / args.set).read_text(encoding="utf-8").splitlines() if l.strip()]
     if args.only:
         keep = set(args.only.split(","))
         items = [i for i in items if i["id"] in keep]
@@ -110,9 +111,9 @@ def main() -> None:
         if it["sources"]:
             row["rank"] = retrieval_rank(it["question"], it["sources"])
         if not args.no_chat:
-            t = time.time()
             if args.sleep and rows:
                 time.sleep(args.sleep)
+            t = time.time()  # setelah jeda: sebelum 13 Des jeda --sleep ikut terhitung sebagai waktu respons
             r = client.post(f"{API}/chat", json={"question": it["question"], "model": args.model})
             row["seconds"] = round(time.time() - t, 1)
             r.raise_for_status()

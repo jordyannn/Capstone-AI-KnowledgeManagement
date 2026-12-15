@@ -9,8 +9,9 @@ Setiap tanya-jawab disimpan sebagai riwayat (F-11): kirim `conversation_id` untu
 percakapan, atau kosongkan untuk memulai percakapan baru. Riwayat dibaca lewat
 GET /api/chat/conversations dan GET /api/chat/conversations/{id}.
 
-Belum ada: klasifikasi niat lengkap, livechat, PII masking. Keputusan eskalasi: tidak ada potongan
-yang cukup mirip, atau model menyatakan konteks tidak memuat jawabannya.
+Pertanyaan lanjutan dalam percakapan yang sama ditulis ulang dulu menjadi pertanyaan lengkap, dan pencarian
+diulang sekali dengan istilah lain sebelum dieskalasi (lihat app/contextualize.py). Keputusan eskalasi: setelah
+pencarian ulang pun tidak ada potongan yang cukup mirip, atau model menyatakan konteks tidak memuat jawabannya.
 """
 
 import json
@@ -18,6 +19,7 @@ import logging
 import re
 import uuid
 from collections.abc import Iterator
+from dataclasses import dataclass
 from datetime import datetime, timezone
 
 import httpx
@@ -30,6 +32,7 @@ from sqlalchemy.orm import Session
 from app import llm
 from app.api.citations import fix_citations
 from app.api.deps import get_current_user
+from app.contextualize import Turn, alternative_queries, needs_context, standalone
 from app.core.config import get_settings
 from app.core.pii import mask as mask_pii
 from app.core.db import get_db
@@ -48,7 +51,7 @@ Aturan:
 3. Pertahankan angka, tanggal, dan syarat persis seperti di konteks, termasuk pengecualiannya.
 4. Jika konteks tidak memuat jawaban, atau pertanyaan di luar urusan administratif akademik, jawab tepat satu kata: {NOT_FOUND}
 5. Jika aturan di konteks berbeda per jenjang (diploma, sarjana, magister, doktor, ekstensi, PJJ), jawab untuk mahasiswa sarjana (S1) reguler kecuali pertanyaan menyebut jenjang lain, dan sebutkan jenjangnya. Jangan menggabungkan aturan dari jenjang yang berbeda.
-6. Jawab dalam Bahasa Indonesia yang jelas dan ringkas, dengan kalimat lengkap."""
+6. Jawab dalam Bahasa Indonesia yang jelas dan ringkas, dengan kalimat lengkap. Jangan hanya menjawab "ada", "ya", atau angka: sebutkan isinya, termasuk alamat tautan bila ditanya."""
 
 NO_CONTEXT_ANSWER = "Maaf, informasi tersebut belum ditemukan di dokumen yang tersedia. Anda dapat menghubungi staf program studi."
 NOT_FOUND_ANSWER = "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi."
@@ -84,6 +87,9 @@ class ChatResponse(BaseModel):
     # llm_note terisi bila berbeda dari pilihan pengguna (mis. pertanyaan sensitif dipaksa ke lokal).
     llm_used: str | None = None
     llm_note: str | None = None
+    # Terisi bila pertanyaan lanjutan ditulis ulang memakai percakapan sebelumnya. Ditampilkan di UI supaya
+    # mahasiswa bisa melihat kalau sistem salah menangkap maksudnya.
+    interpreted_as: str | None = None
 
 
 class ModelOption(BaseModel):
@@ -192,10 +198,15 @@ def _provider_fields(provider: llm.Provider, note: str | None) -> dict:
     return {"llm_used": llm.label(provider), "llm_note": note}
 
 
+_LATEX = {r"\le": "≤", r"\leq": "≤", r"\ge": "≥", r"\geq": "≥"}
+
+
 def _normalize(answer: str) -> str:
     """Seragamkan keluaran antar model. gpt-oss (Groq) menulis sitasi sebagai 【4】 atau 【4†sumber】 dan
     memakai **tebal** Markdown, sedangkan UI menampilkan teks polos dan pemeriksa sitasi mencari [4]."""
     answer = re.sub(r"\s*【(\d+)(?:†[^】]*)?】", r" [\1]", answer)
+    # Gemini menulis simbol perbandingan sebagai LaTeX ("$\\le$ 3,50").
+    answer = re.sub(r"\$\s*(\\leq?|\\geq?|[<>])\s*\$", lambda m: _LATEX.get(m.group(1), m.group(1)), answer)
     return answer.replace("**", "")
 
 
@@ -228,16 +239,78 @@ def _finalize(answer: str, hits: list[dict]) -> ChatResponse:
     return ChatResponse(answer=answer, sources=sources, escalate=False)
 
 
-@router.post("", response_model=ChatResponse)
-def chat(body: ChatRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> ChatResponse:
+@dataclass
+class _Turn:
+    """Satu pertanyaan yang siap dijawab, dipakai endpoint biasa maupun streaming."""
+
+    conv: Conversation
+    question: str  # sudah berdiri sendiri; inilah yang dicari dan dijawab
+    masked: list[str]
+    provider: llm.Provider
+    note: str | None
+    interpreted_as: str | None
+
+    def complete(self, resp: ChatResponse) -> ChatResponse:
+        return resp.model_copy(update={"masked": self.masked, "interpreted_as": self.interpreted_as})
+
+
+def _history(conv: Conversation) -> list[Turn]:
+    """Beberapa tanya-jawab terakhir. Teksnya sudah tersamar karena disimpan setelah PII masking."""
+    turns: list[Turn] = []
+    for m in conv.messages:
+        if m.sender == SENDER_STUDENT:
+            turns.append(Turn(m.content, ""))
+        elif turns and not m.escalated:
+            turns[-1] = Turn(turns[-1].question, m.content)
+    return turns[-get_settings().chat_memory_turns:] if get_settings().chat_memory_turns > 0 else []
+
+
+def _begin(db: Session, user: User, body: ChatRequest) -> _Turn:
     # Data pribadi (NIM, telepon, surel, ...) disamarkan sebelum disimpan, dicari, dan dikirim ke model (F-14).
     question, masked = mask_pii(body.question.strip())
-    # Pertanyaan yang memuat data pribadi/sensitif selalu ke model lokal (lihat app/llm.py).
-    provider, note = llm.choose(body.model, body.question, masked)
+    turns = _history(_own_conversation(db, user, body.conversation_id)) if body.conversation_id else []
+    # Pertanyaan yang memuat data pribadi/sensitif selalu ke model lokal (lihat app/llm.py). Untuk pertanyaan
+    # lanjutan, giliran sebelumnya ikut dikirim saat penulisan ulang, jadi ikut diperiksa.
+    uses_history = bool(turns) and needs_context(question)
+    checked = " ".join([body.question] + ([t.question for t in turns] if uses_history else []))
+    provider, note = llm.choose(body.model, checked, masked or (["RIWAYAT"] if uses_history and _has_masked(turns) else []))
     conv = _open_conversation(db, user, body, question)
-    hits = _retrieve(question)
-    if (early := _no_context(hits)) is not None:
-        return _save_answer(db, conv, early.model_copy(update={"masked": masked}))
+    full = standalone(question, turns, provider) if uses_history else question
+    return _Turn(conv, full, masked, provider, note, full if full != question else None)
+
+
+def _has_masked(turns: list[Turn]) -> bool:
+    return any(re.search(r"\[(?:NOMOR_IDENTITAS|TELEPON|SUREL)\]", t.question) for t in turns)
+
+
+def _search_again(question: str, seen: list[dict], provider: llm.Provider) -> list[dict]:
+    """Pencarian kedua dengan istilah lain, setelah pencarian pertama tidak menghasilkan jawaban.
+
+    Hasil tiap kueri diambil bergiliran supaya satu kueri tidak memenuhi seluruh konteks. Potongan yang
+    sudah dibaca model tidak dikirim lagi. [] berarti tidak ada bahan baru: langsung eskalasi.
+    """
+    settings = get_settings()
+    if not settings.chat_retry_search:
+        return []
+    queries = alternative_queries(question, provider)
+    if not queries:
+        return []
+    results = [_retrieve(q) for q in queries]
+    if max((h["score"] for r in results for h in r), default=0) < settings.chat_min_score:
+        return []
+    key = lambda h: (h["document_id"], h["page_number"], h["chunk_index"])  # noqa: E731
+    taken = {key(h) for h in seen}
+    out: list[dict] = []
+    for rank in range(max(len(r) for r in results)):
+        for r in results:
+            if rank < len(r) and key(r[rank]) not in taken:
+                taken.add(key(r[rank]))
+                out.append(r[rank])
+    log.info("pencarian ulang: %s kueri, %s potongan baru", len(queries), len(out))
+    return out[: settings.chat_top_k]
+
+
+def _generate(question: str, hits: list[dict], provider: llm.Provider, note: str | None) -> ChatResponse:
     try:
         answer = llm.generate(provider, _messages(question, hits))
     except llm.LLMError as exc:
@@ -251,9 +324,17 @@ def chat(body: ChatRequest, user: User = Depends(get_current_user), db: Session 
             answer = llm.generate(provider, _messages(question, hits))
         except llm.LLMError as exc2:
             raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Model bahasa tidak dapat dihubungi.") from exc2
-    resp = _finalize(answer, hits).model_copy(update={"masked": masked, **_provider_fields(provider, note)})
-    return _save_answer(db, conv, resp)
+    return _finalize(answer, hits).model_copy(update=_provider_fields(provider, note))
 
+
+@router.post("", response_model=ChatResponse)
+def chat(body: ChatRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> ChatResponse:
+    turn = _begin(db, user, body)
+    hits = _retrieve(turn.question)
+    resp = _no_context(hits) or _generate(turn.question, hits, turn.provider, turn.note)
+    if resp.escalate and (more := _search_again(turn.question, hits, turn.provider)):
+        resp = _generate(turn.question, more, turn.provider, turn.note)
+    return _save_answer(db, turn.conv, turn.complete(resp))
 
 def _sse(event: str, data: dict) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
@@ -311,28 +392,47 @@ def _relay(question: str, hits: list[dict], provider: llm.Provider, note: str | 
 
 @router.post("/stream")
 def chat_stream(body: ChatRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> StreamingResponse:
-    question, masked = mask_pii(body.question.strip())  # F-14, lihat endpoint non-streaming
-    provider, note = llm.choose(body.model, body.question, masked)
-    conv = _open_conversation(db, user, body, question)
-    hits = _retrieve(question)  # galat retrieval tetap jadi HTTP 503 biasa, sebelum stream dimulai
-    early = _no_context(hits)
+    turn = _begin(db, user, body)
+    hits = _retrieve(turn.question)  # galat retrieval tetap jadi HTTP 503 biasa, sebelum stream dimulai
+
+    def first_pass() -> Iterator[str | ChatResponse]:
+        if (early := _no_context(hits)) is not None:
+            yield early
+        else:
+            yield from _stream_answer(turn.question, hits, turn.provider, turn.note)
 
     # Session `db` tetap dipakai di generator setelah dependency selesai: Session SQLAlchemy yang
     # sudah di-close dibuka ulang otomatis saat dipakai lagi.
     def events() -> Iterator[str]:
-        if early is not None:
-            yield _sse("done", _save_answer(db, conv, early.model_copy(update={"masked": masked})).model_dump(mode="json"))
-            return
-        for item in _stream_answer(question, hits, provider, note):
+        resp: ChatResponse | None = None
+        for item in first_pass():
             if isinstance(item, ChatResponse):
-                final = item.model_copy(update={"masked": masked})
-                yield _sse("done", _save_answer(db, conv, final).model_dump(mode="json"))
+                resp = item
             else:
                 yield item
+        if resp is None:  # event "error" sudah dikirim
+            return
+        if resp.escalate and get_settings().chat_retry_search:
+            # "TIDAK_DITEMUKAN" ditahan di _relay, jadi belum ada teks yang tampil dan aman mencoba lagi.
+            yield _sse("status", {"text": "Belum ketemu. Mencari lagi dengan istilah lain..."})
+            try:
+                more = _search_again(turn.question, hits, turn.provider)
+            except HTTPException:
+                more = []
+            if more:
+                second: ChatResponse | None = None
+                for item in _stream_answer(turn.question, more, turn.provider, turn.note):
+                    if isinstance(item, ChatResponse):
+                        second = item
+                    else:
+                        yield item
+                if second is None:
+                    return
+                resp = second
+        yield _sse("done", _save_answer(db, turn.conv, turn.complete(resp)).model_dump(mode="json"))
 
     # X-Accel-Buffering: Nginx meneruskan tiap event langsung, tidak ditahan di buffer.
     return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
-
 
 @router.get("/models", response_model=list[ModelOption])
 def list_models(user: User = Depends(get_current_user)) -> list[ModelOption]:
