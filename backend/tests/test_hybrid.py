@@ -54,3 +54,11 @@ def test_fuse_berselang_seling_tanpa_duplikat():
     b = [hit("b", score=0.0), hit("d", score=0.0)]
     out = fuse(v, b, k=4)
     assert [h.document_id for h in out] == ["a", "b", "d", "c"]
+
+
+def test_judul_bagian_di_awal_potongan_dikenali():
+    from app.retrieval.hybrid import leading_heading
+
+    assert leading_heading("16 \nIII.1.2 Syarat Mengikuti Sidang Tugas Akhir \nMerujuk pada ...").startswith("III.1.2 Syarat Mengikuti")
+    assert leading_heading("Pasal 56 Cuti Akademik\n(1) ...") == "Pasal 56 Cuti Akademik"
+    assert leading_heading("Mahasiswa wajib ... III.1.2 Syarat") == ""

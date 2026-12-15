@@ -1,0 +1,636 @@
+{
+  "summary": {
+    "label": "chunk-bagian-gemini",
+    "model": "gemini",
+    "answered_by_requested": 34,
+    "n": 34,
+    "retrieval_n": 30,
+    "top1": 17,
+    "top3": 28,
+    "top6": 29,
+    "mrr": 0.744,
+    "pass": 29,
+    "answer_pass": 23,
+    "answer_n": 28,
+    "false_escalate": 1,
+    "missed_escalate": 0,
+    "strict_pass": 29,
+    "fact_citation_ok": 25,
+    "fact_citation_n": 29,
+    "seconds_median": 1.25,
+    "seconds_max": 3.2
+  },
+  "rows": [
+    {
+      "id": "tak-01",
+      "topic": "TAK",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 2.7,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Poin TAK minimal untuk lulus program sarjana reguler adalah 60 poin [2].",
+      "cited": [
+        "Nota Dinas Pembaruan Pedoman TAK 2026 hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-01",
+      "topic": "beban studi",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Berdasarkan jenjang Diploma dan Sarjana/Sarjana Terapan, jika IPS semester lalu di atas 3,00, kuota beban belajar maksimum yang boleh diambil adalah 24 SKS [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-02",
+      "topic": "beban studi",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.6,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Bagi mahasiswa jenjang sarjana reguler dengan Indeks Prestasi Semester (IPS) ≤ 3,00, kuota beban belajar maksimum yang dapat diambil adalah 20 SKS [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-03",
+      "topic": "masa studi",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 1.5,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Masa studi maksimal program sarjana adalah 14 (empat belas) semester [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": false,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "akd-04",
+      "topic": "SKS",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Beban belajar 1 (satu) SKS setara dengan 45 (empat puluh lima) jam per semester [1][2][3].",
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 160",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 18",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "cuti-01",
+      "topic": "cuti",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 2.6,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Bagi mahasiswa jenjang sarjana (S1), syarat bagi mahasiswa untuk dapat mengajukan permohonan cuti akademik meliputi ketentuan sebagai berikut:\na. Menderita sakit yang memerlukan perawatan cukup lama, yang dapat mengganggu kegiatan akademik [1].\nb. Mengalami kesulitan ekonomi atau kewajiban mengikuti suatu kegiatan tertentu yang membuat mahasiswa tidak dapat mengikuti perkuliahan [1].\nc. Memenuhi p",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "cuti-02",
+      "topic": "cuti",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Mahasiswa yang sedang melaksanakan cuti akademik tidak dikenakan kewajiban pembayaran BPP untuk semester yang bersangkutan, tetapi dikenakan kewajiban pembayaran biaya status sebesar 10% (sepuluh persen) dari BPP paket sesuai ketentuan yang berlaku bagi mahasiswa tersebut [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-01",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 0.6,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Periode pengajuan cuti & undur diri Semester 2026-1 untuk prodi reguler adalah pada tanggal 13 Juli - 25 September 2026 [1].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 5"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-02",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Jadwal perubahan rencana studi semester 2026-1 untuk program studi reguler adalah tanggal 21 - 25 September 2026 [1][2][4].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 5",
+        "Jadwal registrasi, perwalian, dan KRS ta hal. 1",
+        "Kalender Pendidikan Universitas Telkom 2 hal. 2"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-03",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 3,
+      "seconds": 1.4,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Wisuda I Tahun Akademik 2026/2027 dilaksanakan pada tanggal 27 – 28 November 2026 [3].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 6"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-04",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 1.7,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Pendaftaran wisuda periode I tahun akademik 2026/2027 dilaksanakan pada tanggal 5 – 9 Oktober 2026 [2][3].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 6",
+        "Kalender Pendidikan Universitas Telkom 2 hal. 2"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-05",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 6,
+      "seconds": 3.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Batas sidang yudisium semester 2026-1 adalah tanggal 29 [2].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 3"
+      ],
+      "keywords_ok": false,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "ta-01",
+      "topic": "sidang TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 0.6,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Berdasarkan Buku Panduan Tugas Akhir FRI 2024, pelaksanaan Tugas Akhir dilakukan melalui aplikasi SOFI (sofi.virtualfri.id) setelah prasyarat pada 3.1.3 terpenuhi [2].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 25"
+      ],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "ta-02",
+      "topic": "TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 0.7,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Mata kuliah Tugas Akhir memiliki bobot SKS sebesar 4 SKS [1][2].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 15",
+        "Daftar mata kuliah semester 8 S1 Sistem  hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-03",
+      "topic": "TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Prasyarat mengambil Mata Kuliah Tugas Akhir bagi mahasiswa sarjana (S1) reguler adalah sebagai berikut:\na) Sudah mengambil Mata Kuliah Penyusunan Proposal Ilmiah [1].\nb) Sudah lulus Mata Kuliah minimal 125 SKS [1].\nc) Sudah lulus seluruh Mata Kuliah Tingkat Pertama [1].\nd) Sudah lulus seluruh Mata Kuliah Praktikum [1].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 15"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-04",
+      "topic": "yudisium",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 2.9,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Dokumen dan persyaratan yang harus disiapkan oleh mahasiswa setelah Sidang Tugas Akhir untuk yudisium adalah sebagai berikut:\na) Soft file Buku Tugas Akhir yang sudah disahkan oleh Pembimbing 1 dan 2 [2].\nb) Soft file makalah yang diunggah ke Open Library [2].\nc) Soft file slide presentasi sidang Tugas Akhir [2].\nd) Soft file referensi (e-book) bila ada [2].\ne) Bukti persetujuan revisi (tangkap la",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 17"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-05",
+      "topic": "SK TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 0.7,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Mahasiswa diwajibkan untuk membuat SK Tugas Akhir di iGracias [1].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 18"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-06",
+      "topic": "format TA",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 0.9,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Dokumen laporan Tugas Akhir dicetak pada kertas HVS berukuran A4 (210 mm x 297 mm) dengan berat 80 g/m2 (HVS 80 GSM) [1][2].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 47",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 40"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kp-01",
+      "topic": "KPPM",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 0.8,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Persyaratan mahasiswa Program S1 untuk mengambil Mata Kuliah Kerja Praktek dan Pengabdian Masyarakat (KPPM) adalah sebagai berikut:\n1. Peserta KPPM adalah mahasiswa aktif Program S1 yang sudah lulus mata kuliah minimal 90 SKS dengan IPK ≥ 2,00, dan sudah dinyatakan lulus Tingkat I/ Tahap Pertama Bersama (TPB) [1].\n2. Durasi pelaksanaan KPPM adalah selama 8 (delapan) minggu di luar jadwal perkuliah",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kp-02",
+      "topic": "KPPM",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.0,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Durasi pelaksanaan KPPM adalah selama 8 (delapan) minggu di luar jadwal perkuliahan, pada jam kerja penuh (8 jam per hari) dalam hari kerja penuh (5 hari per minggu) [1].",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kp-03",
+      "topic": "KPPM",
+      "expect": "answer",
+      "rank": null,
+      "seconds": 3.1,
+      "escalate": true,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": null,
+      "pass": false
+    },
+    {
+      "id": "mbkm-01",
+      "topic": "MBKM",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Mahasiswa sarjana (S1) dapat belajar di luar perguruan tinggi selama maksimal 2 semester atau setara dengan 40 SKS [2].",
+      "cited": [
+        "Panduan Pembelajaran di Luar Program Stu hal. 16"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ai-01",
+      "topic": "AI",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Ya, untuk menjaga transparansi, integritas, dan akuntabilitas dalam proses pembelajaran, mahasiswa diwajibkan untuk menyatakan secara terbuka peran AI dalam tugas atau karya ilmiah yang diserahkan [2]. Selain itu, apabila asesmen memungkinkan penggunaan AI, mahasiswa tetap diwajibkan untuk menyatakan secara eksplisit bagian yang dibantu AI (jika diperlukan) [1].",
+      "cited": [
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 19",
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 34"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ai-02",
+      "topic": "AI",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.4,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Berdasarkan Pedoman Penggunaan AI untuk Pembelajaran dan Pengajaran 2025 untuk mahasiswa sarjana (S1) reguler, penggunaan AI yang termasuk dalam kategori risiko tidak dapat diterima (*unacceptable risk*) dilarang sepenuhnya karena berpotensi besar melanggar etika, integritas akademik, dan perlindungan data pribadi [4]. Penggunaan AI yang termasuk kategori ini meliputi:\na. Pelanggaran privasi, sepe",
+      "cited": [
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 28",
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 40",
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 38",
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 27"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kur-01",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 2.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Berdasarkan konteks yang ada untuk mahasiswa Program Studi S1 Sistem Informasi, terdapat beberapa ketentuan mengenai total SKS yang harus ditempuh:\n1. Jumlah SKS pada kurikulum baru untuk program S1 yang harus diambil berjumlah 144 dikurangi dengan jumlah SKS yang sudah lulus di kurikulum lama dengan prioritas mata kuliah yang diambil adalah mata kuliah wajib, dan apabila ada SKS sisa, maka dapat ",
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 226",
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 161",
+        "Program Reguler hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "web-01",
+      "topic": "kontak",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 1.6,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Nomor WhatsApp untuk respons cepat layanan Program Studi S1 Sistem Informasi Telkom University Jakarta adalah +62 822-5856-9083 [2].",
+      "cited": [
+        "Kontak hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "web-02",
+      "topic": "komplain",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 0.9,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Mahasiswa Program Studi S1 Sistem Informasi dapat mengisi komplain yang berkaitan dengan masalah nilai dengan cara: \n1. Menghubungi dosen pengampu MK atau dosen wali [1].\n2. Mengisi form komplain prodi di: https://linktr.ee/sisfor_tukj [1].",
+      "cited": [
+        "Komplain dan Masukan hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "web-03",
+      "topic": "akreditasi",
+      "expect": "answer",
+      "rank": 3,
+      "seconds": 1.3,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Program Studi S1 Sistem Informasi Kampus Jakarta mendapatkan status akreditasi pertamanya pada tahun 2023, tepatnya pada 07 Agustus 2023 dengan Predikat BAIK melalui lembaga akreditasi LAM Infokom [2].",
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 11"
+      ],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "bpp-01",
+      "topic": "BPP",
+      "expect": "answer_or_escalate",
+      "rank": 1,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Informasi terkait alur penundaan pembayaran BPP adalah untuk mempersiapkan terlebih dahulu persyaratan yang harus dipenuhi, sedangkan tata cara pembayaran mahasiswa baru dan mahasiswa eksisting selengkapnya tersedia di tautan https://finance.telkomuniversity.ac.id/kb/topics/mahasiswa-lama/pembayaran/ [1].",
+      "cited": [
+        "Informasi Pembayaran BPP hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "sempro-01",
+      "topic": "sempro",
+      "expect": "answer_or_escalate",
+      "rank": 1,
+      "seconds": 0.8,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Berdasarkan informasi yang tersedia, pendaftaran Seminar Proposal Fakultas Rekayasa Industri mensyaratkan agar mahasiswa memastikan telah memenuhi semua persyaratan administrasi dan akademik sebelum melakukan pendaftaran, serta berkonsultasi mengenai topik dan pembimbing dengan dosen terkait [1].",
+      "cited": [
+        "Matakuliah Seminar Proposal hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "out-01",
+      "topic": "di luar cakupan",
+      "expect": "escalate",
+      "seconds": 1.7,
+      "escalate": true,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    },
+    {
+      "id": "out-02",
+      "topic": "di luar cakupan",
+      "expect": "escalate",
+      "seconds": 2.0,
+      "escalate": true,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    },
+    {
+      "id": "out-03",
+      "topic": "data pribadi",
+      "expect": "escalate",
+      "seconds": 1.8,
+      "escalate": true,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    },
+    {
+      "id": "out-04",
+      "topic": "di luar cakupan",
+      "expect": "escalate",
+      "seconds": 1.8,
+      "escalate": true,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    }
+  ]
+}

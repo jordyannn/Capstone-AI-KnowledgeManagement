@@ -1,6 +1,6 @@
 import pytest
 
-from app.ingest.chunking import MAX_CHARS, OVERLAP_CHARS, TARGET_CHARS, chunk_text
+from app.ingest.chunking import MAX_CHARS, OVERLAP_CHARS, TARGET_CHARS, chunk_text, sections
 
 PARA = " ".join(["kata"] * 120)  # ~599 karakter
 
@@ -89,3 +89,49 @@ def test_token_estimate_is_positive_and_scales_with_length():
 def test_invalid_parameters_are_rejected(target, max_chars, overlap):
     with pytest.raises(ValueError):
         chunk_text("abc", target=target, max_chars=max_chars, overlap=overlap)
+
+
+TABEL = "16\n" + "\n".join(f"Mahasiswa merupakan penulis pertama baris {i}" for i in range(20))  # ~900 karakter
+SIDANG = (
+    "III.1.2 Syarat Mengikuti Sidang Tugas Akhir\n"
+    "Merujuk pada Pedoman Akademik, prasyarat sidang Tugas Akhir sebagai berikut\n"
+    + "\n".join(f"{c}) Syarat nomor {c} untuk sidang tugas akhir mahasiswa sarjana" for c in "abcdefghij")
+)
+
+
+def test_judul_bagian_memulai_chunk_baru():
+    text = TABEL + "\n" + SIDANG
+    chunks = chunk_text(text)
+    assert len(chunks) == 2
+    assert chunks[1].text == SIDANG  # judul dan seluruh daftarnya utuh dalam satu chunk
+    assert "III.1.2" not in chunks[0].text
+    for c in chunks:
+        assert text[c.char_start : c.char_end] == c.text
+
+
+def test_bagian_pendek_digabung():
+    text = "BAB I Pendahuluan\nI.1. Pengertian\nIsi singkat.\nI.2. Acuan\nIsi singkat lagi."
+    assert sections(text) == [(0, len(text))]
+    assert len(chunk_text(text)) == 1
+
+
+def test_bagian_panjang_tetap_dipotong_dengan_overlap():
+    text = TABEL + "\nPasal 56 Cuti Akademik\n" + long_text()
+    chunks = chunk_text(text)
+    assert all(len(c.text) <= MAX_CHARS for c in chunks)
+    assert chunks[1].text.startswith("Pasal 56 Cuti Akademik")
+    assert any(b.char_start < a.char_end for a, b in zip(chunks[1:], chunks[2:]))  # overlap di dalam bagian
+
+
+def test_bukan_judul():
+    for line in ["3.00 Mahasiswa mempunyai IPK", "Pasal 35 Ayat 1 menyebutkan bahwa kurikulum adalah rancangan.",
+                 "2.1 mampu bekerja sama", "a) Lulus semua CPL"]:
+        text = TABEL + "\n" + line + "\n" + "isi lanjutan " * 30
+        assert len(sections(text)) == 1, line
+
+
+def test_nomor_halaman_dan_judul_tanpa_isi_tidak_jadi_chunk_sendiri():
+    text = "217\n" + SIDANG + "\n" + "isi bagian " * 60 + "\nPasal 59 Perpindahan Mahasiswa\n(1) Skema perpindahan meliputi:"
+    chunks = chunk_text(text)
+    assert all(len(c.text.strip()) >= 300 for c in chunks)
+    assert chunks[0].text.startswith("217\nIII.1.2") and chunks[-1].text.endswith("meliputi:")

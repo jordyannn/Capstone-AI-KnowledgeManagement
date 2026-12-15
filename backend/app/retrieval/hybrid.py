@@ -54,6 +54,16 @@ def tokenize(text: str) -> list[str]:
 
 
 _DOTS = re.compile(r"\.{5,}")
+# Judul bagian di awal potongan (boleh didahului nomor halaman), mis. "III.1.2 Syarat Mengikuti Sidang Tugas Akhir".
+_LEADING_HEADING = re.compile(
+    r"^\s*(?:\d{1,3}\s*\n)?\s*((?:BAB\s+[IVX\d]+|[IVX]+\.\d+(?:\.\d+)*\.?|\d{1,2}\.\d{1,2}(?:\.\d{1,2})*\.?|Pasal\s+\d+)[^\n]{0,90})"
+)
+HEADING_WEIGHT = 2  # kata judul bagian dihitung tambahan 2x di BM25
+
+
+def leading_heading(text: str) -> str:
+    m = _LEADING_HEADING.match(text)
+    return m.group(1) if m else ""
 
 
 def is_toc(text: str) -> bool:
@@ -96,8 +106,11 @@ class BM25Index:
                 allowed_roles=meta.get("allowed_roles", ""),
                 text=text,
             )
-            # Judul ikut diindeks, sama seperti teks embedding.
-            tokens = tokenize(f"{hit.title} {text}")
+            # Judul dokumen ikut diindeks, sama seperti teks embedding. Judul bagian di awal potongan diberi
+            # bobot tambahan: setelah potongan dibagi per bagian (app/ingest/chunking.py), kata di judul itu
+            # paling tepat menggambarkan isi potongan. Diuji 15 Des pada 42 soal: tidak ada yang turun,
+            # "syarat sidang TA" peringkat 5 -> 4 dan Wisuda 3 -> 2 (MRR 0,787 -> 0,792).
+            tokens = tokenize(f"{hit.title} {text}") + tokenize(leading_heading(text)) * HEADING_WEIGHT
             tf = Counter(tokens)
             index.docs.append(_Doc(hit, tf, len(tokens)))
             index.df.update(tf.keys())
