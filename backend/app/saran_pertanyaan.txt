@@ -1,0 +1,73 @@
+# Pertanyaan contoh untuk saran di kotak tanya (lihat app/suggest.py).
+# Syarat masuk daftar: sudah diuji terjawab (tidak dieskalasi) dengan model bawaan lewat
+#   docker compose exec backend python eval/run_saran.py
+# Jangan masukkan pertanyaan yang datanya masih bertentangan (mis. batas pelaporan TAK 2022 vs 2026,
+# akreditasi prodi) sampai datanya dibereskan.
+# Satu pertanyaan per baris. Baris yang diawali # diabaikan.
+
+# Akademik
+Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00?
+Kalau IPS saya 3,00 atau kurang, berapa SKS maksimal semester depan?
+Berapa lama masa studi maksimal program sarjana?
+Satu SKS setara dengan berapa jam belajar per semester?
+Bagaimana cara mengajukan cuti akademik?
+Apa syarat cuti akademik?
+Apakah mahasiswa yang cuti akademik tetap harus membayar biaya kuliah?
+Apa ketentuan peringatan akademik?
+Apa syarat kelulusan studi?
+Apa syarat pindah dari kelas reguler ke kelas internasional?
+Apa ketentuan mendaftar kembali setelah tidak aktif kuliah?
+Apa saja komponen evaluasi hasil belajar?
+
+# Kalender
+Kapan periode pengajuan cuti dan undur diri semester ganjil 2026-1?
+Kapan jadwal perubahan rencana studi semester 2026-1?
+Kapan batas KRS?
+Kapan Flexible Study Week semester ganjil 2026/2027?
+Kapan Wisuda I tahun akademik 2026/2027 dilaksanakan?
+Kapan pendaftaran wisuda periode I tahun akademik 2026/2027?
+
+# Tugas akhir
+Apa syarat sidang tugas akhir?
+Apa prasyarat untuk bisa mengambil mata kuliah Tugas Akhir?
+Berapa SKS mata kuliah Tugas Akhir?
+Berapa skor EPrT minimal untuk sidang tugas akhir?
+Di mana mahasiswa membuat SK Tugas Akhir?
+Apa saja mekanisme penilaian tugas akhir?
+Apa syarat sidang yudisium?
+Dokumen apa saja yang harus disiapkan untuk yudisium setelah sidang TA?
+Ukuran dan jenis kertas apa yang dipakai untuk buku Tugas Akhir?
+
+# Kerja praktek dan MBKM
+Apa syarat mengambil Kerja Praktek dan Pengabdian Masyarakat (KPPM)?
+Bagaimana alur kerja praktek?
+Di mana link TOSS untuk membuat surat pengantar kerja praktek?
+Berapa lama durasi pelaksanaan KPPM?
+Berapa bobot SKS mata kuliah Kerja Praktek dan Pengabdian Masyarakat?
+Apa tujuan KPPM?
+Apa syarat mendaftar MBKM?
+Bagaimana alur mendaftar MBKM?
+Apa saja jenis pembelajaran MBKM?
+Berapa lama maksimal mahasiswa boleh belajar di luar perguruan tinggi lewat MBKM?
+
+# Mata kuliah
+Apa saja mata kuliah semester 1?
+Apa saja mata kuliah semester 2?
+Apa saja mata kuliah semester 3?
+Apa saja mata kuliah semester 4?
+Apa saja mata kuliah semester 5?
+Apa saja mata kuliah semester 6?
+Apa saja mata kuliah semester 7?
+Apa saja mata kuliah semester 8?
+Apa saja mata kuliah pilihan prodi Sistem Informasi?
+
+# TAK, AI, laboratorium, layanan
+Berapa poin TAK minimal untuk lulus program sarjana reguler?
+TAK menjadi syarat untuk apa saja?
+Apakah mahasiswa wajib menyatakan penggunaan AI dalam tugas?
+Penggunaan AI seperti apa yang dilarang bagi mahasiswa?
+Apa saja bidang yang dipelajari di Laboratorium SAGE?
+Apa saja bidang yang dipelajari di Laboratorium DELTA?
+Laboratorium mana yang cocok jika tertarik machine learning?
+Berapa nomor WhatsApp layanan Program Studi S1 Sistem Informasi?
+Bagaimana cara menyampaikan komplain soal nilai mata kuliah?

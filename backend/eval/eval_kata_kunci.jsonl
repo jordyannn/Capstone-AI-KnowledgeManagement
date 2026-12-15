@@ -1,0 +1,19 @@
+{"id": "kk-01", "question": "SAGE", "expect": "answer_or_suggest", "must": [["governance", "tata kelola"]], "note": "uji Titan 15 Des: dieskalasi"}
+{"id": "kk-02", "question": "peminatan SAGE", "expect": "answer_or_suggest", "note": "uji Titan 15 Des: dieskalasi; dokumen SAGE tidak menyebut kata peminatan"}
+{"id": "kk-03", "question": "mata kuliah", "expect": "answer_or_suggest", "note": "uji Titan 15 Des: dieskalasi; terlalu umum"}
+{"id": "kk-04", "question": "mata kuliah sistem informasi", "expect": "answer_or_suggest", "note": "uji Titan 15 Des: dieskalasi (18,5 detik)"}
+{"id": "kk-05", "question": "DELTA", "expect": "answer_or_suggest", "must": [["data"]]}
+{"id": "kk-06", "question": "cuti akademik", "expect": "answer_or_suggest", "must": [["cuti"]]}
+{"id": "kk-07", "question": "yudisium", "expect": "answer_or_suggest", "must": [["yudisium"]]}
+{"id": "kk-08", "question": "TOSS", "expect": "answer_or_suggest", "must": [["toss"]]}
+{"id": "kk-09", "question": "KPPM", "expect": "answer_or_suggest", "must": [["kppm", "kerja praktek", "kerja praktik"]]}
+{"id": "kk-10", "question": "EPrT", "expect": "answer_or_suggest", "must": [["eprt"]]}
+{"id": "kk-11", "question": "TAK", "expect": "answer_or_suggest", "must": [["tak", "transkrip aktivitas"]]}
+{"id": "kk-12", "question": "BPP", "expect": "answer_or_suggest", "must": [["bpp", "biaya"]]}
+{"id": "kk-13", "question": "mata kuliah semester 3", "expect": "answer_or_suggest", "must": [["semester 3", "semester tiga"]]}
+{"id": "kk-14", "question": "syarat sidang ta", "expect": "answer_or_suggest", "must": [["sidang"]]}
+{"id": "kk-n1", "question": "rendang", "expect": "escalate_no_suggest"}
+{"id": "kk-n2", "question": "bitcoin", "expect": "escalate_no_suggest"}
+{"id": "kk-n3", "question": "cuaca jakarta", "expect": "escalate_no_suggest"}
+{"id": "kk-n4", "question": "siapa presiden indonesia", "expect": "escalate_no_suggest"}
+{"id": "kk-n5", "question": "harga iphone terbaru", "expect": "escalate_no_suggest"}

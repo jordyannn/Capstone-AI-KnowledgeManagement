@@ -34,6 +34,20 @@ _HEADING = re.compile(
     r")",
     re.MULTILINE,
 )
+_NUMBER_ONLY = re.compile(r"(?:BAB[ \t]+[IVX\d]+|Pasal[ \t]+\d+)\.?")
+
+
+def heading_lines(text: str) -> list[str]:
+    """Semua baris judul bagian di teks, di mana pun letaknya (dipakai untuk saran topik, app/suggest.py).
+    Judul yang nomornya berdiri sendiri ("Pasal 56", judulnya di baris berikut) digabung dengan baris itu."""
+    out = []
+    for m in _HEADING.finditer(text):
+        lines = [line.strip() for line in text[m.start():].split("\n", 4)]
+        heading = lines[0]
+        if _NUMBER_ONLY.fullmatch(heading):
+            heading = f"{heading} {next((line for line in lines[1:4] if line), '')}".strip()
+        out.append(heading)
+    return out
 
 
 @dataclass(frozen=True)

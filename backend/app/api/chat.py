@@ -12,6 +12,9 @@ GET /api/chat/conversations dan GET /api/chat/conversations/{id}.
 Pertanyaan lanjutan dalam percakapan yang sama ditulis ulang dulu menjadi pertanyaan lengkap, dan pencarian
 diulang sekali dengan istilah lain sebelum dieskalasi (lihat app/contextualize.py). Keputusan eskalasi: setelah
 pencarian ulang pun tidak ada potongan yang cukup mirip, atau model menyatakan konteks tidak memuat jawabannya.
+
+Saran pertanyaan (lihat app/suggest.py): POST /api/chat/suggest untuk autocomplete selagi mengetik, dan
+ChatResponse.suggestions ("Mungkin maksud Anda" saat eskalasi, "Pertanyaan terkait" untuk kata kunci).
 """
 
 import json
@@ -29,7 +32,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app import llm
+from app import llm, suggest
 from app.api.citations import fix_citations
 from app.api.lists import complete_lists
 from app.api.deps import get_current_user
@@ -50,12 +53,22 @@ Aturan:
 1. Jawab HANYA berdasarkan KONTEKS yang diberikan. Jangan memakai pengetahuan lain dan jangan mengarang.
 2. WAJIB: setiap kalimat yang memuat fakta diakhiri nomor sumber dalam kurung siku, misalnya [1] atau [2][3], sesuai nomor potongan konteks.
 3. Pertahankan angka, tanggal, dan syarat persis seperti di konteks, termasuk pengecualiannya. Jika konteks menjawab dengan daftar bernomor (syarat, ketentuan, langkah, dokumen), tulis ulang daftar itu dengan nomor dan jumlah butir yang sama seperti di konteks: jangan melewatkan, memecah, atau menggabungkan butir.
-4. Jika konteks tidak memuat jawaban, atau pertanyaan di luar urusan administratif akademik, jawab tepat satu kata: {NOT_FOUND}
-5. Jika aturan di konteks berbeda per jenjang (diploma, sarjana, magister, doktor, ekstensi, PJJ), jawab untuk mahasiswa sarjana (S1) reguler kecuali pertanyaan menyebut jenjang lain, dan sebutkan jenjangnya. Jangan menggabungkan aturan dari jenjang yang berbeda.
-6. Jawab dalam Bahasa Indonesia yang jelas dan ringkas, dengan kalimat lengkap. Jangan hanya menjawab "ada", "ya", atau angka: sebutkan isinya, termasuk alamat tautan bila ditanya."""
+4. Jika PERTANYAAN hanya berupa kata kunci atau nama topik, bukan kalimat tanya (misalnya "SAGE", "cuti akademik", atau judul bagian dokumen), anggap mahasiswa meminta penjelasan tentang topik itu: rangkum isi konteks yang membahas topik tersebut.
+5. Jika konteks tidak memuat jawaban atau tidak membahas topik yang ditanyakan, atau pertanyaan di luar urusan administratif akademik, jawab tepat satu kata: {NOT_FOUND}
+6. Jika aturan di konteks berbeda per jenjang (diploma, sarjana, magister, doktor, ekstensi, PJJ), jawab untuk mahasiswa sarjana (S1) reguler kecuali pertanyaan menyebut jenjang lain, dan sebutkan jenjangnya. Jangan menggabungkan aturan dari jenjang yang berbeda.
+7. Jawab dalam Bahasa Indonesia yang jelas dan ringkas, dengan kalimat lengkap. Jangan hanya menjawab "ada", "ya", atau angka: sebutkan isinya, termasuk alamat tautan bila ditanya."""
 
-NO_CONTEXT_ANSWER = "Maaf, informasi tersebut belum ditemukan di dokumen yang tersedia. Anda dapat menghubungi staf program studi."
-NOT_FOUND_ANSWER = "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi."
+# "Belum ditemukan", bukan "tidak ada": jawaban bisa saja ada tetapi tidak terambil karena istilahnya berbeda
+# (uji 15 Des: "SAGE" saja dieskalasi padahal dokumen Lab SAGE ada). Ajakan menulis ulang melengkapi saran
+# "Mungkin maksud Anda" yang tampil di bawah jawaban.
+NO_CONTEXT_ANSWER = (
+    "Maaf, informasi tersebut belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih "
+    "lengkap atau istilah lain, atau hubungi staf program studi."
+)
+NOT_FOUND_ANSWER = (
+    "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat "
+    "yang lebih lengkap atau istilah lain, atau hubungi staf program studi."
+)
 
 
 class ChatRequest(BaseModel):
@@ -91,6 +104,9 @@ class ChatResponse(BaseModel):
     # Terisi bila pertanyaan lanjutan ditulis ulang memakai percakapan sebelumnya. Ditampilkan di UI supaya
     # mahasiswa bisa melihat kalau sistem salah menangkap maksudnya.
     interpreted_as: str | None = None
+    # "Mungkin maksud Anda" bila dieskalasi, atau "Pertanyaan terkait" bila pertanyaannya hanya kata kunci
+    # (lihat app/suggest.py). Tidak disimpan di riwayat.
+    suggestions: list[suggest.Suggestion] = []
 
 
 class ModelOption(BaseModel):
@@ -331,13 +347,36 @@ def _generate(question: str, hits: list[dict], provider: llm.Provider, note: str
     return _finalize(question, answer, hits).model_copy(update=_provider_fields(provider, note))
 
 
+def _role(user: User) -> str | None:
+    return user.role.code if user.role else None
+
+
+def _with_suggestions(db: Session, role: str | None, question: str, hits: list[dict], resp: ChatResponse) -> ChatResponse:
+    """Tambahkan saran (app/suggest.py): "Mungkin maksud Anda" bila dieskalasi, "Pertanyaan terkait" bila
+    pertanyaannya hanya kata kunci. Gagal membuat saran tidak boleh menggagalkan jawaban."""
+    try:
+        if resp.escalate:
+            found = suggest.did_you_mean(db, question, role, {str(h.get("document_id", "")) for h in hits})
+        elif suggest.is_keyword_query(question):
+            found = suggest.related(db, question, role, {s.title for s in resp.sources})
+        else:
+            return resp
+    except Exception:  # noqa: BLE001
+        log.exception("saran gagal dibuat")
+        return resp
+    return resp.model_copy(update={"suggestions": found})
+
+
 @router.post("", response_model=ChatResponse)
 def chat(body: ChatRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> ChatResponse:
     turn = _begin(db, user, body)
     hits = _retrieve(turn.question)
     resp = _no_context(hits) or _generate(turn.question, hits, turn.provider, turn.note)
+    seen = hits
     if resp.escalate and (more := _search_again(turn.question, hits, turn.provider)):
         resp = _generate(turn.question, more, turn.provider, turn.note)
+        seen = hits + more
+    resp = _with_suggestions(db, _role(user), turn.question, seen, resp)
     return _save_answer(db, turn.conv, turn.complete(resp))
 
 def _sse(event: str, data: dict) -> str:
@@ -397,6 +436,7 @@ def _relay(question: str, hits: list[dict], provider: llm.Provider, note: str | 
 @router.post("/stream")
 def chat_stream(body: ChatRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> StreamingResponse:
     turn = _begin(db, user, body)
+    role = _role(user)
     hits = _retrieve(turn.question)  # galat retrieval tetap jadi HTTP 503 biasa, sebelum stream dimulai
 
     def first_pass() -> Iterator[str | ChatResponse]:
@@ -416,6 +456,7 @@ def chat_stream(body: ChatRequest, user: User = Depends(get_current_user), db: S
                 yield item
         if resp is None:  # event "error" sudah dikirim
             return
+        seen = hits
         if resp.escalate and get_settings().chat_retry_search:
             # "TIDAK_DITEMUKAN" ditahan di _relay, jadi belum ada teks yang tampil dan aman mencoba lagi.
             yield _sse("status", {"text": "Belum ketemu. Mencari lagi dengan istilah lain..."})
@@ -433,10 +474,27 @@ def chat_stream(body: ChatRequest, user: User = Depends(get_current_user), db: S
                 if second is None:
                     return
                 resp = second
+                seen = hits + more
+        resp = _with_suggestions(db, role, turn.question, seen, resp)
         yield _sse("done", _save_answer(db, turn.conv, turn.complete(resp)).model_dump(mode="json"))
 
     # X-Accel-Buffering: Nginx meneruskan tiap event langsung, tidak ditahan di buffer.
     return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+class SuggestRequest(BaseModel):
+    q: str = Field(min_length=1, max_length=300)
+    limit: int = Field(default=6, ge=1, le=10)
+
+
+@router.post("/suggest", response_model=list[suggest.Suggestion])
+def suggest_questions(
+    body: SuggestRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)
+) -> list[suggest.Suggestion]:
+    """Saran selagi mengetik (app/suggest.py). POST, bukan GET, supaya teks yang sedang diketik tidak tercatat
+    di log akses Nginx, sama alasannya dengan /chat#tanya= di beranda. Teks ini tidak disimpan."""
+    return suggest.autocomplete(db, body.q, _role(user), limit=body.limit)
+
 
 @router.get("/models", response_model=list[ModelOption])
 def list_models(user: User = Depends(get_current_user)) -> list[ModelOption]:

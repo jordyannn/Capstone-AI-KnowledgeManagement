@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import AppShell from "@/components/AppShell";
 import EscalationPanel from "@/components/EscalationPanel";
+import QuestionBox, { Suggestion } from "@/components/QuestionBox";
 import { fetchMe, User } from "@/lib/auth";
 
 type Source = { number: number; title: string; page: number; url: string; score: number; snippet: string };
@@ -19,6 +20,8 @@ type Reply = {
   llm_note?: string | null;
   // Pertanyaan lanjutan yang sudah dilengkapi dari percakapan sebelumnya.
   interpreted_as?: string | null;
+  // "Mungkin maksud Anda" (bila dieskalasi) atau "Pertanyaan terkait" (bila pertanyaannya hanya kata kunci).
+  suggestions?: Suggestion[];
 };
 type ModelOption = { code: string; label: string; model: string; local: boolean; default?: boolean };
 
@@ -39,9 +42,11 @@ type StoredMessage = {
   llm_used?: string | null;
 };
 
+// Diambil dari backend/app/saran_pertanyaan.txt (sudah diuji terjawab), supaya contoh pertama yang dicoba
+// mahasiswa tidak berakhir eskalasi.
 const EXAMPLES = [
-  "Apa syarat mendaftar sidang tugas akhir?",
-  "Berapa poin TAK minimal untuk lulus S1?",
+  "Apa syarat sidang tugas akhir?",
+  "Berapa poin TAK minimal untuk lulus program sarjana reguler?",
   "Bagaimana cara mengajukan cuti akademik?",
 ];
 
@@ -201,11 +206,6 @@ export default function ChatPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    ask(input);
-  }
-
   if (!user) return <p className="p-8 text-sm text-gray-500">Memuat...</p>;
 
   const historyPanel = (close: () => void) => (
@@ -285,6 +285,10 @@ export default function ChatPage() {
                   {q}
                 </button>
               ))}
+              <p className="pt-2 text-xs text-gray-500">
+                Tips: tulis pertanyaan lengkap, misalnya &quot;Apa syarat cuti akademik?&quot;, bukan hanya kata kunci. Saat mengetik,
+                saran pertanyaan dan topik dari dokumen akan muncul; pilih salah satu agar jawabannya lebih tepat.
+              </p>
             </div>
           )}
           {messages.map((m, i) => (m.role === "assistant" && !m.text) ? null : (
@@ -304,6 +308,24 @@ export default function ChatPage() {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                )}
+                {m.reply?.suggestions && m.reply.suggestions.length > 0 && (
+                  <div className="mt-3 border-t border-gray-100 pt-2">
+                    <p className="text-xs font-semibold text-gray-600">{m.reply.escalate ? "Mungkin maksud Anda" : "Pertanyaan terkait"}</p>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {m.reply.suggestions.map((s) => (
+                        <button
+                          key={s.text}
+                          onClick={() => ask(s.text)}
+                          disabled={busy}
+                          className="max-w-full rounded-lg border border-gray-300 px-2.5 py-1 text-left text-xs text-gray-700 hover:border-red-400 hover:bg-red-50 disabled:opacity-50"
+                        >
+                          {s.label}
+                          {s.source && <span className="block text-[10px] text-gray-500">{s.source}</span>}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
                 {m.reply?.masked && m.reply.masked.length > 0 && (
@@ -341,18 +363,19 @@ export default function ChatPage() {
           <div ref={bottom} />
         </div>
 
-        <form onSubmit={onSubmit} className="flex gap-2 border-t border-gray-200 bg-white px-4 py-3 md:px-8">
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Tulis pertanyaan tentang akademik atau administrasi..."
-            className="min-w-0 flex-1 rounded border border-gray-300 px-3 py-2 text-sm"
-            maxLength={1000}
-          />
-          <button disabled={busy} className="shrink-0 rounded bg-red-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
-            Kirim
-          </button>
-        </form>
+        <QuestionBox
+          value={input}
+          onChange={setInput}
+          onSubmit={ask}
+          busy={busy}
+          placement="above"
+          placeholder="Tulis pertanyaan tentang akademik atau administrasi..."
+          ariaLabel="Pertanyaan"
+          buttonLabel="Kirim"
+          className="border-t border-gray-200 bg-white px-4 py-3 md:px-8"
+          inputClassName="min-w-0 flex-1 rounded border border-gray-300 px-3 py-2 text-sm"
+          buttonClassName="shrink-0 rounded bg-red-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+        />
       </main>
     </AppShell>
   );

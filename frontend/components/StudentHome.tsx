@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import QuestionBox from "@/components/QuestionBox";
 import { User } from "@/lib/auth";
 import { CALENDAR_SOURCE, countdown, formatRange, upcoming } from "@/lib/calendar";
 import { api, formatTime, RequestSummary, STATUS_LABEL, STATUS_STYLE } from "@/lib/support";
@@ -37,9 +38,8 @@ export default function StudentHome({ user }: { user: User }) {
 
   const open = requests.filter((r) => r.status !== "selesai");
 
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (question.trim().length >= 2) router.push(askUrl(question.trim()));
+  function ask(q: string) {
+    if (q.trim().length >= 2) router.push(askUrl(q.trim()));
   }
 
   return (
@@ -47,17 +47,18 @@ export default function StudentHome({ user }: { user: User }) {
       <section className="rounded-xl bg-red-700 p-5 text-white md:p-8">
         <h1 className="text-xl font-semibold md:text-2xl">Halo, {user.full_name.split(" ")[0]}</h1>
         <p className="mt-1 text-sm text-red-50">Tanya soal akademik dan administrasi. Jawaban disertai dokumen sumber dan halamannya.</p>
-        <form onSubmit={onSubmit} className="mt-4 flex gap-2">
-          <input
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            maxLength={1000}
-            aria-label="Pertanyaan"
-            placeholder="Tulis pertanyaan..."
-            className="min-w-0 flex-1 rounded bg-white px-3 py-2 text-sm text-gray-900"
-          />
-          <button className="shrink-0 rounded bg-gray-900 px-4 py-2 text-sm font-medium text-white">Tanya</button>
-        </form>
+        <QuestionBox
+          value={question}
+          onChange={setQuestion}
+          onSubmit={ask}
+          placement="below"
+          ariaLabel="Pertanyaan"
+          placeholder="Tulis pertanyaan, misalnya: Apa syarat cuti akademik?"
+          buttonLabel="Tanya"
+          className="mt-4"
+          inputClassName="min-w-0 flex-1 rounded bg-white px-3 py-2 text-sm text-gray-900"
+          buttonClassName="shrink-0 rounded bg-gray-900 px-4 py-2 text-sm font-medium text-white"
+        />
       </section>
 
       <section>
