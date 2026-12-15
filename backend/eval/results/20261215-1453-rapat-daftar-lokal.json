@@ -1,0 +1,222 @@
+{
+  "summary": {
+    "label": "rapat-daftar-lokal",
+    "model": "lokal",
+    "answered_by_requested": 11,
+    "n": 11,
+    "retrieval_n": 11,
+    "top1": 10,
+    "top3": 11,
+    "top6": 11,
+    "mrr": 0.955,
+    "pass": 9,
+    "answer_pass": 9,
+    "answer_n": 11,
+    "false_escalate": 1,
+    "missed_escalate": 0,
+    "strict_pass": 6,
+    "fact_citation_ok": 6,
+    "fact_citation_n": 10,
+    "seconds_median": 16.7,
+    "seconds_max": 35.6
+  },
+  "rows": [
+    {
+      "id": "rapat-01",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 15.1,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Batas KRS semester genap 2026-2 adalah 12 Februari 2027 [1].",
+      "cited": [
+        "Jadwal registrasi, perwalian, dan KRS ta hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-02",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 34.7,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, dokumen yang tersedia tidak memuat jawaban untuk pertanyaan ini. Anda dapat menghubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": null,
+      "pass": false
+    },
+    {
+      "id": "rapat-03",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 11.4,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Flexible Study (FS) Week di semester ganjil 2026/2027 diselenggarakan pada pekan 21-26 Desember 2026. FS Week pada semester genap 2026/2027 belum ditentukan tanggalnya. [2]",
+      "cited": [
+        "Flexible Study (FS) Week atau flexible w hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-04",
+      "topic": "kppm",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 35.6,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Alur kerja praktek (KP/KPPM) S1 Sistem Informasi semester ganjil 2026/2027 meliputi 11 langkah [1]:\n\n1. Buat surat pengantar magang/KP melalui TOSS (toss.telkomuniversity.ac.id). Surat ditujukan ke bagian HR/SDM/pimpinan, bukan ke posisi magang yang dilamar.\n2. Kirim surat pengantar ke perusahaan.\n3. Tunggu konfirmasi diterima atau ditolak melalui email, surat balasan, atau WhatsApp. Jika ditolak,",
+      "cited": [
+        "Alur Kerja Praktek (KP/KPPM) S1 Sistem I hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": true
+    },
+    {
+      "id": "rapat-05",
+      "topic": "kppm",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 5.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Ada [1]",
+      "cited": [
+        "Dokumen dan link penting Kerja Praktek ( hal. 1"
+      ],
+      "keywords_ok": false,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "rapat-06",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 18.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Mata kuliah semester 3 S1 Sistem Informasi (Kurikulum 2024) adalah [1]:\n1. Analisis dan Perancangan Sistem Informasi [1]\n2. Etika Profesi, Regulasi Teknologi Informasi dan Properti Intelektual [1]\n3. Pemodelan Proses Bisnis [1]\n4. Pengembangan Aplikasi Website [1]\n5. Perancangan Interaksi [1]\n6. Sistem Operasi [1]\n7. Statistika Industri [1]",
+      "cited": [
+        "Daftar mata kuliah semester 3 S1 Sistem  hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-07",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 21.6,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Mata kuliah semester 6 S1 Sistem Informasi Kampus Jakarta, Kurikulum 2024, terdiri dari [1]:\n\n1. Bahasa Indonesia (2 SKS)\n2. Bahasa Inggris II (3 SKS)\n3. Kecerdasan Artifisial dan Penerapannya (3 SKS)\n4. Kerja Praktek dan Pengabdian Masyarakat (2 SKS)\n5. Tata Kelola dan Manajemen Teknologi Informasi (3 SKS)\n6. MK Pilihan Prodi I / MBKM / WRAP (3 SKS)\n7. MK Pilihan Prodi II / MBKM / WRAP (3 SKS) [1",
+      "cited": [
+        "Daftar mata kuliah semester 6 S1 Sistem  hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": true
+    },
+    {
+      "id": "rapat-08",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 21.5,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Mata kuliah pilihan prodi (MK pilihan, peminatan) S1 Sistem Informasi Kampus Jakarta, Kurikulum 2024, meliputi [1]:\n\n1. Arsitektur dan Pengembangan Backend\n2. Pengembangan UI Lanjut\n3. Penambangan Data Lanjut\n4. Pengantar Deep Learning\n5. Implementasi Arsitektur Enterprise\n6. Manajemen Layanan Teknologi Informasi\n7. Teknologi Terbaru Sistem Informasi\n8. Pengembangan Aplikasi Bergerak\n9. Pengembang",
+      "cited": [
+        "Daftar mata kuliah pilihan prodi (pemina hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": true
+    },
+    {
+      "id": "rapat-09",
+      "topic": "ta",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 14.5,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Minimal skor EPrT untuk sidang tugas akhir adalah ≥ 450 [1][2].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 16",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 18"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-10",
+      "topic": "lab",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 16.7,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Laboratorium SAGE (Software and IT Governance Engineering) fokus pada tiga bidang utama:\n1. Software dan sistem informasi: analisis kebutuhan, rekayasa perangkat lunak, basis data, dan dashboard.\n2. ERP dan integrasi proses bisnis: pemodelan proses, implementasi ERP, dan integrasi sistem.\n3. Framework dan tata kelola TI: IT governance, manajemen risiko, audit, dan keamanan informasi. [1]",
+      "cited": [
+        "Laboratorium SAGE (Software and IT Gover hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-11",
+      "topic": "lab",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 11.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Mahasiswa yang tertarik dengan machine learning dapat bergabung dengan DELTA Lab [1]. Lab ini fokus pada machine learning dan AI, termasuk deep learning dan NLP.",
+      "cited": [
+        "Laboratorium DELTA (Data Exploration, Le hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    }
+  ]
+}

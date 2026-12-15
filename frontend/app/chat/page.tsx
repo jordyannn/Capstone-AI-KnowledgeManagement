@@ -20,7 +20,7 @@ type Reply = {
   // Pertanyaan lanjutan yang sudah dilengkapi dari percakapan sebelumnya.
   interpreted_as?: string | null;
 };
-type ModelOption = { code: string; label: string; model: string; local: boolean };
+type ModelOption = { code: string; label: string; model: string; local: boolean; default?: boolean };
 
 const MASK_LABEL: Record<string, string> = {
   NOMOR_IDENTITAS: "nomor identitas (NIM/NIK)",
@@ -85,7 +85,11 @@ export default function ChatPage() {
     loadHistory();
     fetch("/api/chat/models", { credentials: "same-origin" })
       .then((r) => (r.ok ? r.json() : []))
-      .then(setModels)
+      .then((list: ModelOption[]) => {
+        setModels(list);
+        const preferred = list.find((m) => m.default);
+        if (preferred) setModel(preferred.code);
+      })
       .catch(() => setModels([]));
   }, [router, loadHistory]);
 

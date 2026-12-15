@@ -90,7 +90,7 @@ def main() -> None:
     ap.add_argument("--only", default="")
     ap.add_argument("--set", default="eval_set.jsonl", help="file soal, mis. eval_rapat.jsonl (pertanyaan yang gagal 27 Nov)")
     ap.add_argument("--no-chat", action="store_true", help="hanya ukur retrieval")
-    ap.add_argument("--model", default=None, help="kode model (lokal|groq|gemini|mistral|cloudflare); kosong = lokal")
+    ap.add_argument("--model", default="lokal", help="kode model (lokal|groq|gemini|mistral|cloudflare)")
     ap.add_argument("--sleep", type=float, default=0.0,
                     help="jeda antar pertanyaan (detik); untuk model cloud gratis yang dibatasi token/menit")
     args = ap.parse_args()

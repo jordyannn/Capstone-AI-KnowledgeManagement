@@ -4,11 +4,14 @@ Keempat penyedia komersial dipanggil lewat endpoint bergaya OpenAI (`/chat/compl
 satu klien. Ollama tetap memakai API-nya sendiri (`/api/chat`) karena butuh `keep_alive` dan `num_ctx`.
 
 Aturan pemilihan (mengikuti proyek KP, "LLM Switching"):
-1. Model lokal selalu tersedia dan menjadi bawaan.
+1. Model lokal selalu tersedia. Model bawaan diatur LLM_DEFAULT (mis. gemini); bila model itu tidak
+   tersedia, dipakai model lokal.
 2. Model komersial hanya tersedia bila COMMERCIAL_LLM_ENABLED=true dan API key-nya terisi.
 3. Pertanyaan yang memuat data pribadi (terdeteksi PII masking) atau kata sensitif (SENSITIVE_KEYWORDS)
    SELALU dijawab model lokal, apa pun pilihan pengguna. Lapisan ini hanya bisa memindahkan ke lokal,
-   tidak pernah sebaliknya.
+   tidak pernah sebaliknya. Kata sensitif (kesehatan, kehamilan, kekerasan, ...) diperlakukan sebagai data
+   pribadi karena termasuk data pribadi yang bersifat spesifik menurut UU PDP.
+4. Bila model komersial gagal (kuota, timeout), jawaban diberikan model lokal (lihat app/api/chat.py).
 """
 
 import json
@@ -74,6 +77,11 @@ def available() -> list[Provider]:
     return [local()] + (_commercial(s) if s.commercial_llm_enabled else [])
 
 
+def default() -> Provider:
+    providers = {p.code: p for p in available()}
+    return providers.get(get_settings().llm_default, providers[LOCAL])
+
+
 def is_sensitive(question: str, masked: list[str]) -> bool:
     low = question.lower()
     return bool(masked) or any(k in low for k in get_settings().sensitive_keyword_list)
@@ -83,7 +91,8 @@ def choose(requested: str | None, question: str, masked: list[str]) -> tuple[Pro
     """Kembalikan (penyedia yang dipakai, alasan bila berbeda dari yang diminta)."""
     providers = {p.code: p for p in available()}
     local = providers[LOCAL]
-    if not requested or requested == LOCAL:
+    requested = requested or default().code
+    if requested == LOCAL:
         return local, None
     if requested not in providers:
         return local, "model yang dipilih tidak tersedia"

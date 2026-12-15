@@ -42,6 +42,8 @@ services:
       CHAT_RETRY_SEARCH: ${CHAT_RETRY_SEARCH:-true}
       # Pilihan model komersial (mati bawaannya). API key hanya dari .env, jangan di-commit.
       COMMERCIAL_LLM_ENABLED: ${COMMERCIAL_LLM_ENABLED:-false}
+      # Model bawaan bila pengguna tidak memilih. Pertanyaan berdata pribadi tetap ke model lokal.
+      LLM_DEFAULT: ${LLM_DEFAULT:-gemini}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

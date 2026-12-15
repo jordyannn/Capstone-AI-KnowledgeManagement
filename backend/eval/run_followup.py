@@ -41,7 +41,7 @@ def passed(body: dict, case: dict) -> bool:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="lanjutan")
-    ap.add_argument("--model", default=None)
+    ap.add_argument("--model", default="lokal")
     ap.add_argument("--sleep", type=float, default=0.0, help="jeda sebelum tiap pertanyaan (kuota model cloud)")
     args = ap.parse_args()
     global PAUSE

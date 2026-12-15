@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     # hanya muncul bila COMMERCIAL_LLM_ENABLED=true DAN API key penyedianya terisi. Pertanyaan yang
     # memuat data pribadi atau kata sensitif selalu dijawab model lokal, apa pun pilihan pengguna.
     commercial_llm_enabled: bool = False
+    # Model yang dipakai bila pengguna tidak memilih (kode: lokal, groq, gemini, mistral, cloudflare).
+    # Bila model itu tidak tersedia (komersial belum diaktifkan atau API key kosong), dipakai model lokal.
+    llm_default: str = "lokal"
     commercial_max_tokens: int = 1024
     commercial_timeout_seconds: float = 60.0
     groq_api_key: str = ""

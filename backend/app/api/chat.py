@@ -31,6 +31,7 @@ from sqlalchemy.orm import Session
 
 from app import llm
 from app.api.citations import fix_citations
+from app.api.lists import complete_lists
 from app.api.deps import get_current_user
 from app.contextualize import Turn, alternative_queries, needs_context, standalone
 from app.core.config import get_settings
@@ -48,7 +49,7 @@ SYSTEM_PROMPT = f"""Kamu adalah asisten layanan informasi administratif untuk ma
 Aturan:
 1. Jawab HANYA berdasarkan KONTEKS yang diberikan. Jangan memakai pengetahuan lain dan jangan mengarang.
 2. WAJIB: setiap kalimat yang memuat fakta diakhiri nomor sumber dalam kurung siku, misalnya [1] atau [2][3], sesuai nomor potongan konteks.
-3. Pertahankan angka, tanggal, dan syarat persis seperti di konteks, termasuk pengecualiannya.
+3. Pertahankan angka, tanggal, dan syarat persis seperti di konteks, termasuk pengecualiannya. Jika konteks menjawab dengan daftar bernomor (syarat, ketentuan, langkah, dokumen), tulis ulang daftar itu dengan nomor dan jumlah butir yang sama seperti di konteks: jangan melewatkan, memecah, atau menggabungkan butir.
 4. Jika konteks tidak memuat jawaban, atau pertanyaan di luar urusan administratif akademik, jawab tepat satu kata: {NOT_FOUND}
 5. Jika aturan di konteks berbeda per jenjang (diploma, sarjana, magister, doktor, ekstensi, PJJ), jawab untuk mahasiswa sarjana (S1) reguler kecuali pertanyaan menyebut jenjang lain, dan sebutkan jenjangnya. Jangan menggabungkan aturan dari jenjang yang berbeda.
 6. Jawab dalam Bahasa Indonesia yang jelas dan ringkas, dengan kalimat lengkap. Jangan hanya menjawab "ada", "ya", atau angka: sebutkan isinya, termasuk alamat tautan bila ditanya."""
@@ -60,7 +61,7 @@ NOT_FOUND_ANSWER = "Maaf, dokumen yang tersedia tidak memuat jawaban untuk perta
 class ChatRequest(BaseModel):
     question: str = Field(min_length=2, max_length=1000)
     conversation_id: uuid.UUID | None = None  # kosong = percakapan baru
-    # Kode model yang dipilih pengguna (lihat GET /api/chat/models). Kosong = model lokal.
+    # Kode model yang dipilih pengguna (lihat GET /api/chat/models). Kosong = model bawaan (LLM_DEFAULT).
     model: str | None = Field(default=None, max_length=32)
 
 
@@ -97,6 +98,7 @@ class ModelOption(BaseModel):
     label: str
     model: str
     local: bool
+    default: bool = False
 
 
 class ConversationSummary(BaseModel):
@@ -210,10 +212,12 @@ def _normalize(answer: str) -> str:
     return answer.replace("**", "")
 
 
-def _finalize(answer: str, hits: list[dict]) -> ChatResponse:
+def _finalize(question: str, answer: str, hits: list[dict]) -> ChatResponse:
     answer = _normalize(answer).strip()
     if NOT_FOUND in answer.upper():
         return ChatResponse(answer=NOT_FOUND_ANSWER, sources=[], escalate=True, reason="model menyatakan konteks tidak memuat jawaban")
+    # Daftar syarat/ketentuan/alur yang dikutip sebagian dilengkapi dari teks dokumen (lihat app/api/lists.py).
+    answer = complete_lists(question, answer, hits)
 
     # Sitasi diperiksa per kalimat: angka di kalimat harus ada di potongan yang dikutip, kalau tidak
     # dipindah ke potongan yang memuatnya. Nomor di luar jumlah potongan dibuang, dan potongan dari
@@ -324,7 +328,7 @@ def _generate(question: str, hits: list[dict], provider: llm.Provider, note: str
             answer = llm.generate(provider, _messages(question, hits))
         except llm.LLMError as exc2:
             raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Model bahasa tidak dapat dihubungi.") from exc2
-    return _finalize(answer, hits).model_copy(update=_provider_fields(provider, note))
+    return _finalize(question, answer, hits).model_copy(update=_provider_fields(provider, note))
 
 
 @router.post("", response_model=ChatResponse)
@@ -387,7 +391,7 @@ def _relay(question: str, hits: list[dict], provider: llm.Provider, note: str | 
         return
     if not released and not answer.strip().upper().startswith("TIDAK"):
         yield _sse("token", {"text": answer})  # jawaban sangat pendek
-    yield _finalize(answer, hits).model_copy(update=_provider_fields(provider, note))
+    yield _finalize(question, answer, hits).model_copy(update=_provider_fields(provider, note))
 
 
 @router.post("/stream")
@@ -437,7 +441,9 @@ def chat_stream(body: ChatRequest, user: User = Depends(get_current_user), db: S
 @router.get("/models", response_model=list[ModelOption])
 def list_models(user: User = Depends(get_current_user)) -> list[ModelOption]:
     """Model yang bisa dipilih. Lokal selalu pertama; komersial hanya bila diaktifkan dan punya API key."""
-    return [ModelOption(code=p.code, label=p.label, model=p.model, local=p.code == llm.LOCAL) for p in llm.available()]
+    default = llm.default().code
+    return [ModelOption(code=p.code, label=p.label, model=p.model, local=p.code == llm.LOCAL, default=p.code == default)
+            for p in llm.available()]
 
 
 @router.get("/conversations", response_model=list[ConversationSummary])

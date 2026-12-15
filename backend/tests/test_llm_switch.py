@@ -84,6 +84,26 @@ def test_kata_sensitif_dipaksa_lokal(client, make_user, monkeypatch):
     assert not any("groq.com" in c[0] for c in calls)
 
 
+def test_tanpa_pilihan_memakai_model_bawaan(client, make_user, monkeypatch):
+    login(client, make_user)
+    enable_groq(monkeypatch)
+    monkeypatch.setattr(get_settings(), "llm_default", "groq")
+    calls = []
+    monkeypatch.setattr(chat_module.httpx, "post", recording_post(calls))
+    assert [m["code"] for m in client.get("/api/chat/models").json() if m["default"]] == ["groq"]
+    body = client.post("/api/chat", json={"question": "berapa poin TAK?"}).json()
+    assert body["llm_used"].startswith("Groq")
+    body = client.post("/api/chat", json={"question": "NIM saya 1202220123, cara cuti?"}).json()
+    assert body["llm_used"].startswith("Lokal") and "sensitif" in body["llm_note"]
+
+
+def test_model_bawaan_tidak_tersedia_pakai_lokal(client, make_user, monkeypatch):
+    login(client, make_user)
+    monkeypatch.setattr(get_settings(), "llm_default", "groq")  # komersial belum diaktifkan
+    monkeypatch.setattr(chat_module.httpx, "post", recording_post([]))
+    assert client.post("/api/chat", json={"question": "poin TAK?"}).json()["llm_used"].startswith("Lokal")
+
+
 def test_model_tidak_tersedia_kembali_ke_lokal(client, make_user, monkeypatch):
     login(client, make_user)
     calls = []
