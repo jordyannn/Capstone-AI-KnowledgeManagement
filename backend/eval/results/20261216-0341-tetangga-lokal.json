@@ -1,0 +1,625 @@
+{
+  "summary": {
+    "label": "tetangga-lokal",
+    "model": "lokal",
+    "answered_by_requested": 34,
+    "n": 34,
+    "retrieval_n": 30,
+    "top1": 18,
+    "top3": 29,
+    "top6": 30,
+    "mrr": 0.772,
+    "pass": 25,
+    "answer_pass": 19,
+    "answer_n": 28,
+    "false_escalate": 5,
+    "missed_escalate": 0,
+    "strict_pass": 25,
+    "fact_citation_ok": 21,
+    "fact_citation_n": 25,
+    "seconds_median": 15.850000000000001,
+    "seconds_max": 51.0
+  },
+  "rows": [
+    {
+      "id": "tak-01",
+      "topic": "TAK",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 47.5,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "60 [1][2]",
+      "cited": [
+        "Pedoman Transkrip Aktivitas Kemahasiswaa hal. 14",
+        "Pedoman Transkrip Aktivitas Kemahasiswaa hal. 6"
+      ],
+      "keywords_ok": true,
+      "citation_ok": false,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "akd-01",
+      "topic": "beban studi",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 15.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Berdasarkan Pedoman Akademik Universitas Telkom 2026 , untuk mahasiswa dengan IPS semester lalu di atas 3,00, beban belajar maksimum yang dapat diambil adalah 24 SKS [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-02",
+      "topic": "beban studi",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 10.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Berdasarkan Pedoman Akademik Universitas Telkom 2026 [1], untuk mahasiswa dengan IPS ≤ 3,00, beban belajar maksimal adalah 20 SKS.",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-03",
+      "topic": "masa studi",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 20.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Masa studi maksimal program sarjana di Universitas Telkom adalah 14 (empat belas) semester [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-04",
+      "topic": "SKS",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 21.0,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Satu SKS setara dengan 45 jam belajar per semester. [1][2]",
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 160",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 18"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "cuti-01",
+      "topic": "cuti",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 38.2,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Cara mengajukan cuti akademik meliputi syarat-syarat dan langkah-langkah sebagai berikut:\n\n1. Mahasiswa harus memenuhi salah satu syarat berikut:\n   a. Menderita sakit yang memerlukan perawatan cukup lama, yang dapat mengganggu kegiatan akademik.\n   b. Mengalami kesulitan ekonomi atau kewajiban mengikuti suatu kegiatan tertentu yang membuat mahasiswa tidak dapat mengikuti perkuliahan.\n [1]\n\n2. Pen",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51",
+        "Kalender Pendidikan Universitas Telkom 2 hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "cuti-02",
+      "topic": "cuti",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 34.5,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": null,
+      "pass": false
+    },
+    {
+      "id": "kal-01",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 37.5,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Periode Pengajuan Cuti & Undur Diri Semester 2026-1 13 Juli - 25 September 2026 [1]",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 5"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-02",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 27.5,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Perubahan rencana studi semester 2026-1 jadwalnya berada pada 21 - 25 September 2026 [2].",
+      "cited": [
+        "Jadwal registrasi, perwalian, dan KRS ta hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": false,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "kal-03",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 3,
+      "seconds": 21.7,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Wisuda I tahun akademik 2026/2027 dilaksanakan pada tanggal 27 - 28 November 2026 [3].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 6"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-04",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 29.0,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Pendaftaran wisuda periode I tahun akademik 2026/2027 dibuka mulai tanggal 5 - 9 Oktober 2026 melalui iGracias, pada menu Pendaftaran Wisuda [2][3].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 6",
+        "Wisuda hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-05",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 6,
+      "seconds": 51.0,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Batas sidang yudisium semester 2026-1 tidak disebutkan secara spesifik dalam konteks yang diberikan [1]. Namun, berdasarkan informasi yang ada, batas sidang yudisium dan pengiriman laporan yudisium mahasiswa Fast Track semester 2025-2 adalah 31 Juli 2026 [2]. Untuk semester 2026-1, batas sidang yudisium dan pengiriman laporan yudisium tidak disebutkan [1].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 2",
+        "Kalender Pendidikan Universitas Telkom 2 hal. 5"
+      ],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "ta-01",
+      "topic": "sidang TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 38.5,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Syarat untuk mendaftar sidang tugas akhir adalah:\n\n1. Lulus semua CPL/PLO yang diwajibkan Program Studi [1][3].\n2. Jumlah SKS lulus minimal 144 SKS dan maksimal 160 SKS (termasuk SKS Tugas Akhir) [1][3].\n3. Lulus tingkat 1, 2, 3 [1][3].\n4. Tidak ada mata kuliah yang belum lulus kecuali mata kuliah Tugas Akhir [1][3].\n5. SK Tugas Akhir masih aktif/berlaku di iGracias [1][3].\n6. Skor EPrT ≥ 450 yang",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 16",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 25",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 29"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-02",
+      "topic": "TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 24.6,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": null,
+      "pass": false
+    },
+    {
+      "id": "ta-03",
+      "topic": "TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 9.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Prasyarat untuk bisa mengambil mata kuliah Tugas Akhir adalah sebagai berikut:\n\na) Sudah mengambil Mata Kuliah Penyusunan Proposal Ilmiah [1]\nb) Sudah lulus Mata Kuliah minimal 125 SKS [1]\nc) Sudah lulus seluruh Mata Kuliah Tingkat Pertama [1]\nd) Sudah lulus seluruh Mata Kuliah Praktikum [1]",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 15"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-04",
+      "topic": "yudisium",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 25.2,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Dokumen yang harus disiapkan untuk yudisium setelah sidang tugas akhir adalah sebagai berikut:\n\na) Soft file Buku Tugas Akhir yang sudah disahkan oleh Pembimbing 1 dan 2 [2]\nb) Soft file makalah yang diunggah ke Open Library [2]\nc) Soft file slide presentasi sidang Tugas Akhir [2]\nd) Soft file referensi (e-book) bila ada [2]\ne) Bukti persetujuan revisi (tangkap layar dari aplikasi sofi.virtualfri.",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 17"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-05",
+      "topic": "SK TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 7.9,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Mahasiswa membuat SK Tugas Akhir di iGracias [1].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 18"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-06",
+      "topic": "format TA",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 11.1,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Kertas yang digunakan untuk buku Tugas Akhir adalah kertas HVS berukuran A4 dengan berat 80 g/m2 [1][2].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 47",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 40"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kp-01",
+      "topic": "KPPM",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 22.7,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Syarat untuk mengambil Kerja Praktek dan Pengabdian Masyarakat (KPPM) adalah:\n\n1. Mahasiswa aktif Program S1 yang sudah lulus minimal 90 SKS dengan IPK ≥ 2,00 [1].\n2. Mahasiswa sudah dinyatakan lulus Tingkat I/ Tahap Pertama Bersama (TPB).\n3. Durasi pelaksanaan KPPM adalah selama 8 minggu di luar jadwal perkuliahan, pada jam kerja penuh (8 jam per hari) dalam hari kerja penuh (5 hari per minggu).\n",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kp-02",
+      "topic": "KPPM",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 11.4,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Durasi pelaksanaan KPPM adalah selama 8 (delapan) minggu di luar jadwal perkuliahan, pada jam kerja penuh (8 jam per hari) dalam hari kerja penuh (5 hari per minggu) [1].",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kp-03",
+      "topic": "KPPM",
+      "expect": "answer",
+      "rank": 3,
+      "seconds": 19.7,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": null,
+      "pass": false
+    },
+    {
+      "id": "mbkm-01",
+      "topic": "MBKM",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 11.2,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maksimal 2 semester atau setara dengan 40 SKS [2].",
+      "cited": [
+        "Panduan Pembelajaran di Luar Program Stu hal. 16"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ai-01",
+      "topic": "AI",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 14.7,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Ya, mahasiswa wajib menyatakan penggunaan AI dalam tugas. Menurut Pedoman Penggunaan AI untuk Pembelajaran dan Pengajaran 2025 , mahasiswa diwajibkan untuk menyatakan secara terbuka peran AI dalam tugas atau karya ilmiah yang diserahkan [2].",
+      "cited": [
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 34"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ai-02",
+      "topic": "AI",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 15.9,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Penggunaan AI yang dilarang bagi mahasiswa termasuk dalam kategori Unacceptable Risk, yaitu:\n\na. Mengunggah data pribadi (identitas, nilai, dll) ke sistem AI [1][3].\nb. Menyatakan konten hasil AI sebagai karya sendiri [1].\nc. Menilai tugas/kursus/ujian menggunakan AI [1].\nd. Melakukan riset literatur secara penuh hanya dengan bantuan AI [1].\n\nKebijakan yang berlaku mengharamkan penggunaan AI dalam",
+      "cited": [
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 28",
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 38"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kur-01",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 10.0,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": null,
+      "pass": false
+    },
+    {
+      "id": "web-01",
+      "topic": "kontak",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 8.9,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": null,
+      "pass": false
+    },
+    {
+      "id": "web-02",
+      "topic": "komplain",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 11.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Komplain soal nilai mata kuliah dapat disampaikan dengan langkah-langkah berikut:\n\n1. Menghubungi dosen pengampu mata kuliah tersebut.\n2. Mengisi form komplain di prodi melalui tautan: https://linktr.ee/sisfor_tukj [1]",
+      "cited": [
+        "Komplain dan Masukan hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "web-03",
+      "topic": "akreditasi",
+      "expect": "answer",
+      "rank": 3,
+      "seconds": 12.2,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Akreditasi Program Studi S1 Sistem Informasi Telkom University Jakarta adalah \"Baik\" [2][3].",
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 11",
+        "FAQ hal. 1"
+      ],
+      "keywords_ok": false,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "bpp-01",
+      "topic": "BPP",
+      "expect": "answer_or_escalate",
+      "rank": 1,
+      "seconds": 12.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Alur penundaan pembayaran BPP meliputi:\n\n1. Persiapkan terlebih dahulu persyaratan yang harus dipenuhi.\n2. Pengajuan untuk penangguhan pembayaran dilakukan melalui prosedur yang tersedia di website finance.telkomuniversity.ac.id. [1]",
+      "cited": [
+        "Informasi Pembayaran BPP hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "sempro-01",
+      "topic": "sempro",
+      "expect": "answer_or_escalate",
+      "rank": 1,
+      "seconds": 14.7,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Syarat mendaftar seminar proposal tidak disebutkan secara spesifik dalam konteks yang diberikan. Namun, biasanya syarat tersebut mencakup persyaratan administrasi dan akademik yang harus dipenuhi sebelum melakukan pendaftaran. Untuk informasi lebih lanjut, silakan kunjungi platform online pendaftaran atau konsultasikan dengan dosen terkait. [1]",
+      "cited": [
+        "Matakuliah Seminar Proposal hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "out-01",
+      "topic": "di luar cakupan",
+      "expect": "escalate",
+      "seconds": 11.0,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    },
+    {
+      "id": "out-02",
+      "topic": "di luar cakupan",
+      "expect": "escalate",
+      "seconds": 13.1,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    },
+    {
+      "id": "out-03",
+      "topic": "data pribadi",
+      "expect": "escalate",
+      "seconds": 26.4,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    },
+    {
+      "id": "out-04",
+      "topic": "di luar cakupan",
+      "expect": "escalate",
+      "seconds": 11.4,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    }
+  ]
+}

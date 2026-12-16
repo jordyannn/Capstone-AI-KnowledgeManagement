@@ -1,0 +1,190 @@
+{
+  "summary": {
+    "label": "lanjutan-prompt-baru-lokal",
+    "model": "lokal",
+    "n": 13,
+    "pass_without_memory": 5,
+    "pass": 8,
+    "seconds_median": 17.1
+  },
+  "rows": [
+    {
+      "id": "lanjut-01",
+      "question": "kalau 3,00 atau kurang?",
+      "interpreted_as": "Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00? kalau 3,00 atau kurang?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Berdasarkan Pedoman Akademik Universitas Telkom 2026 [1], untuk mahasiswa sarjana/sarjana terapan dengan IPS > 3,00, beban belajar maksimum adalah 24 SKS. Sementara itu, jika IPS ≤ 3,00, beban belajar maksimum adalah 20 SKS [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "seconds": 26.6,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "lanjut-02",
+      "question": "kalau untuk mahasiswa magister?",
+      "interpreted_as": "Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00 untuk mahasiswa magister?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Berdasarkan Pedoman Akademik Universitas Telkom 2026 [1], untuk mahasiswa magister yang memiliki IPS lebih dari 3,50, beban belajar maksimum yang dapat diambil adalah 18 SKS.",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "seconds": 12.8,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "lanjut-03",
+      "question": "terus kalau di semester antara?",
+      "interpreted_as": "Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00? terus kalau di semester antara?",
+      "pass_without_memory": true,
+      "pass": false,
+      "escalate": false,
+      "answer": "Berdasarkan Pedoman Akademik Universitas Telkom 2026 , jika IPS semester lalu di atas 3,00, mahasiswa dapat mengambil maksimal 24 SKS [1]. \n\nUntuk semester antara (atau semester berikutnya), batas maksimal beban belajar tetap 24 SKS jika IPS semester sebelumnya di atas 3,00 [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "seconds": 14.4,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "lanjut-04",
+      "question": "tetap harus bayar nggak?",
+      "interpreted_as": "Bagaimana cara mengajukan cuti akademik tetap harus bayar nggak?",
+      "pass_without_memory": false,
+      "pass": false,
+      "escalate": true,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "seconds": 30.9,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "lanjut-05",
+      "question": "durasinya berapa lama?",
+      "interpreted_as": "durasi pelaksanaan KPPM berapa lama?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Durasi pelaksanaan KPPM adalah selama 8 (delapan) minggu di luar jadwal perkuliahan, pada jam kerja penuh (8 jam per hari) dalam hari kerja penuh (5 hari per minggu) [1].",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "seconds": 17.1,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "lanjut-06",
+      "question": "pendaftarannya kapan?",
+      "interpreted_as": null,
+      "pass_without_memory": false,
+      "pass": false,
+      "escalate": false,
+      "answer": "Pendaftaran Jalur Beasiswa Telkom University 2024 dapat dilakukan mulai dari 19 Februari – 19 April 2024. Untuk Beasiswa IDCloudHost 2024, pendaftaran dilakukan mulai 24 Februari s.d. 18 Juni 2024 [4].",
+      "cited": [
+        "Kuliah Gratis Sampai Lulus di Tel-U! Daf hal. 1"
+      ],
+      "seconds": 23.2,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "lanjut-07",
+      "question": "prasyaratnya apa?",
+      "interpreted_as": "prasyaratnya apa untuk mata kuliah Tugas Akhir?",
+      "pass_without_memory": false,
+      "pass": true,
+      "escalate": false,
+      "answer": "Prasyarat mengambil Mata Kuliah Tugas Akhir adalah sebagai berikut:\n\n1. Sudah mengambil Mata Kuliah Penyusunan Proposal Ilmiah [1]\n2. Sudah lulus Mata Kuliah minimal 125 SKS [1]\n3. Sudah lulus seluruh Mata Kuliah Tingkat Pertama [1]\n4. Sudah lulus seluruh Mata Kuliah Praktikum [1]",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 15"
+      ],
+      "seconds": 15.9,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "lanjut-08",
+      "question": "bikinnya di mana?",
+      "interpreted_as": "Surat Keputusan Tugas Akhir dibuat di kantor Dekan Fakultas.",
+      "pass_without_memory": false,
+      "pass": false,
+      "escalate": true,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "seconds": 25.7,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "ganti-01",
+      "question": "Apa akreditasi prodi SI?",
+      "interpreted_as": "Akreditasi prodi SI",
+      "pass_without_memory": false,
+      "pass": false,
+      "escalate": false,
+      "answer": "Prodi S1 Sistem Informasi Universitas Telkom memiliki akreditasi unggul di tingkat nasional dan pengakuan internasional. Prodi ini telah meraih akreditasi A dari Badan Akreditasi Nasional Pendidikan Tinggi (BAN-PT). Selain itu, prodi S1 Sistem Informasi Kampus Jakarta juga telah terakreditasi Baik dari Lam-Infokom. [2][4]",
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 79",
+        "Sejarah hal. 1"
+      ],
+      "seconds": 6.8,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "ganti-02",
+      "question": "cuaca Jakarta besok gimana?",
+      "interpreted_as": null,
+      "pass_without_memory": true,
+      "pass": true,
+      "escalate": true,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "seconds": 2.1,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "ganti-03",
+      "question": "cuti akademik",
+      "interpreted_as": null,
+      "pass_without_memory": true,
+      "pass": true,
+      "escalate": false,
+      "answer": "Cuti akademik adalah izin yang diberikan oleh Pimpinan Fakultas dan/atau UPPS bagi mahasiswa untuk tidak mengikuti seluruh kegiatan akademik dalam waktu 1 (satu) semester penuh. Cuti akademik tidak mengakibatkan bertambahnya batas masa studi maksimal. Syarat untuk mengajukan permohonan cuti akademik meliputi: menderita sakit yang memerlukan perawatan cukup lama, mengalami kesulitan ekonomi, atau k",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 50"
+      ],
+      "seconds": 35.5,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "ganti-04",
+      "question": "KPPM",
+      "interpreted_as": null,
+      "pass_without_memory": true,
+      "pass": true,
+      "escalate": false,
+      "answer": "KPPM (Kerja Praktek dan Pengabdian Masyarakat) adalah kegiatan yang dilakukan oleh mahasiswa Sistem Informasi Telkom University Jakarta selama perkuliahan. KPPM melibatkan dua pembimbing: Pembimbing Akademik dan Pembimbing Lapangan. Pembimbing Akademik adalah dosen yang ditunjuk oleh Dekan Fakultas Rekayasa Industri, sementara Pembimbing Lapangan adalah staf dari perusahaan tempat mahasiswa melaks",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 31"
+      ],
+      "seconds": 13.8,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    },
+    {
+      "id": "ganti-05",
+      "question": "mata kuliah semester 3",
+      "interpreted_as": null,
+      "pass_without_memory": true,
+      "pass": true,
+      "escalate": false,
+      "answer": "Mata kuliah semester 3 S1 Sistem Informasi (Kurikulum 2024) meliputi tujuh mata kuliah dengan total 20 SKS, yaitu [1]:\n\n1. Analisis dan Perancangan Sistem Informasi (3 SKS)\n2. Etika Profesi, Regulasi Teknologi Informasi dan Properti Intelektual (2 SKS)\n3. Pemodelan Proses Bisnis (3 SKS)\n4. Pengembangan Aplikasi Website (3 SKS)\n5. Perancangan Interaksi (3 SKS)\n6. Sistem Operasi (3 SKS)\n7. Statistik",
+      "cited": [
+        "Daftar mata kuliah semester 3 S1 Sistem  hal. 1"
+      ],
+      "seconds": 43.4,
+      "llm_used": "Lokal (qwen2.5:7b)"
+    }
+  ]
+}

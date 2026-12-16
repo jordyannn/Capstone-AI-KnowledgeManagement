@@ -22,7 +22,7 @@ PAUSE = 0.0
 def ask(client: httpx.Client, question: str, conversation_id: str | None, model: str | None) -> tuple[dict, float]:
     time.sleep(PAUSE)  # di luar pengukuran waktu
     t = time.time()
-    r = client.post(f"{API}/chat", json={"question": question, "conversation_id": conversation_id, "model": model})
+    r = client.post(f"{API}/chat", json={"question": question, "conversation_id": conversation_id, "model": model, "fresh": True})
     r.raise_for_status()
     return r.json(), round(time.time() - t, 1)
 

@@ -114,7 +114,7 @@ def main() -> None:
             if args.sleep and rows:
                 time.sleep(args.sleep)
             t = time.time()  # setelah jeda: sebelum 13 Des jeda --sleep ikut terhitung sebagai waktu respons
-            r = client.post(f"{API}/chat", json={"question": it["question"], "model": args.model})
+            r = client.post(f"{API}/chat", json={"question": it["question"], "model": args.model, "fresh": True})
             row["seconds"] = round(time.time() - t, 1)
             r.raise_for_status()
             body = r.json()

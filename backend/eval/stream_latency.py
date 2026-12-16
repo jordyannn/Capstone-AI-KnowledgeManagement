@@ -24,7 +24,7 @@ for it in items:
         continue
     t = time.time()
     ttft = None
-    with c.stream("POST", f"{API}/chat/stream", json={"question": it["question"]}) as r:
+    with c.stream("POST", f"{API}/chat/stream", json={"question": it["question"], "fresh": True}) as r:
         for line in r.iter_lines():
             if line.startswith("event: token") and ttft is None:
                 ttft = time.time() - t
