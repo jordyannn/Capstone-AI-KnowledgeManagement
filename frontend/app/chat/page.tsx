@@ -1,58 +1,28 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import AppShell from "@/components/AppShell";
-import EscalationPanel from "@/components/EscalationPanel";
+import AssistantMessage, { AssistantAvatar } from "@/components/AssistantMessage";
+import { IconLock, IconPlus, IconSend, IconSparkle, IconTrash } from "@/components/Icons";
+import QuestionBox from "@/components/QuestionBox";
 import { fetchMe, User } from "@/lib/auth";
+import { ConversationSummary, fromStored, Message, ModelOption, relativeTime, StoredMessage } from "@/lib/chat";
 
-type Source = { number: number; title: string; page: number; url: string; score: number; snippet: string };
-type Reply = {
-  answer: string;
-  sources: Source[];
-  escalate: boolean;
-  reason?: string | null;
-  conversation_id?: string;
-  message_id?: string;
-  masked?: string[];
-  llm_used?: string | null;
-  llm_note?: string | null;
-  // Pertanyaan lanjutan yang sudah dilengkapi dari percakapan sebelumnya.
-  interpreted_as?: string | null;
-};
-type ModelOption = { code: string; label: string; model: string; local: boolean; default?: boolean };
-
-const MASK_LABEL: Record<string, string> = {
-  NOMOR_IDENTITAS: "nomor identitas (NIM/NIK)",
-  TELEPON: "nomor telepon",
-  SUREL: "alamat surel",
-};
-type Message = { role: "user" | "assistant"; text: string; reply?: Reply; ms?: number; firstMs?: number };
-type ConversationSummary = { id: string; title: string; updated_at: string };
-type StoredMessage = {
-  id: string;
-  sender: "mahasiswa" | "asisten";
-  content: string;
-  sources: Source[];
-  escalated: boolean;
-  reason: string | null;
-  llm_used?: string | null;
-};
-
+// Diambil dari backend/app/saran_pertanyaan.txt (sudah diuji terjawab), supaya contoh pertama yang dicoba
+// mahasiswa tidak berakhir eskalasi.
 const EXAMPLES = [
-  "Apa syarat mendaftar sidang tugas akhir?",
-  "Berapa poin TAK minimal untuk lulus S1?",
-  "Bagaimana cara mengajukan cuti akademik?",
+  { topic: "Tugas Akhir", question: "Apa syarat sidang tugas akhir?" },
+  { topic: "Poin TAK", question: "Berapa poin TAK minimal untuk lulus program sarjana reguler?" },
+  { topic: "Cuti", question: "Bagaimana cara mengajukan cuti akademik?" },
+  { topic: "SKS & IPS", question: "Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00?" },
 ];
 
-function fromStored(m: StoredMessage): Message {
-  if (m.sender === "mahasiswa") return { role: "user", text: m.content };
-  return {
-    role: "assistant",
-    text: m.content,
-    reply: { answer: m.content, sources: m.sources, escalate: m.escalated, reason: m.reason, message_id: m.id, llm_used: m.llm_used },
-  };
-}
+const TIPS = [
+  { title: "Tulis pertanyaan lengkap", text: "\"Apa syarat cuti akademik?\" lebih mudah dipahami daripada \"cuti\"." },
+  { title: "Sebut jenjang bila perlu", text: "Aturan bisa berbeda untuk D3, S1, dan S2. Bawaannya S1 reguler." },
+  { title: "Pilih saran saat mengetik", text: "Saran yang muncul adalah pertanyaan dan topik yang ada di dokumen." },
+];
 
 export default function ChatPage() {
   const router = useRouter();
@@ -131,9 +101,16 @@ export default function ChatPage() {
     setMessages((all) => [...all.slice(0, -1), change(all[all.length - 1])]);
   }
 
-  async function ask(question: string) {
+  // fresh: tanyakan sebagai topik baru di percakapan baru, tanpa memori percakapan (dipakai bila tafsiran
+  // "Dipahami sebagai" keliru mencampur topik lama).
+  async function ask(question: string, fresh = false) {
     if (!question.trim() || busy) return;
-    setMessages((m) => [...m, { role: "user", text: question }, { role: "assistant", text: "" }]);
+    const turn: Message[] = [{ role: "user", text: question }, { role: "assistant", text: "" }];
+    setMessages((m) => (fresh ? turn : [...m, ...turn]));
+    if (fresh) {
+      setConversationId(null);
+      setEscalating(null);
+    }
     setInput("");
     setBusy(true);
     setStatus(null);
@@ -144,7 +121,7 @@ export default function ChatPage() {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, conversation_id: conversationId, model }),
+        body: JSON.stringify({ question, conversation_id: fresh ? null : conversationId, model }),
       });
       if (res.status === 401) return router.replace("/login");
       if (!res.ok || !res.body) {
@@ -178,9 +155,10 @@ export default function ChatPage() {
         }
       }
     } catch (e) {
-      updateLast((m) => ({ ...m, text: (e as Error).message }));
+      updateLast((m) => ({ ...m, text: (e as Error).message, reply: { answer: (e as Error).message, sources: [], escalate: true } }));
     } finally {
       setBusy(false);
+      setStatus(null);
       loadHistory();
     }
   }
@@ -201,22 +179,17 @@ export default function ChatPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    ask(input);
-  }
-
   if (!user) return <p className="p-8 text-sm text-gray-500">Memuat...</p>;
 
   const historyPanel = (close: () => void) => (
     <div className="space-y-2 border-t border-gray-100 pt-4">
       <button
         onClick={() => { newConversation(); close(); }}
-        className="w-full rounded border border-gray-300 px-3 py-1.5 text-left text-sm hover:bg-gray-100"
+        className="flex w-full items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-sm font-medium text-gray-700 shadow-sm transition hover:border-red-300 hover:text-red-700"
       >
-        + Percakapan baru
+        <IconPlus size={16} /> Percakapan baru
       </button>
-      <p className="px-2 pt-2 text-xs font-semibold uppercase tracking-wide text-gray-400">Riwayat</p>
+      <p className="px-2 pt-2 text-[11px] font-semibold uppercase tracking-wide text-gray-400">Riwayat</p>
       {history.length === 0 && <p className="px-2 text-xs text-gray-400">Belum ada percakapan.</p>}
       <ul className="space-y-0.5">
         {history.map((c) => (
@@ -224,16 +197,17 @@ export default function ChatPage() {
             <button
               onClick={() => { openConversation(c.id); close(); }}
               title={c.title}
-              className={`min-w-0 flex-1 truncate rounded px-2 py-1 text-left text-sm ${c.id === conversationId ? "bg-gray-100 font-medium" : "hover:bg-gray-100"}`}
+              className={`min-w-0 flex-1 rounded-lg px-2 py-1.5 text-left text-sm transition ${c.id === conversationId ? "bg-red-50 font-medium text-red-800" : "text-gray-700 hover:bg-gray-100"}`}
             >
-              {c.title}
+              <span className="block truncate">{c.title}</span>
+              <span className="block text-[10px] font-normal text-gray-400">{relativeTime(c.updated_at)}</span>
             </button>
             <button
               onClick={() => deleteConversation(c.id)}
               aria-label={`Hapus percakapan ${c.title}`}
-              className="shrink-0 rounded px-1 text-xs text-gray-400 hover:bg-gray-100 hover:text-red-600 md:opacity-0 md:group-hover:opacity-100"
+              className="shrink-0 rounded-md p-1 text-gray-400 transition hover:bg-gray-100 hover:text-red-600 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
             >
-              ✕
+              <IconTrash size={14} />
             </button>
           </li>
         ))}
@@ -241,20 +215,30 @@ export default function ChatPage() {
     </div>
   );
 
+  const last = messages[messages.length - 1];
+  const waiting = busy && last?.role === "assistant" && !last.text;
+  const current = models.find((m) => m.code === model);
+
   return (
     <AppShell user={user} active="chat" sidebarExtra={historyPanel}>
-      <main className="flex min-h-0 flex-1 flex-col">
-        <header className="border-b border-gray-200 bg-white px-4 py-3 md:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-lg font-semibold">Chat Asisten</h1>
+      <main className="flex min-h-0 flex-1 flex-col bg-gray-50">
+        <header className="border-b border-gray-200 bg-white/90 px-4 py-3 backdrop-blur md:px-8">
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h1 className="text-base font-semibold text-gray-900">Chat Asisten</h1>
+              <p className="flex items-center gap-1 text-xs text-gray-500">
+                <IconLock size={12} /> NIM, telepon, dan surel otomatis disamarkan
+              </p>
+            </div>
             {models.length > 1 && (
-              <label className="flex items-center gap-2 text-xs text-gray-600">
-                Model
+              <label className="flex items-center gap-2 text-xs text-gray-500">
+                <span className="hidden sm:inline">Model</span>
                 <select
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
                   disabled={busy}
-                  className="rounded border border-gray-300 bg-white px-2 py-1 text-xs"
+                  title={current ? `${current.label} · ${current.model}` : undefined}
+                  className="max-w-[16rem] rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs text-gray-700 shadow-sm"
                 >
                   {models.map((m) => (
                     <option key={m.code} value={m.code}>
@@ -265,94 +249,121 @@ export default function ChatPage() {
               </label>
             )}
           </div>
-          {model !== "lokal" && (
-            <p className="mt-1 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-800">
+          {current && !current.local && (
+            <p className="mx-auto mt-2 max-w-3xl rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] text-amber-800">
               Model cloud: pertanyaan dan potongan dokumen dikirim ke penyedia luar. Pertanyaan yang memuat data pribadi tetap dijawab model lokal.
             </p>
           )}
-          <p className="text-xs text-gray-500">
-            Jawaban disusun dari dokumen resmi program studi dan kampus, beserta sumber dan halamannya.
-            Jangan menulis data pribadi; NIM, nomor telepon, dan surel otomatis disamarkan. Percakapan dapat ditinjau staf bila Anda meminta bantuan.
-          </p>
         </header>
 
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-6 md:px-8">
-          {messages.length === 0 && (
-            <div className="space-y-2">
-              <p className="text-sm text-gray-500">Contoh pertanyaan:</p>
-              {EXAMPLES.map((q) => (
-                <button key={q} onClick={() => ask(q)} className="block w-full rounded border border-gray-200 bg-white px-3 py-2 text-left text-sm hover:bg-gray-50 sm:w-auto">
-                  {q}
-                </button>
-              ))}
-            </div>
-          )}
-          {messages.map((m, i) => (m.role === "assistant" && !m.text) ? null : (
-            <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
-              <div className={`max-w-[90%] break-words rounded-lg px-4 py-3 text-sm md:max-w-2xl ${m.role === "user" ? "bg-red-600 text-white" : "border border-gray-200 bg-white"}`}>
-                {m.reply?.interpreted_as && (
-                  <p className="mb-2 border-l-2 border-gray-300 pl-2 text-xs text-gray-500">Dipahami sebagai: {m.reply.interpreted_as}</p>
-                )}
-                <p className="whitespace-pre-wrap">{m.text}</p>
-                {m.reply && m.reply.sources.length > 0 && (
-                  <div className="mt-3 border-t border-gray-100 pt-2">
-                    <p className="text-xs font-semibold text-gray-600">Sumber</p>
-                    <ul className="mt-1 space-y-1">
-                      {m.reply.sources.map((s) => (
-                        <li key={s.number} className="text-xs text-gray-600">
-                          [{s.number}] {s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.title}</a> : s.title}, halaman {s.page}
-                        </li>
-                      ))}
-                    </ul>
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 md:px-8" aria-live="polite">
+          <div className="mx-auto max-w-3xl space-y-5">
+            {messages.length === 0 && (
+              <div className="pt-4 md:pt-10">
+                <div className="text-center">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-red-800 text-white shadow-md">
+                    <IconSparkle size={24} />
                   </div>
-                )}
-                {m.reply?.masked && m.reply.masked.length > 0 && (
-                  <p className="mt-2 text-[11px] text-gray-500">
-                    🔒 Demi privasi, {m.reply.masked.map((k) => MASK_LABEL[k] ?? k).join(", ")} di pertanyaan Anda disamarkan sebelum diproses dan disimpan.
+                  <h2 className="mt-3 text-xl font-semibold text-gray-900">Ada yang bisa dibantu, {user.full_name.split(" ")[0]}?</h2>
+                  <p className="mx-auto mt-1 max-w-md text-sm text-gray-500">
+                    Jawaban disusun dari dokumen resmi program studi dan kampus, lengkap dengan sumber dan halamannya.
                   </p>
-                )}
-                {m.reply?.escalate && !busy && (
-                  escalating === i ? (
-                    <EscalationPanel
-                      question={questionBefore(i)}
-                      answer={m.text}
-                      conversationId={conversationId}
-                      onCancel={() => setEscalating(null)}
-                    />
-                  ) : (
-                    <button onClick={() => setEscalating(i)} className="mt-3 rounded border border-red-600 px-3 py-1 text-xs font-medium text-red-700 hover:bg-red-50">
-                      Hubungi Admin
+                </div>
+                <div className="mt-6 grid gap-2 sm:grid-cols-2">
+                  {EXAMPLES.map((e) => (
+                    <button
+                      key={e.question}
+                      onClick={() => ask(e.question)}
+                      className="group rounded-xl border border-gray-200 bg-white p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-red-300 hover:shadow"
+                    >
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-red-700">{e.topic}</span>
+                      <span className="mt-0.5 block text-sm text-gray-700">{e.question}</span>
                     </button>
-                  )
-                )}
-                {(m.ms !== undefined || m.reply?.llm_used) && (
-                  <p className="mt-2 text-[10px] text-gray-400">
-                    {m.reply?.llm_used && `dijawab ${m.reply.llm_used}`}
-                    {m.reply?.llm_used && m.ms !== undefined && " · "}
-                    {m.firstMs !== undefined && `mulai ${(m.firstMs / 1000).toFixed(1)} detik · `}
-                    {m.ms !== undefined && `selesai ${(m.ms / 1000).toFixed(1)} detik`}
+                  ))}
+                </div>
+                <div className="mt-6 rounded-xl border border-dashed border-gray-300 bg-white/60 p-4">
+                  <p className="text-xs font-semibold text-gray-600">Tips agar jawabannya tepat</p>
+                  <ul className="mt-2 grid gap-3 text-xs text-gray-500 sm:grid-cols-3">
+                    {TIPS.map((t) => (
+                      <li key={t.title}>
+                        <span className="block font-medium text-gray-700">{t.title}</span>
+                        {t.text}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-[11px] text-gray-400">
+                    Percakapan dapat ditinjau staf bila Anda meminta bantuan. Jangan menulis data pribadi.
                   </p>
-                )}
-                {m.reply?.llm_note && <p className="mt-1 text-[10px] text-amber-700">ⓘ {m.reply.llm_note}</p>}
+                </div>
               </div>
-            </div>
-          ))}
-          {busy && !messages[messages.length - 1]?.text && <p className="text-sm text-gray-500">{status ?? "Asisten sedang mencari jawaban..."}</p>}
-          <div ref={bottom} />
+            )}
+
+            {messages.map((m, i) => {
+              if (m.role === "user") {
+                return (
+                  <div key={i} className="flex justify-end">
+                    <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-sm bg-red-600 px-4 py-2.5 text-[15px] text-white shadow-sm md:max-w-xl">
+                      {m.text}
+                    </div>
+                  </div>
+                );
+              }
+              if (!m.text) return null;
+              const isLast = i === messages.length - 1;
+              return (
+                <AssistantMessage
+                  key={i}
+                  message={m}
+                  question={questionBefore(i)}
+                  busy={busy}
+                  streaming={busy && isLast && !m.reply}
+                  conversationId={conversationId}
+                  escalating={escalating === i}
+                  onEscalate={() => setEscalating(i)}
+                  onCancelEscalate={() => setEscalating(null)}
+                  onAsk={ask}
+                />
+              );
+            })}
+
+            {waiting && (
+              <div className="flex items-start gap-3" role="status">
+                <AssistantAvatar />
+                <div className="rounded-2xl rounded-tl-sm border border-gray-200 bg-white px-4 py-3 shadow-sm">
+                  <div className="flex items-center gap-2 text-sm text-gray-500">
+                    <span className="flex gap-1" aria-hidden>
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-red-500 [animation-delay:-0.3s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-red-500 [animation-delay:-0.15s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-red-500" />
+                    </span>
+                    {status ?? "Mencari di dokumen kampus..."}
+                  </div>
+                </div>
+              </div>
+            )}
+            <div ref={bottom} />
+          </div>
         </div>
 
-        <form onSubmit={onSubmit} className="flex gap-2 border-t border-gray-200 bg-white px-4 py-3 md:px-8">
-          <input
+        <div className="border-t border-gray-200 bg-white px-4 pb-3 pt-3 md:px-8">
+          <QuestionBox
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={setInput}
+            onSubmit={ask}
+            busy={busy}
+            placement="above"
             placeholder="Tulis pertanyaan tentang akademik atau administrasi..."
-            className="min-w-0 flex-1 rounded border border-gray-300 px-3 py-2 text-sm"
-            maxLength={1000}
+            ariaLabel="Pertanyaan"
+            buttonLabel={<><IconSend size={16} /><span className="hidden sm:inline">Kirim</span></>}
+            buttonAriaLabel="Kirim pertanyaan"
+            className="mx-auto max-w-3xl"
+            inputClassName="min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-[15px] shadow-sm outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:ring-4 focus:ring-red-100"
+            buttonClassName="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-red-700 disabled:opacity-50"
           />
-          <button disabled={busy} className="shrink-0 rounded bg-red-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
-            Kirim
-          </button>
-        </form>
+          <p className="mx-auto mt-1.5 max-w-3xl text-center text-[11px] text-gray-400">
+            Asisten AI bisa keliru. Periksa sumbernya, atau hubungi staf untuk keputusan resmi.
+          </p>
+        </div>
       </main>
     </AppShell>
   );

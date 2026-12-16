@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import QuestionBox from "@/components/QuestionBox";
 import { User } from "@/lib/auth";
 import { CALENDAR_SOURCE, countdown, formatRange, upcoming } from "@/lib/calendar";
 import { api, formatTime, RequestSummary, STATUS_LABEL, STATUS_STYLE } from "@/lib/support";
@@ -37,37 +38,48 @@ export default function StudentHome({ user }: { user: User }) {
 
   const open = requests.filter((r) => r.status !== "selesai");
 
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (question.trim().length >= 2) router.push(askUrl(question.trim()));
+  function ask(q: string) {
+    if (q.trim().length >= 2) router.push(askUrl(q.trim()));
   }
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <section className="rounded-xl bg-red-700 p-5 text-white md:p-8">
-        <h1 className="text-xl font-semibold md:text-2xl">Halo, {user.full_name.split(" ")[0]}</h1>
-        <p className="mt-1 text-sm text-red-50">Tanya soal akademik dan administrasi. Jawaban disertai dokumen sumber dan halamannya.</p>
-        <form onSubmit={onSubmit} className="mt-4 flex gap-2">
-          <input
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            maxLength={1000}
-            aria-label="Pertanyaan"
-            placeholder="Tulis pertanyaan..."
-            className="min-w-0 flex-1 rounded bg-white px-3 py-2 text-sm text-gray-900"
-          />
-          <button className="shrink-0 rounded bg-gray-900 px-4 py-2 text-sm font-medium text-white">Tanya</button>
-        </form>
+      {/* Bukan overflow-hidden di section: daftar saran QuestionBox harus bisa keluar dari kotak merah.
+          Lingkaran hiasan dipotong di lapisannya sendiri. */}
+      <section className="relative rounded-2xl bg-gradient-to-br from-red-700 via-red-700 to-red-900 p-5 text-white shadow-sm md:p-8">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10" />
+          <div className="absolute -bottom-24 right-24 h-48 w-48 rounded-full bg-white/5" />
+        </div>
+        <p className="relative text-xs font-medium uppercase tracking-wider text-red-100">Asisten Akademik S1 Sistem Informasi</p>
+        <h1 className="relative mt-1 text-2xl font-semibold md:text-3xl">Halo, {user.full_name.split(" ")[0]} 👋</h1>
+        <p className="relative mt-1 max-w-2xl text-sm text-red-50">Tanya soal akademik dan administrasi. Jawaban disertai dokumen sumber dan halamannya.</p>
+        <QuestionBox
+          value={question}
+          onChange={setQuestion}
+          onSubmit={ask}
+          placement="below"
+          ariaLabel="Pertanyaan"
+          placeholder="Tulis pertanyaan, misalnya: Apa syarat cuti akademik?"
+          buttonLabel="Tanya"
+          className="relative mt-5"
+          inputClassName="min-w-0 flex-1 rounded-xl bg-white px-4 py-3 text-[15px] text-gray-900 shadow-sm outline-none placeholder:text-gray-400 focus:ring-4 focus:ring-white/30"
+          buttonClassName="shrink-0 rounded-xl bg-gray-900 px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-black"
+        />
       </section>
 
       <section>
-        <h2 className="font-semibold">Sering dibutuhkan</h2>
+        <h2 className="font-semibold text-gray-900">Sering dibutuhkan</h2>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {TOPICS.map((t) => (
-            <Link key={t.title} href={askUrl(t.question)} className="rounded-lg border border-gray-200 bg-white p-4 hover:border-red-400">
-              <span aria-hidden className="text-xl">{t.icon}</span>
-              <p className="mt-1 text-sm font-medium">{t.title}</p>
-              <p className="mt-0.5 text-xs text-gray-500">{t.question}</p>
+            <Link
+              key={t.title}
+              href={askUrl(t.question)}
+              className="group rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-red-300 hover:shadow"
+            >
+              <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-lg">{t.icon}</span>
+              <p className="mt-2 text-sm font-semibold text-gray-900 group-hover:text-red-800">{t.title}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-gray-500">{t.question}</p>
             </Link>
           ))}
         </div>
@@ -75,8 +87,8 @@ export default function StudentHome({ user }: { user: User }) {
 
       <div className="grid gap-4 lg:grid-cols-2">
         {dates.length > 0 && (
-          <section className="rounded-lg border border-gray-200 bg-white p-4">
-            <h2 className="font-semibold">Tanggal penting</h2>
+          <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm md:p-5">
+            <h2 className="font-semibold text-gray-900">Tanggal penting</h2>
             <ul className="mt-2 divide-y divide-gray-100">
               {dates.map((d) => (
                 <li key={d.title} className="flex items-start justify-between gap-3 py-2 text-sm">
@@ -94,8 +106,8 @@ export default function StudentHome({ user }: { user: User }) {
           </section>
         )}
 
-        <section className="rounded-lg border border-gray-200 bg-white p-4">
-          <h2 className="font-semibold">Aktivitas Anda</h2>
+        <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm md:p-5">
+          <h2 className="font-semibold text-gray-900">Aktivitas Anda</h2>
           {open.map((r) => (
             <Link key={r.id} href="/bantuan" className="mt-2 flex items-center justify-between gap-3 rounded bg-gray-50 px-3 py-2 text-sm hover:bg-gray-100">
               <span className="truncate">{r.subject}</span>

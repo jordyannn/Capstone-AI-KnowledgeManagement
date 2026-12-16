@@ -24,9 +24,73 @@ type Stats = {
   per_day: { date: string; questions: number; escalated: number }[];
 };
 
+type ProviderState = { label: string; model: string; role: "utama" | "cadangan" | "lokal"; resting_reason: string | null; seconds_left: number | null };
+type LLMStatus = { chain: ProviderState[]; cache_entries: number; cache_hits: number; cache_misses: number };
+
+const ROLE_LABEL = { utama: "Utama", cadangan: "Cadangan", lokal: "Lokal (terakhir)" };
+
+function timeLeft(seconds: number): string {
+  if (seconds < 90) return `${seconds} dtk`;
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes} mnt`;
+  const hours = Math.floor(minutes / 60);
+  return minutes % 60 ? `${hours} jam ${minutes % 60} mnt` : `${hours} jam`;
+}
+
+/** Rantai model AI: model yang kena batas kuota diistirahatkan dan pertanyaan dijawab model berikutnya. */
+function ModelStatus({ feedbackUp, feedbackDown }: { feedbackUp: number; feedbackDown: number }) {
+  const [st, setSt] = useState<LLMStatus | null>(null);
+  useEffect(() => {
+    api<LLMStatus>("/api/admin/stats/llm").then(setSt).catch(() => setSt(null));
+  }, []);
+  const rated = feedbackUp + feedbackDown;
+  const lookups = st ? st.cache_hits + st.cache_misses : 0;
+  return (
+    <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
+      <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <h3 className="text-sm font-medium">Model AI</h3>
+        <p className="mt-0.5 text-xs text-gray-500">Dicoba berurutan. Model yang gagal atau kena batas kuota diistirahatkan sementara.</p>
+        {!st && <p className="mt-2 text-sm text-gray-400">Memuat status model...</p>}
+        <ul className="mt-2 divide-y divide-gray-100">
+          {st?.chain.map((p, i) => (
+            // Nama model punya lebar minimum: bila barisnya sempit, peran dan status pindah ke baris bawah
+            // (rata kanan) alih-alih memotong nama modelnya.
+            <li key={`${p.label}-${p.model}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5 text-sm">
+              <span className="w-5 text-xs tabular-nums text-gray-400">{i + 1}.</span>
+              <span className="min-w-[11rem] flex-1 truncate" title={`${p.label} · ${p.model}`}>
+                {p.label} <span className="text-gray-500">· {p.model}</span>
+              </span>
+              <span className="ml-auto flex items-center gap-2">
+                <span className="text-xs text-gray-500">{ROLE_LABEL[p.role]}</span>
+                {p.resting_reason ? (
+                  <span className="rounded bg-amber-50 px-2 py-0.5 text-xs text-amber-800">
+                    {p.resting_reason}, dicoba lagi {timeLeft(p.seconds_left ?? 0)}
+                  </span>
+                ) : (
+                  <span className="rounded bg-green-50 px-2 py-0.5 text-xs text-green-700">siap</span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <h3 className="text-sm font-medium">Kualitas & efisiensi</h3>
+        <p className="mt-2 text-2xl font-semibold tabular-nums">{rated ? `${Math.round((100 * feedbackUp) / rated)}%` : "-"}</p>
+        <p className="text-xs text-gray-500">jawaban dinilai membantu (👍 {feedbackUp} · 👎 {feedbackDown})</p>
+        {st && (
+          <p className="mt-3 text-xs text-gray-500">
+            Cache jawaban: {st.cache_entries} tersimpan, dipakai {st.cache_hits} dari {lookups} kali sejak backend dimulai.
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Card({ label, value, note }: { label: string; value: string | number; note?: string }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4">
+    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
       <p className="text-xs text-gray-500">{label}</p>
       <p className="mt-1 text-2xl font-semibold tabular-nums">{value}</p>
       {note && <p className="mt-0.5 text-xs text-gray-500">{note}</p>}
@@ -75,7 +139,8 @@ export default function StaffDashboard() {
           note={`median · ${s.support_livechat} livechat, ${s.support_ticket} tiket`}
         />
       </div>
-      <div className="rounded-lg border border-gray-200 bg-white p-4">
+      <ModelStatus feedbackUp={s.feedback_up} feedbackDown={s.feedback_down} />
+      <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
         <h3 className="text-sm font-medium">Topik yang paling sering ditanyakan</h3>
         <p className="mt-0.5 flex flex-wrap gap-x-4 text-xs text-gray-600">
           <span><span aria-hidden className="mr-1 inline-block h-2 w-2 rounded-sm bg-gray-700" />terjawab</span>
@@ -105,7 +170,7 @@ export default function StaffDashboard() {
         </p>
       </div>
       <div className="grid gap-3 lg:grid-cols-2">
-        <div className="rounded-lg border border-gray-200 bg-white p-4">
+        <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <p className="text-xs font-medium text-gray-600">Pertanyaan per hari (merah = dieskalasi)</p>
           {s.per_day.length === 0 && <p className="mt-2 text-sm text-gray-400">Belum ada data.</p>}
           <ul className="mt-2 space-y-1">
@@ -121,7 +186,7 @@ export default function StaffDashboard() {
             ))}
           </ul>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-white p-4">
+        <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <p className="text-xs font-medium text-gray-600">Kategori bantuan staf</p>
           {Object.keys(s.by_category).length === 0 && <p className="mt-2 text-sm text-gray-400">Belum ada permintaan bantuan.</p>}
           <ul className="mt-2 space-y-1 text-sm">
