@@ -9,7 +9,7 @@ BM25 ditulis tanpa dependensi tambahan supaya image worker tidak perlu dibangun 
 import math
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.retrieval.search import Hit
 
@@ -71,6 +71,105 @@ def is_toc(text: str) -> bool:
     return len(_DOTS.findall(text)) >= 3
 
 
+_WORD = re.compile(r"[a-z]+")
+
+
+def _deletes1(word: str) -> set[str]:
+    return {word[:i] + word[i + 1:] for i in range(len(word))}
+
+
+_KEY_ROWS = ("qwertyuiop", "asdfghjkl", "zxcvbnm")
+
+
+def _keyboard_neighbours() -> dict[str, frozenset[str]]:
+    """Tombol yang bersebelahan di keyboard QWERTY (perkiraan: kiri/kanan, dan tiga tombol terdekat di baris atas/bawah)."""
+    near: dict[str, set[str]] = {}
+    for r, row in enumerate(_KEY_ROWS):
+        for i, key in enumerate(row):
+            around = near.setdefault(key, set())
+            around.update(row[j] for j in (i - 1, i + 1) if 0 <= j < len(row))
+            for other in (r - 1, r + 1):
+                if 0 <= other < len(_KEY_ROWS):
+                    around.update(_KEY_ROWS[other][j] for j in (i - 1, i, i + 1) if 0 <= j < len(_KEY_ROWS[other]))
+    return {k: frozenset(v) for k, v in near.items()}
+
+
+_NEAR_KEYS = _keyboard_neighbours()
+
+
+def plausible_typo(typed: str, word: str) -> bool:
+    """Satu huruf diganti hanya dianggap salah ketik bila tombolnya bersebelahan ("sudang" -> "sidang"), bukan kata
+    lain yang kebetulan mirip ("resep" bukan salah ketik "reset", "rendang" bukan "rentang"). Huruf kurang, lebih,
+    atau tertukar selalu dianggap salah ketik."""
+    if len(typed) != len(word):
+        return True
+    diff = [i for i in range(len(typed)) if typed[i] != word[i]]
+    return len(diff) != 1 or word[diff[0]] in _NEAR_KEYS.get(typed[diff[0]], frozenset())
+
+
+def within_one_edit(a: str, b: str) -> bool:
+    """Jarak Damerau-Levenshtein <= 1: satu huruf disisipkan, dihapus, diganti, atau dua huruf bersebelahan tertukar."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1 and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    short, long_ = (a, b) if len(a) < len(b) else (b, a)
+    i = 0
+    while i < len(short) and short[i] == long_[i]:
+        i += 1
+    return short[i:] == long_[i + 1:]
+
+
+# Kata tidak baku yang sering ditulis mahasiswa. Bukan salah ketik, jadi tidak "dikoreksi" (mis. "gimana" -> "dimana").
+_INFORMAL = frozenset(
+    "gimana gmana gimane kenapa knapa ngapain nggak ngga enggak engga gitu gituu begitu kayak kayaknya banget "
+    "bener beneran emang emangnya sampe pengen pingin udah udahan belom belum gapapa makasih terimakasih tolong "
+    "dimana kemana darimana kapankah berapakah bagaimanakah apakah".split()
+)
+
+
+class Speller:
+    """Koreksi salah ketik satu huruf (16 Des 2026), mis. "yudisum" -> "yudisium", "persyratan" -> "persyaratan".
+
+    Mahasiswa sering salah ketik, dan BM25 tidak menemukan kata yang tidak persis sama. Hanya kata yang TIDAK ada
+    di korpus (minimal 5 huruf) yang dikoreksi, ke kata korpus terdekat (Damerau-Levenshtein 1) yang paling sering
+    muncul. Kata hasil koreksi DITAMBAHKAN ke kueri, bukan mengganti: koreksi yang keliru hanya menambah satu kata.
+    Indeks memakai varian "hapus satu huruf" (gaya SymSpell) supaya pencarian kandidat cepat."""
+
+    MIN_QUERY_LEN = 5
+
+    def __init__(self, counts: Counter, known_stems: set[str] | None = None):
+        self.counts = counts
+        # Bentuk dasar yang ada di korpus: "bayar" tidak muncul persis, tetapi "pembayaran" ada, jadi bukan salah ketik.
+        self.known_stems = known_stems or set()
+        self.index: dict[str, list[str]] = {}
+        for word, n in counts.items():
+            if len(word) < self.MIN_QUERY_LEN - 1 or n < 2:
+                continue
+            for variant in _deletes1(word) | {word}:
+                self.index.setdefault(variant, []).append(word)
+
+    def correct(self, word: str) -> str | None:
+        if (len(word) < self.MIN_QUERY_LEN or word in self.counts or word in _STOP or word in _INFORMAL
+                or stem(word) in self.known_stems):
+            return None
+        candidates: set[str] = set()
+        for variant in _deletes1(word) | {word}:
+            candidates.update(self.index.get(variant, ()))
+        found = [c for c in candidates if within_one_edit(word, c) and plausible_typo(word, c)]
+        return max(found, key=lambda c: (self.counts[c], c)) if found else None
+
+    def fix(self, query: str) -> tuple[str, dict[str, str]]:
+        """(kueri + kata hasil koreksi dalam kurung, {salah ketik: koreksi})."""
+        corrections = {w: c for w in dict.fromkeys(_WORD.findall(query.lower())) if (c := self.correct(w))}
+        if not corrections:
+            return query, {}
+        return f"{query} ({' '.join(dict.fromkeys(corrections.values()))})", corrections
+
+
 @dataclass
 class _Doc:
     hit: Hit
@@ -85,10 +184,12 @@ class BM25Index:
         self.df: Counter = Counter()
         self.avgdl = 0.0
         self.excluded_documents: set[str] = set()  # dipakai juga untuk menyaring hasil vektor
+        self.speller = Speller(Counter())
 
     @classmethod
     def from_collection(cls, collection) -> "BM25Index":
         index = cls()
+        words: Counter = Counter()
         data = collection.get(include=["documents", "metadatas"])
         for text, meta in zip(data["documents"], data["metadatas"]):
             if meta.get("category") in EXCLUDED_CATEGORIES:
@@ -114,7 +215,9 @@ class BM25Index:
             tf = Counter(tokens)
             index.docs.append(_Doc(hit, tf, len(tokens)))
             index.df.update(tf.keys())
+            words.update(_WORD.findall(f"{hit.title} {text}".lower()))
         index.avgdl = sum(d.length for d in index.docs) / max(len(index.docs), 1)
+        index.speller = Speller(words, set(index.df))
         return index
 
     def search(self, query: str, k: int) -> list[Hit]:
@@ -157,4 +260,37 @@ def fuse(vector_hits: list[Hit], bm25_hits: list[Hit], k: int) -> list[Hit]:
             out.append(h)
             if len(out) == k:
                 return out
+    return out
+
+
+def _join(a: str, b: str) -> str:
+    """Sambung dua potongan berurutan tanpa mengulang bagian yang tumpang tindih (overlap chunking 200 karakter)."""
+    for n in range(min(len(a), len(b), 400), 20, -1):
+        if a.endswith(b[:n]):
+            return a + b[n:]
+    return f"{a}\n{b}"
+
+
+def attach_neighbours(top: list[Hit], rest: list[Hit]) -> list[Hit]:
+    """Potongan tetangga (chunk_index +-1, dokumen dan halaman sama) yang nyaris lolos, yaitu ada di `rest`
+    (peringkat berikutnya hasil fuse), disambung ke hit-nya. Jawaban yang terbelah di batas potongan (mis. definisi
+    SSO di potongan 0, tautan panduannya di potongan 1) jadi utuh tanpa mengambil slot sumber lain.
+
+    Simulasi 16 Des 2026 pada 56 soal eval (tanpa LLM, fakta kunci ada di konteks atau tidak): 52 -> 55 soal,
+    termasuk kal-05 dan ta-01 yang gagal di eval, dengan konteks +10%. Menaikkan top-k 4 -> 5: 53 soal, konteks +27%."""
+    used: set[int] = set()
+    out: list[Hit] = []
+    for h in top:
+        text = h.text
+        for i, c in enumerate(rest):
+            if i in used or (c.document_id, c.page_number) != (h.document_id, h.page_number):
+                continue
+            if c.chunk_index == h.chunk_index + 1:
+                text = _join(text, c.text)
+            elif c.chunk_index == h.chunk_index - 1:
+                text = _join(c.text, text)
+            else:
+                continue
+            used.add(i)
+        out.append(replace(h, text=text) if text != h.text else h)
     return out

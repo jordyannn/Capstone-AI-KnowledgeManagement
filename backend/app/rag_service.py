@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from app.core.config import get_settings
 from app.ingest.embedding import SentenceTransformerEmbedder
 from app.ingest.vectorstore import get_collection
-from app.retrieval.hybrid import BM25Index, fuse, is_toc
+from app.retrieval.hybrid import BM25Index, attach_neighbours, fuse, is_toc
 from app.retrieval.search import search
 
 app = FastAPI(title="KMS retrieval service")
@@ -87,14 +87,20 @@ def expand_query(query: str) -> str:
 
 @app.post("/search")
 def do_search(body: SearchRequest) -> dict:
+    """Hasil: {"hits": [...], "corrections": {salah ketik: koreksi}}. Salah ketik satu huruf dikoreksi dulu
+    (kata koreksi ditambahkan ke kueri, lihat Speller), baru istilah sehari-hari diperluas (SYNONYMS).
+    Potongan tetangga dari peringkat k+1..2k disambung ke hit-nya (attach_neighbours); jumlah hit tetap k."""
     embedder, collection = _ready()
     pool = max(body.k * 4, 20)
     bm25 = _bm25()
-    query = expand_query(body.query)
+    query, corrections = bm25.speller.fix(body.query)
+    query = expand_query(query)
     vector_hits = [
         h for h in search(query, embedder, collection, k=pool, role=body.role)
         if h.document_id not in bm25.excluded_documents and not is_toc(h.text)
     ]
     # Catatan: BM25 belum memfilter peran. Aman selama semua dokumen "publik" (scope mahasiswa).
     keyword_hits = bm25.search(query, k=pool)
-    return {"hits": [asdict(h) for h in fuse(vector_hits, keyword_hits, k=body.k)]}
+    ranked = fuse(vector_hits, keyword_hits, k=body.k * 2)
+    hits = attach_neighbours(ranked[: body.k], ranked[body.k :])
+    return {"hits": [asdict(h) for h in hits], "corrections": corrections}
