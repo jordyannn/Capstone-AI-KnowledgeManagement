@@ -66,19 +66,32 @@ def _history_text(turns: list[Turn]) -> str:
     return "\n".join(lines)
 
 
+# Contoh kedua (ganti topik) ditambahkan setelah uji 15 Des 2026: kata kunci pendek tentang topik lain ("peminatan
+# SAGE" sesudah bertanya soal yudisium) ikut dianggap lanjutan dan dicampur dengan topik lama, sehingga gagal
+# ditemukan. Contoh dan istilah di prompt sengaja tidak ada di set uji (eval_followup.jsonl, tests/) supaya hasil
+# uji tidak terbantu contoh yang sama.
 _REWRITE_PROMPT = """Tugasmu menulis ulang PERTANYAAN LANJUTAN mahasiswa menjadi satu pertanyaan lengkap yang bisa dipahami tanpa membaca percakapan.
 Aturan:
-- Ambil topik yang hilang dari PERCAKAPAN. Utamakan giliran terakhir.
-- Jika pertanyaan sudah lengkap atau mengganti topik, salin apa adanya.
+- Jika pertanyaan hanya bisa dipahami lewat percakapan (misalnya "kalau untuk S2?", "biayanya berapa?", "wajib datang langsung?"), lengkapi dengan topik dari PERCAKAPAN. Utamakan giliran terakhir.
+- Jika pertanyaan menyebut topik lain yang belum dibahas, termasuk bila hanya berupa kata kunci atau nama (istilah, lab, layanan, mata kuliah, dokumen), itu pergantian topik: salin apa adanya tanpa topik lama.
+- Jika pertanyaan sudah lengkap, salin apa adanya.
 - Jangan menjawab. Jangan menambah angka, tanggal, atau syarat yang tidak ada di pertanyaan.
+- Pertahankan singkatan dan istilah persis seperti ditulis mahasiswa (misalnya S2, SKPI, TOEFL); jangan menggantinya dengan kepanjangan atau istilah lain.
 - Balas hanya dengan satu pertanyaan dalam satu baris, tanpa tanda kutip.
 
-Contoh:
+Contoh 1:
 PERCAKAPAN:
 Mahasiswa: Berapa lama masa berlaku kartu perpustakaan mahasiswa?
 Asisten: Kartu perpustakaan berlaku satu tahun.
 PERTANYAAN LANJUTAN: kalau untuk dosen?
-Jawaban: Berapa lama masa berlaku kartu perpustakaan dosen?"""
+Jawaban: Berapa lama masa berlaku kartu perpustakaan dosen?
+
+Contoh 2:
+PERCAKAPAN:
+Mahasiswa: Berapa lama masa berlaku kartu perpustakaan mahasiswa?
+Asisten: Kartu perpustakaan berlaku satu tahun.
+PERTANYAAN LANJUTAN: beasiswa prestasi
+Jawaban: beasiswa prestasi"""
 
 
 def _first_line(text: str) -> str:
@@ -96,13 +109,13 @@ def standalone(question: str, turns: list[Turn], provider: llm.Provider) -> str:
     history = _history_text(turns)
     try:
         out = _first_line(
-            llm.generate(
+            llm.generate_any(
                 provider,
                 [
                     {"role": "system", "content": _REWRITE_PROMPT},
                     {"role": "user", "content": f"PERCAKAPAN:\n{history}\nPERTANYAAN LANJUTAN: {question}\nJawaban:"},
                 ],
-            )
+            )[0]
         )
     except llm.LLMError:
         out = ""
@@ -111,7 +124,29 @@ def standalone(question: str, turns: list[Turn], provider: llm.Provider) -> str:
     known = set(_NUMBER.findall(question)) | {n for t in turns for n in _NUMBER.findall(t.question)}
     if not out or len(out) > 300 or not set(_NUMBER.findall(out)) <= known:
         return f"{turns[-1].question} {question}"
+    # Uji 16 Des 2026 (model lokal): "bikinnya di mana?" ditulis ulang menjadi JAWABAN ("Surat Keputusan ... dibuat
+    # di kantor Dekan."), dan "pendaftarannya kapan?" disalin apa adanya sehingga yang dicari pendaftaran beasiswa.
+    if ("?" in question and "?" not in out) or (_same(out, question) and _bare_reference(question)):
+        return f"{turns[-1].question} {question}"
     return out
+
+
+# Kata tanya dan kata isi-kosong; sisanya kata yang menyebut topik.
+_FILLER = frozenset(
+    "apa apakah bagaimana gimana gmn berapa kapan siapa mana dimana di ke dari kenapa mengapa yang itu ini tersebut "
+    "tadi terus trus lalu kalau kalo klo dong sih ya juga aja saja bisa boleh harus perlu".split()
+)
+
+
+def _same(a: str, b: str) -> bool:
+    return re.findall(r"\w+", a.lower()) == re.findall(r"\w+", b.lower())
+
+
+def _bare_reference(question: str) -> bool:
+    """Pertanyaan yang topiknya hanya rujukan "-nya" ("pendaftarannya kapan?", "bikinnya di mana?"): tanpa
+    percakapan sebelumnya tidak jelas apa yang ditanyakan, jadi tidak boleh disalin apa adanya."""
+    content = [w for w in re.findall(r"[a-z]+", question.lower()) if w not in _FILLER]
+    return bool(content) and all(w.endswith("nya") and len(w) > 5 for w in content)
 
 
 _QUERIES_PROMPT = f"""Pencarian di dokumen resmi kampus (pedoman akademik, kalender pendidikan, kurikulum, panduan tugas akhir, kerja praktik, kegiatan kemahasiswaan, layanan prodi) gagal untuk pertanyaan mahasiswa berikut.
@@ -125,10 +160,10 @@ Aturan:
 def alternative_queries(question: str, provider: llm.Provider) -> list[str]:
     """Maksimal 3 kueri alternatif, atau [] bila di luar topik / model gagal."""
     try:
-        out = llm.generate(
+        out = llm.generate_any(
             provider,
             [{"role": "system", "content": _QUERIES_PROMPT}, {"role": "user", "content": question}],
-        )
+        )[0]
     except llm.LLMError:
         return []
     if NOT_ACADEMIC in out.upper():

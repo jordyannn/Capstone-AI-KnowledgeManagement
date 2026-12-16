@@ -43,12 +43,17 @@ class Settings(BaseSettings):
     chat_memory_turns: int = 3
     # Cari sekali lagi dengan istilah lain sebelum mengeskalasi ke staf.
     chat_retry_search: bool = True
+    # Cache jawaban untuk pertanyaan + potongan dokumen yang sama (lihat app/answer_cache.py).
+    chat_cache_enabled: bool = True
+    chat_cache_ttl_hours: float = 72.0
+    chat_cache_max_entries: int = 1000
 
     # Pilihan model (seperti proyek KP): lokal (Ollama) selalu ada dan menjadi bawaan. Model komersial
     # hanya muncul bila COMMERCIAL_LLM_ENABLED=true DAN API key penyedianya terisi. Pertanyaan yang
     # memuat data pribadi atau kata sensitif selalu dijawab model lokal, apa pun pilihan pengguna.
     commercial_llm_enabled: bool = False
-    # Model yang dipakai bila pengguna tidak memilih (kode: lokal, groq, gemini, mistral, cloudflare).
+    # Model yang dipakai bila pengguna tidak memilih (kode: lokal, groq, gemini, mistral, cloudflare, openrouter,
+    # kustom).
     # Bila model itu tidak tersedia (komersial belum diaktifkan atau API key kosong), dipakai model lokal.
     llm_default: str = "lokal"
     commercial_max_tokens: int = 1024
@@ -62,6 +67,18 @@ class Settings(BaseSettings):
     cloudflare_api_token: str = ""
     cloudflare_account_id: str = ""
     cloudflare_model: str = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    # OpenRouter: pilih model berakhiran ":free" supaya tidak memotong saldo. Kosong = tidak dipakai.
+    openrouter_api_key: str = ""
+    openrouter_model: str = ""
+    # Satu penyedia bergaya OpenAI lain tanpa mengubah kode: URL lengkap endpoint /chat/completions.
+    custom_llm_url: str = ""
+    custom_llm_api_key: str = ""
+    custom_llm_model: str = ""
+    custom_llm_label: str = ""
+    # Rantai cadangan bila model pilihan gagal (kuota habis, server sibuk), dicoba berurutan sebelum model lokal.
+    # Format: kode penyedia, opsional ":model" lain dari penyedia yang sama, dipisah koma. Contoh:
+    # "gemini:gemini-3.1-flash-lite,gemini:gemini-flash-latest,groq". Kuota harian Gemini dihitung per model.
+    llm_fallbacks: str = ""
     # Dipisah koma, dicocokkan sebagai bagian kata (huruf kecil).
     sensitive_keywords: str = "rahasia,pribadi,sakit,hamil,psikolog,depresi,kekerasan,pelecehan,disabilitas,kesehatan mental"
 

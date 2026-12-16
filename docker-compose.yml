@@ -40,6 +40,9 @@ services:
       # Memori percakapan (jumlah tanya-jawab terakhir, 0 = mati) dan pencarian ulang sebelum eskalasi.
       CHAT_MEMORY_TURNS: ${CHAT_MEMORY_TURNS:-3}
       CHAT_RETRY_SEARCH: ${CHAT_RETRY_SEARCH:-true}
+      # Cache jawaban (pertanyaan + potongan dokumen + model sama -> jawaban langsung, tanpa model). Lihat README.
+      CHAT_CACHE_ENABLED: ${CHAT_CACHE_ENABLED:-true}
+      CHAT_CACHE_TTL_HOURS: ${CHAT_CACHE_TTL_HOURS:-72}
       # Pilihan model komersial (mati bawaannya). API key hanya dari .env, jangan di-commit.
       COMMERCIAL_LLM_ENABLED: ${COMMERCIAL_LLM_ENABLED:-false}
       # Model bawaan bila pengguna tidak memilih. Pertanyaan berdata pribadi tetap ke model lokal.
@@ -53,6 +56,15 @@ services:
       CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
       CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
       CLOUDFLARE_MODEL: ${CLOUDFLARE_MODEL:-@cf/meta/llama-3.3-70b-instruct-fp8-fast}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      CUSTOM_LLM_URL: ${CUSTOM_LLM_URL:-}
+      CUSTOM_LLM_API_KEY: ${CUSTOM_LLM_API_KEY:-}
+      CUSTOM_LLM_MODEL: ${CUSTOM_LLM_MODEL:-}
+      CUSTOM_LLM_LABEL: ${CUSTOM_LLM_LABEL:-}
+      # Rantai cadangan bila model bawaan gagal/kuota habis, dicoba berurutan sebelum model lokal (lihat app/llm.py).
+      # Kuota harian Gemini free tier dihitung per model, jadi model Gemini lain tetap bisa dipakai.
+      LLM_FALLBACKS: ${LLM_FALLBACKS:-gemini:gemini-3.1-flash-lite,gemini:gemini-flash-latest,groq}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

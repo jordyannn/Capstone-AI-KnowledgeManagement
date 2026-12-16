@@ -176,3 +176,27 @@ def test_statistik_per_topik(client, make_user, monkeypatch):
     assert client.get("/api/admin/stats").json()["by_topic"] == [
         {"code": "tak", "label": "TAK & kemahasiswaan", "questions": 2, "escalated": 1}
     ]
+
+
+@pytest.mark.parametrize(
+    "question, rewrite",
+    [
+        # Uji 16 Des 2026 (model lokal): disalin apa adanya padahal topiknya hanya rujukan "-nya".
+        ("pendaftarannya kapan?", "pendaftarannya kapan?"),
+        # ... atau malah dijawab, bukan ditulis ulang menjadi pertanyaan.
+        ("bikinnya di mana?", "Surat Keputusan Tugas Akhir dibuat di kantor Dekan Fakultas."),
+    ],
+)
+def test_tulis_ulang_yang_gagal_diganti_pertanyaan_sebelumnya(monkeypatch, question, rewrite):
+    monkeypatch.setattr(llm, "generate", lambda p, m: rewrite)
+    turns = [Turn("Apa syarat wisuda?", "Syaratnya lulus yudisium [1].")]
+    assert standalone(question, turns, llm.local()) == f"Apa syarat wisuda? {question}"
+
+
+def test_tulis_ulang_yang_baik_tetap_dipakai(monkeypatch):
+    monkeypatch.setattr(llm, "generate", lambda p, m: "Kapan pendaftaran wisuda?")
+    turns = [Turn("Apa syarat wisuda?", "Syaratnya lulus yudisium [1].")]
+    assert standalone("pendaftarannya kapan?", turns, llm.local()) == "Kapan pendaftaran wisuda?"
+    # Pertanyaan yang menyebut topik sendiri boleh disalin apa adanya (ganti topik).
+    monkeypatch.setattr(llm, "generate", lambda p, m: "Kapan batas pembayaran BPP?")
+    assert standalone("Kapan batas pembayaran BPP?", turns, llm.local()) == "Kapan batas pembayaran BPP?"

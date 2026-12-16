@@ -1,6 +1,7 @@
 """Pemantauan sederhana untuk admin/staf (UC-07, SCRUM-80).
 
 GET /api/admin/stats?days=30
+GET /api/admin/stats/llm   : rantai model AI (utama, cadangan, lokal), yang sedang diistirahatkan, dan cache jawaban
 Angka dihitung dari percakapan MAHASISWA saja. Percakapan akun admin/staf (mis. skrip evaluasi yang
 login sebagai admin) tidak dihitung, supaya angka mencerminkan pemakaian sebenarnya.
 """
@@ -13,6 +14,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app import answer_cache, llm
 from app.api.support import require_staff
 from app.core.db import get_db
 from app.models import Conversation, Message, Role, SupportMessage, SupportRequest, User
@@ -138,3 +140,33 @@ def stats(
         by_topic=_by_topic(msgs),
         per_day=[DayCount(date=d, questions=v[0], escalated=v[1]) for d, v in sorted(per_day.items())],
     )
+
+
+class ProviderState(BaseModel):
+    label: str
+    model: str
+    role: str  # "utama" | "cadangan" | "lokal"
+    resting_reason: str | None = None  # mis. "batas kuota harian"
+    seconds_left: int | None = None
+
+
+class LLMStatus(BaseModel):
+    chain: list[ProviderState]
+    cache_entries: int
+    cache_hits: int
+    cache_misses: int
+
+
+@router.get("/llm", response_model=LLMStatus)
+def llm_status(staff: User = Depends(require_staff)) -> LLMStatus:
+    """Kenapa jawaban sedang lambat? Model yang kena batas kuota diistirahatkan dan pertanyaan dijawab model
+    berikutnya di rantai (lihat app/llm.py). Status ini hanya di memori backend sejak backend terakhir dimulai."""
+    resting = {(r["code"], r["model"]): r for r in llm.resting_status()}
+    out = []
+    for i, p in enumerate(llm.chain(llm.default())):
+        r = resting.get(p.key)
+        role = "lokal" if p.code == llm.LOCAL else "utama" if i == 0 else "cadangan"
+        out.append(ProviderState(label=p.label, model=p.model, role=role,
+                                 resting_reason=r["reason"] if r else None, seconds_left=r["seconds_left"] if r else None))
+    c = answer_cache.stats()
+    return LLMStatus(chain=out, cache_entries=c["entries"], cache_hits=c["hits"], cache_misses=c["misses"])
