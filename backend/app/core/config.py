@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     secret_key: str = Field(min_length=32)
     jwt_algorithm: str = "HS256"
     # Sesi berakhir bila tidak ada aktivitas selama nilai ini (token diperbarui tiap request terautentikasi).
-    access_token_minutes: int = 30
+    access_token_minutes: int = 60  # NFR Bab III: sesi berakhir setelah 60 menit tanpa aktivitas
     cookie_name: str = "access_token"
     cookie_secure: bool = False
 
@@ -26,6 +26,17 @@ class Settings(BaseSettings):
     embedding_model: str = "intfloat/multilingual-e5-small"
     embedding_batch_size: int = 32
     worker_poll_seconds: float = 5.0
+
+    # Pengelolaan basis pengetahuan oleh admin (F-04). Batas ukuran unggahan juga diatur di nginx
+    # (client_max_body_size), yang harus sedikit lebih besar dari nilai ini.
+    kb_upload_max_mb: int = 20
+    # Impor dari URL hanya untuk domain resmi ini dan subdomainnya (dipisah koma). Sekaligus mencegah
+    # server diminta mengambil alamat internal (SSRF).
+    kb_url_allowed_domains: str = "telkomuniversity.ac.id"
+
+    @property
+    def kb_url_domains(self) -> list[str]:
+        return [d.strip().lower().lstrip(".") for d in self.kb_url_allowed_domains.split(",") if d.strip()]
 
     # Chat RAG versi awal. Retrieval lewat layanan internal "rag" (image worker, punya model embedding);
     # jawaban dari Ollama di host. Skor = kemiripan cosine; di bawah ambang tidak dipakai sebagai konteks.
@@ -58,6 +69,11 @@ class Settings(BaseSettings):
     llm_default: str = "lokal"
     commercial_max_tokens: int = 1024
     commercial_timeout_seconds: float = 60.0
+    # Batas menunggu data pertama dari model cloud pada langkah yang ditunggu pengguna: jawaban bertahap (stream),
+    # memahami pertanyaan lanjutan, dan kueri alternatif. Lewat dari ini, model berikutnya di rantai cadangan dicoba
+    # dan model yang diam diistirahatkan 60 detik. Uji 16 Des malam: dua model Gemini menggantung sampai batas
+    # 60 detik masing-masing, sehingga kata pertama baru muncul setelah 121 detik (dijawab Groq).
+    llm_first_token_seconds: float = 12.0
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-120b"
     gemini_api_key: str = ""

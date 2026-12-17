@@ -2,7 +2,9 @@
 
     python -m app.etl.load_corpus /data/seed/corpus_clean.jsonl
 
-Idempoten: baris dengan content_hash yang sudah ada dilewati, jadi aman dijalankan berulang.
+Idempoten: baris dengan content_hash yang sudah ada dilewati, jadi aman dijalankan berulang. Baris yang
+URL-nya sudah ada sebagai halaman web juga dilewati, supaya halaman yang sudah diambil ulang admin (isinya
+berubah, F-04) tidak masuk lagi sebagai versi lama.
 Dokumen baru berstatus "pending"; ingest worker yang akan meng-index-nya (SCRUM-38).
 """
 
@@ -17,6 +19,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.db import SessionLocal
+from app.etl.web import normalize_url
 from app.models import Document, DocumentPage, Role
 from app.models.document import ROLE_PUBLIC, STATUS_PENDING
 from app.schemas.document import CorpusRow
@@ -69,6 +72,11 @@ def load_corpus(db: Session, path: Path) -> LoadReport:
     report = LoadReport()
     known_roles = {ROLE_PUBLIC, *db.scalars(select(Role.code))}
     seen_hashes = set(db.scalars(select(Document.content_hash)))
+    seen_urls = {
+        normalize_url(u)
+        for u in db.scalars(select(Document.source_url).where(Document.source_type.in_(("web", "seed"))))
+        if u
+    }
     batch: list[Document] = []
 
     def flush() -> None:
@@ -94,10 +102,12 @@ def load_corpus(db: Session, path: Path) -> LoadReport:
             if row.peran_akses_usulan.lower() not in known_roles:
                 report.invalid.append((line_no, f"peran_akses_usulan '{row.peran_akses_usulan}' tidak dikenal"))
                 continue
-            if row.hash_konten in seen_hashes:
+            url = normalize_url(row.url_sumber)
+            if row.hash_konten in seen_hashes or url in seen_urls:
                 report.skipped_duplicate += 1
                 continue
             seen_hashes.add(row.hash_konten)
+            seen_urls.add(url)
             batch.append(_to_document(row))
             if len(batch) >= BATCH_SIZE:
                 flush()

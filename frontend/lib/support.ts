@@ -69,17 +69,24 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  // FormData (unggah file) memakai Content-Type multipart yang diisi browser sendiri beserta boundary-nya.
+  const json = init?.body && !(init.body instanceof FormData);
   const res = await fetch(path, {
     credentials: "same-origin",
     ...init,
-    headers: init?.body ? { "Content-Type": "application/json", ...init.headers } : init?.headers,
+    headers: json ? { "Content-Type": "application/json", ...init?.headers } : init?.headers,
   });
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
-    const detail = typeof data.detail === "string" ? data.detail : "Terjadi kesalahan. Coba lagi.";
+    const detail =
+      typeof data.detail === "string"
+        ? data.detail
+        : res.status === 413
+          ? "File terlalu besar."
+          : "Terjadi kesalahan. Coba lagi.";
     throw new ApiError(res.status, detail);
   }
-  return res.json();
+  return res.status === 204 ? (undefined as T) : res.json();
 }
 
 export const formatTime = (iso: string) =>

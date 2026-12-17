@@ -18,6 +18,24 @@ SUPPORT_REPLY = "bantuan_balas"
 SUPPORT_CLOSE = "bantuan_tutup"
 PRESENCE_ONLINE = "status_online"
 PRESENCE_OFFLINE = "status_offline"
+# Pengelolaan basis pengetahuan (F-04).
+DOC_ADD = "dokumen_tambah"
+DOC_UPDATE = "dokumen_ubah"
+DOC_REINDEX = "dokumen_index_ulang"
+DOC_DELETE = "dokumen_hapus"
+# Direktori tautan layanan (F-08).
+LINK_ADD = "tautan_tambah"
+LINK_UPDATE = "tautan_ubah"
+LINK_DELETE = "tautan_hapus"
+# Manajemen pengguna (F-03). Sandi tidak pernah dicatat.
+USER_ADD = "akun_tambah"
+ROLE_CHANGE = "peran_ubah"
+USER_DEACTIVATE = "akun_nonaktif"
+USER_ACTIVATE = "akun_aktif"
+PASSWORD_RESET = "sandi_reset"
+PASSWORD_CHANGE = "sandi_ganti"
+# Pemantauan percakapan (F-13): admin membuka percakapan mahasiswa.
+CONVERSATION_VIEW = "percakapan_lihat"
 
 
 def _utcnow() -> datetime:
