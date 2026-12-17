@@ -269,7 +269,7 @@ export default function ChatPage() {
                     Jawaban disusun dari dokumen resmi program studi dan kampus, lengkap dengan sumber dan halamannya.
                   </p>
                 </div>
-                <div className="mt-6 grid gap-2 sm:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {EXAMPLES.map((e) => (
                     <button
                       key={e.question}
@@ -283,7 +283,7 @@ export default function ChatPage() {
                 </div>
                 <div className="mt-6 rounded-xl border border-dashed border-gray-300 bg-white/60 p-4">
                   <p className="text-xs font-semibold text-gray-600">Tips agar jawabannya tepat</p>
-                  <ul className="mt-2 grid gap-3 text-xs text-gray-500 sm:grid-cols-3">
+                  <ul className="mt-2 grid grid-cols-1 gap-3 text-xs text-gray-500 sm:grid-cols-3">
                     {TIPS.map((t) => (
                       <li key={t.title}>
                         <span className="block font-medium text-gray-700">{t.title}</span>

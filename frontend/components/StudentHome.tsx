@@ -85,7 +85,7 @@ export default function StudentHome({ user }: { user: User }) {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {dates.length > 0 && (
           <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm md:p-5">
             <h2 className="font-semibold text-gray-900">Tanggal penting</h2>
@@ -110,7 +110,7 @@ export default function StudentHome({ user }: { user: User }) {
           <h2 className="font-semibold text-gray-900">Aktivitas Anda</h2>
           {open.map((r) => (
             <Link key={r.id} href="/bantuan" className="mt-2 flex items-center justify-between gap-3 rounded bg-gray-50 px-3 py-2 text-sm hover:bg-gray-100">
-              <span className="truncate">{r.subject}</span>
+              <span className="min-w-0 truncate">{r.subject}</span>
               <span className={`shrink-0 rounded px-2 py-0.5 text-xs ${STATUS_STYLE[r.status]}`}>{STATUS_LABEL[r.status]}</span>
             </Link>
           ))}
@@ -121,7 +121,7 @@ export default function StudentHome({ user }: { user: User }) {
             {conversations.slice(0, 4).map((c) => (
               <li key={c.id}>
                 <Link href={`/chat#percakapan=${c.id}`} className="flex justify-between gap-3 py-2 text-sm hover:underline">
-                  <span className="truncate">{c.title}</span>
+                  <span className="min-w-0 truncate">{c.title}</span>
                   <span className="shrink-0 text-xs text-gray-500">{formatTime(c.updated_at)}</span>
                 </Link>
               </li>
