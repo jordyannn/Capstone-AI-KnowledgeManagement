@@ -1,0 +1,286 @@
+{
+ "summary": {
+  "label": "batas-total",
+  "model": "bawaan",
+  "target_seconds": 5.0,
+  "first_token": {
+   "n": 27,
+   "median": 1.53,
+   "p90": 10.43,
+   "p95": 13.0,
+   "max": 29.01,
+   "within_target": 21
+  },
+  "done": {
+   "n": 28,
+   "median": 1.92,
+   "p90": 10.54,
+   "p95": 13.99,
+   "max": 42.34,
+   "within_target": 22
+  },
+  "fallback": 18,
+  "first_token_without_fallback": {
+   "n": 10,
+   "median": 1.38,
+   "p90": 6.08,
+   "p95": 10.43,
+   "max": 10.43,
+   "within_target": 8
+  }
+ },
+ "rows": [
+  {
+   "id": "tak-01",
+   "ttft": 10.43,
+   "done": 10.54,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "0409028a-47a7-403a-a959-b153e98562ac"
+  },
+  {
+   "id": "akd-01",
+   "ttft": 6.08,
+   "done": 6.23,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "0c8690d1-3de3-4057-a0fe-8c3392c06b80"
+  },
+  {
+   "id": "akd-02",
+   "ttft": 1.33,
+   "done": 1.43,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "67a1c47c-0fa5-4305-a16d-32e605619e09"
+  },
+  {
+   "id": "akd-03",
+   "ttft": 1.49,
+   "done": 1.6,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "e906a73f-eaac-49ef-9c10-8d712408487c"
+  },
+  {
+   "id": "akd-04",
+   "ttft": 1.0,
+   "done": 1.1,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "405eb6c0-444f-4b95-809b-3a3635188da9"
+  },
+  {
+   "id": "cuti-01",
+   "ttft": 13.0,
+   "done": 13.99,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "fe0bceee-79e9-4b27-adb0-53fb7a88f3fa"
+  },
+  {
+   "id": "cuti-02",
+   "ttft": 2.46,
+   "done": 2.62,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "67d68611-25e1-4f59-b8bb-17d3ce4126b8"
+  },
+  {
+   "id": "kal-01",
+   "ttft": 1.81,
+   "done": 1.91,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "21eae6e6-7c5b-4ced-a666-23aae957b327"
+  },
+  {
+   "id": "kal-02",
+   "ttft": 1.86,
+   "done": 1.93,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "2db4f885-672e-4ff0-a7c2-d35ddaf5abef"
+  },
+  {
+   "id": "kal-03",
+   "ttft": 1.07,
+   "done": 1.19,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "2659d844-f967-4558-8f8c-0933155a09c7"
+  },
+  {
+   "id": "kal-04",
+   "ttft": 0.91,
+   "done": 1.01,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "17d82b83-c041-4a02-b0ef-7ba9accb4355"
+  },
+  {
+   "id": "kal-05",
+   "ttft": 3.19,
+   "done": 3.25,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "5a6c5fe9-fb35-4f8f-9d6b-a71c7150f4cb"
+  },
+  {
+   "id": "ta-01",
+   "ttft": 1.53,
+   "done": 2.36,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "19011819-4349-429b-b8cb-4514871a88e7"
+  },
+  {
+   "id": "ta-02",
+   "ttft": 0.76,
+   "done": 0.77,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "648ca9f4-1f2d-4b5e-bb00-6435e16f34ae"
+  },
+  {
+   "id": "ta-03",
+   "ttft": 6.86,
+   "done": 7.14,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "14e18907-e00b-4b13-94eb-d8c756c1c9c5"
+  },
+  {
+   "id": "ta-04",
+   "ttft": 2.57,
+   "done": 3.44,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "df920c9d-18b3-4236-9170-aa3895d9ca84"
+  },
+  {
+   "id": "ta-05",
+   "ttft": 4.1,
+   "done": 4.11,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "6e02d1ba-1850-43fe-ab7c-7b42dbaa3e92"
+  },
+  {
+   "id": "ta-06",
+   "ttft": 0.95,
+   "done": 1.14,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "2baf7115-d19c-4d6b-8ad1-b0335c6028f8"
+  },
+  {
+   "id": "kp-01",
+   "ttft": 0.83,
+   "done": 1.51,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "157fdc90-27c6-41af-8b4f-2bb121b2b349"
+  },
+  {
+   "id": "kp-02",
+   "ttft": 6.73,
+   "done": 6.77,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "f9aa4b1b-5a97-4b07-9c40-3dfa9df4b3d9"
+  },
+  {
+   "id": "kp-03",
+   "ttft": null,
+   "done": 2.28,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": true,
+   "conversation_id": "497e1521-e196-4780-8c74-9569924193af"
+  },
+  {
+   "id": "mbkm-01",
+   "ttft": 0.41,
+   "done": 0.47,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "98244e70-787d-4990-a2fe-519d3756a817"
+  },
+  {
+   "id": "ai-01",
+   "ttft": 29.01,
+   "done": 42.34,
+   "llm_used": "Lokal (qwen2.5:7b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "973621cb-52d6-4b6b-b850-7d4eb48eb5ca"
+  },
+  {
+   "id": "ai-02",
+   "ttft": 1.39,
+   "done": 1.74,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "522ede59-996b-4f72-8191-d321e12ee94f"
+  },
+  {
+   "id": "kur-01",
+   "ttft": 2.75,
+   "done": 3.26,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "a8f15c9e-1886-4590-a631-32263100766c"
+  },
+  {
+   "id": "web-01",
+   "ttft": 0.89,
+   "done": 0.97,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "307f234f-bb5e-4bac-9d8c-d92d8814dcf0"
+  },
+  {
+   "id": "web-02",
+   "ttft": 1.37,
+   "done": 1.49,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "6cdc50ec-78fc-4e31-a653-21830c5fca88"
+  },
+  {
+   "id": "web-03",
+   "ttft": 1.13,
+   "done": 1.39,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "0a74b8f9-6cd6-4375-86eb-d715154092fb"
+  }
+ ]
+}

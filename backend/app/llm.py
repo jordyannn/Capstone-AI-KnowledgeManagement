@@ -21,15 +21,19 @@ pertanyaan berikutnya tidak menunggu kegagalan yang sama.
 """
 
 import json
+import logging
 import re
 import threading
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
+from typing import TypeVar
 from dataclasses import dataclass
 
 import httpx
 
 from app.core.config import Settings, get_settings
+
+log = logging.getLogger("llm")
 
 LOCAL = "lokal"
 
@@ -250,14 +254,23 @@ def _openai_payload(p: Provider, messages: list[dict], stream: bool) -> dict:
     return body
 
 
-def generate(p: Provider, messages: list[dict]) -> str:
+def _cloud_timeout(read: float | None = None) -> httpx.Timeout:
+    """Batas waktu panggilan model cloud. `read` = lama menunggu data berikutnya; pada stream itu juga batas
+    menunggu kata pertama (lihat Settings.llm_first_token_seconds)."""
+    s = get_settings()
+    return httpx.Timeout(s.commercial_timeout_seconds, read=read or s.commercial_timeout_seconds)
+
+
+def generate(p: Provider, messages: list[dict], read_timeout: float | None = None) -> str:
+    """read_timeout: batas menunggu jawaban model cloud (tanpa stream, jawaban datang sekaligus), bawaan
+    commercial_timeout_seconds. Diperpendek untuk langkah singkat yang ditunggu pengguna."""
     s = get_settings()
     try:
         if p.code == LOCAL:
             r = httpx.post(f"{s.ollama_url}/api/chat", json=_ollama_payload(messages, False), timeout=s.ollama_timeout_seconds)
             r.raise_for_status()
             return r.json()["message"]["content"]
-        r = httpx.post(p.url, json=_openai_payload(p, messages, False), timeout=s.commercial_timeout_seconds,
+        r = httpx.post(p.url, json=_openai_payload(p, messages, False), timeout=_cloud_timeout(read_timeout),
                        headers={"Authorization": f"Bearer {p.api_key}"})
         r.raise_for_status()
         return r.json()["choices"][0]["message"]["content"] or ""
@@ -265,7 +278,43 @@ def generate(p: Provider, messages: list[dict]) -> str:
         raise _error(exc) from exc
 
 
-def generate_any(primary: Provider, messages: list[dict]) -> tuple[str, Provider, str | None]:
+# Pesan untuk model: daftar tetap, atau fungsi penyedia -> daftar bila isinya bergantung pada penyedia yang
+# akhirnya dicoba di rantai cadangan (mis. prompt sistem chat; lihat app/api/chat.py system_prompt()).
+Messages = list[dict] | Callable[[Provider], list[dict]]
+
+
+def _for(p: Provider, messages: Messages) -> list[dict]:
+    return messages(p) if callable(messages) else messages
+
+
+T = TypeVar("T")
+
+
+def _within(seconds: float, fn: Callable[[], T]) -> T:
+    """Jalankan fn dengan batas waktu TOTAL. Timeout httpx berlaku per operasi (sambung, header, tiap potongan),
+    jadi model yang lambat di tiap tahap bisa menahan jauh lebih lama dari batasnya (uji 16 Des: 22 detik untuk
+    batas 12). Lewat batas: LLMError "waktu habis"; panggilan yang tertinggal dibiarkan selesai sendiri di
+    latar (dibatasi timeout httpx-nya) dan hasilnya dibuang."""
+    box: dict = {}
+    done = threading.Event()
+
+    def run() -> None:
+        try:
+            box["value"] = fn()
+        except BaseException as exc:  # noqa: BLE001 - diteruskan ke pemanggil apa adanya
+            box["error"] = exc
+        finally:
+            done.set()
+
+    threading.Thread(target=run, daemon=True, name="llm-batas-waktu").start()
+    if not done.wait(seconds):
+        raise LLMError("timeout", "waktu habis", 60.0)
+    if "error" in box:
+        raise box["error"]
+    return box["value"]
+
+
+def generate_any(primary: Provider, messages: Messages, read_timeout: float | None = None) -> tuple[str, Provider, str | None]:
     """generate() dengan rantai cadangan. Kembalikan (teks, penyedia yang menjawab, alasan pilihan utama
     dilewati atau None). Melempar LLMError hanya bila model lokal pun gagal."""
     reason: str | None = None
@@ -274,10 +323,14 @@ def generate_any(primary: Provider, messages: list[dict]) -> tuple[str, Provider
             reason = reason or why
             continue
         try:
-            return generate(p, messages), p, reason
+            msgs = _for(p, messages)
+            if read_timeout is None or p.code == LOCAL:  # batas ini hanya untuk model cloud (ada cadangannya)
+                return generate(p, msgs), p, reason
+            return _within(read_timeout, lambda p=p, msgs=msgs: generate(p, msgs, read_timeout)), p, reason
         except LLMError as exc:
             if p.code == LOCAL:
                 raise
+            log.warning("model %s gagal (%s), mencoba model berikutnya", label(p), exc.reason)
             rest(p, exc)
             reason = reason or exc.reason
     raise LLMError("tidak ada penyedia", "galat")  # tidak tercapai: lokal selalu ada di ujung rantai
@@ -301,7 +354,7 @@ def stream(p: Provider, messages: list[dict]) -> Iterator[str]:
                     if part.get("done"):
                         break
             return
-        with httpx.stream("POST", p.url, json=_openai_payload(p, messages, True), timeout=s.commercial_timeout_seconds,
+        with httpx.stream("POST", p.url, json=_openai_payload(p, messages, True), timeout=_cloud_timeout(s.llm_first_token_seconds),
                           headers={"Authorization": f"Bearer {p.api_key}"}) as r:
             if getattr(r, "status_code", 200) >= 400:
                 r.read()  # isi galat (mis. jenis kuota) dibutuhkan untuk menentukan lama istirahat
@@ -326,21 +379,22 @@ def _prepend(first: str, rest_: Iterator[str]) -> Iterator[str]:
     yield from rest_
 
 
-def open_stream(primary: Provider, messages: list[dict]) -> tuple[Provider, str | None, Iterator[str]]:
+def open_stream(primary: Provider, messages: Messages) -> tuple[Provider, str | None, Iterator[str]]:
     """stream() dengan rantai cadangan: penyedia dianggap berhasil bila potongan pertamanya datang. Setelah teks
     mulai tampil, kegagalan tidak bisa dialihkan lagi (ditangani pemanggil). Galat model lokal juga diteruskan
     ke pemanggil lewat iterator."""
     reason: str | None = None
     for p in chain(primary):
         if p.code == LOCAL:
-            return p, reason, stream(p, messages)
+            return p, reason, stream(p, _for(p, messages))
         if why := resting_reason(p):
             reason = reason or why
             continue
-        pieces = stream(p, messages)
+        pieces = stream(p, _for(p, messages))
         try:
-            first = next(pieces, "")
+            first = _within(get_settings().llm_first_token_seconds, lambda it=pieces: next(it, ""))
         except LLMError as exc:
+            log.warning("model %s gagal (%s), mencoba model berikutnya", label(p), exc.reason)
             rest(p, exc)
             reason = reason or exc.reason
             continue

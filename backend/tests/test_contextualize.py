@@ -86,7 +86,7 @@ def test_memori_bisa_dimatikan(client, make_user, monkeypatch):
 
 @pytest.mark.parametrize("bad", ["", "Minimal 45 poin untuk D3", "x" * 400])
 def test_tulis_ulang_yang_mencurigakan_ditolak(monkeypatch, bad):
-    monkeypatch.setattr(llm, "generate", lambda p, m: bad)
+    monkeypatch.setattr(llm, "generate", lambda p, m, read_timeout=None: bad)
     turns = [Turn("Berapa poin TAK minimal?", "Minimal 60 poin [1].")]
     assert standalone("kalau D3?", turns, llm.local()) == "Berapa poin TAK minimal? kalau D3?"
 
@@ -126,7 +126,7 @@ def test_pencarian_ulang_tanpa_potongan_baru_langsung_eskalasi(client, make_user
 
 
 def test_di_luar_topik_tidak_dicari_ulang(monkeypatch):
-    monkeypatch.setattr(llm, "generate", lambda p, m: "DI_LUAR_TOPIK")
+    monkeypatch.setattr(llm, "generate", lambda p, m, read_timeout=None: "DI_LUAR_TOPIK")
     assert alternative_queries("Bagaimana resep rendang?", llm.local()) == []
 
 
@@ -188,15 +188,15 @@ def test_statistik_per_topik(client, make_user, monkeypatch):
     ],
 )
 def test_tulis_ulang_yang_gagal_diganti_pertanyaan_sebelumnya(monkeypatch, question, rewrite):
-    monkeypatch.setattr(llm, "generate", lambda p, m: rewrite)
+    monkeypatch.setattr(llm, "generate", lambda p, m, read_timeout=None: rewrite)
     turns = [Turn("Apa syarat wisuda?", "Syaratnya lulus yudisium [1].")]
     assert standalone(question, turns, llm.local()) == f"Apa syarat wisuda? {question}"
 
 
 def test_tulis_ulang_yang_baik_tetap_dipakai(monkeypatch):
-    monkeypatch.setattr(llm, "generate", lambda p, m: "Kapan pendaftaran wisuda?")
+    monkeypatch.setattr(llm, "generate", lambda p, m, read_timeout=None: "Kapan pendaftaran wisuda?")
     turns = [Turn("Apa syarat wisuda?", "Syaratnya lulus yudisium [1].")]
     assert standalone("pendaftarannya kapan?", turns, llm.local()) == "Kapan pendaftaran wisuda?"
     # Pertanyaan yang menyebut topik sendiri boleh disalin apa adanya (ganti topik).
-    monkeypatch.setattr(llm, "generate", lambda p, m: "Kapan batas pembayaran BPP?")
+    monkeypatch.setattr(llm, "generate", lambda p, m, read_timeout=None: "Kapan batas pembayaran BPP?")
     assert standalone("Kapan batas pembayaran BPP?", turns, llm.local()) == "Kapan batas pembayaran BPP?"

@@ -22,6 +22,7 @@ import re
 from dataclasses import dataclass
 
 from app import llm
+from app.core.config import get_settings
 
 NOT_ACADEMIC = "DI_LUAR_TOPIK"
 
@@ -115,6 +116,7 @@ def standalone(question: str, turns: list[Turn], provider: llm.Provider) -> str:
                     {"role": "system", "content": _REWRITE_PROMPT},
                     {"role": "user", "content": f"PERCAKAPAN:\n{history}\nPERTANYAAN LANJUTAN: {question}\nJawaban:"},
                 ],
+                read_timeout=get_settings().llm_first_token_seconds,
             )[0]
         )
     except llm.LLMError:
@@ -163,6 +165,7 @@ def alternative_queries(question: str, provider: llm.Provider) -> list[str]:
         out = llm.generate_any(
             provider,
             [{"role": "system", "content": _QUERIES_PROMPT}, {"role": "user", "content": question}],
+            read_timeout=get_settings().llm_first_token_seconds,
         )[0]
     except llm.LLMError:
         return []

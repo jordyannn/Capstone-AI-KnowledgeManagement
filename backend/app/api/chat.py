@@ -15,13 +15,17 @@ pencarian ulang pun tidak ada potongan yang cukup mirip, atau model menyatakan k
 
 Saran pertanyaan (lihat app/suggest.py): POST /api/chat/suggest untuk autocomplete selagi mengetik, dan
 ChatResponse.suggestions ("Mungkin maksud Anda" saat eskalasi, "Pertanyaan terkait" untuk kata kunci).
+
+Sebelum mencari dokumen, pertanyaan diarahkan dulu (F-07, app/routing.py): permintaan bicara dengan staf langsung
+ditawari eskalasi, pertanyaan tentang tautan/formulir yang ada di direktori (F-08) dijawab dengan kartu tautan,
+sisanya dijawab dari basis pengetahuan dengan tautan terkait di bawahnya.
 """
 
 import json
 import logging
 import re
 import uuid
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Literal
@@ -29,14 +33,15 @@ from typing import Literal
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app import answer_cache, llm, suggest
+from app import answer_cache, llm, routing, suggest
 from app.api.citations import fix_citations
 from app.api.lists import complete_lists
 from app.api.deps import get_current_user
+from app.api.links import LinkCard, active_links
 from app.contextualize import Turn, alternative_queries, needs_context, standalone
 from app.core.config import get_settings
 from app.core.pii import mask as mask_pii
@@ -62,6 +67,21 @@ Aturan:
 6. Jika konteks tidak memuat jawaban atau tidak membahas topik yang ditanyakan, jawab tepat satu kata: {NOT_FOUND}
 7. Jika aturan di konteks berbeda per jenjang (diploma, sarjana, magister, doktor, ekstensi, PJJ), jawab untuk mahasiswa sarjana (S1) reguler kecuali pertanyaan menyebut jenjang lain, dan sebutkan jenjangnya. Jangan menggabungkan aturan dari jenjang yang berbeda.
 8. Jawab dalam Bahasa Indonesia yang jelas dan ringkas, dengan kalimat lengkap. Jangan hanya menjawab "ada", "ya", atau angka: sebutkan isinya, termasuk alamat tautan bila ditanya."""
+
+# Aturan 9 hanya untuk model cloud. Uji 16 Des: "Kapan batas pembayaran BPP semester genap?" dijawab Gemini dengan
+# tanggal AWAL pembayaran tanpa keterangan bahwa batas akhirnya tidak ada di Kalender Pendidikan; dengan aturan ini
+# jawabannya tepat, sedangkan pertanyaan yang batasnya tercantum (perwalian, cuti) tetap dijawab biasa dan yang
+# tidak terjawab tetap dieskalasi. Pada qwen2.5:7b aturan yang sama justru merusak jawaban yang tadinya benar
+# ("batas akhir perwalian" dijawab tidak tercantum), jadi model lokal memakai prompt tanpa aturan 9.
+DEADLINE_RULE = (
+    "9. Jika yang ditanyakan batas akhir atau tenggat suatu kegiatan, tetapi konteks hanya memuat tanggal awal "
+    "kegiatan itu, sebutkan tanggal tersebut sebagai tanggal awal, lalu katakan bahwa batas akhirnya tidak tercantum "
+    "di dokumen. Jika konteks sama sekali tidak memuat tanggal kegiatan itu, ikuti aturan 6."
+)
+
+
+def system_prompt(provider: llm.Provider) -> str:
+    return SYSTEM_PROMPT if provider.code == llm.LOCAL else f"{SYSTEM_PROMPT}\n{DEADLINE_RULE}"
 
 # "Belum ditemukan", bukan "tidak ada": jawaban bisa saja ada tetapi tidak terambil karena istilahnya berbeda
 # (uji 15 Des: "SAGE" saja dieskalasi padahal dokumen Lab SAGE ada). Ajakan menulis ulang melengkapi saran
@@ -119,6 +139,10 @@ class ChatResponse(BaseModel):
     spelling: dict[str, str] = {}
     # True bila jawaban diambil dari cache (pertanyaan dan potongan dokumen yang sama, lihat app/answer_cache.py).
     cached: bool = False
+    # F-07: "pengetahuan" (RAG), "layanan" (dijawab dengan tautan), atau "eskalasi" (minta dihubungkan ke staf).
+    route: str = routing.ROUTE_KNOWLEDGE
+    # F-08: tautan layanan resmi yang cocok dengan pertanyaan.
+    links: list[LinkCard] = []
 
 
 class ModelOption(BaseModel):
@@ -144,7 +168,14 @@ class StoredMessage(BaseModel):
     reason: str | None
     feedback: str | None
     llm_used: str | None = None
+    route: str | None = None
+    links: list[LinkCard] = []
     created_at: datetime
+
+    @field_validator("links", mode="before")
+    @classmethod
+    def _no_links(cls, value):
+        return value or []  # pesan sebelum F-08 tersimpan dengan links NULL
 
 
 class ConversationDetail(ConversationSummary):
@@ -185,6 +216,8 @@ def _save_answer(db: Session, conv: Conversation, resp: ChatResponse) -> ChatRes
         escalated=resp.escalate,
         reason=resp.reason,
         llm_used=resp.llm_used,
+        route=resp.route,
+        links=[link.model_dump() for link in resp.links],
     )
     db.add(msg)
     conv.updated_at = _now()
@@ -223,26 +256,33 @@ def _no_context(hits: list[dict]) -> ChatResponse | None:
     return None
 
 
-def _messages(question: str, hits: list[dict]) -> list[dict]:
-    return [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"KONTEKS:\n{_context(hits)}\n\nPERTANYAAN: {question}"},
-    ]
+def _messages(question: str, hits: list[dict]) -> Callable[[llm.Provider], list[dict]]:
+    """Pesan untuk model. Prompt sistem dipilih per penyedia yang dicoba di rantai cadangan (lihat system_prompt)."""
+    user = {"role": "user", "content": f"KONTEKS:\n{_context(hits)}\n\nPERTANYAAN: {question}"}
+    return lambda p: [{"role": "system", "content": system_prompt(p)}, user]
 
 
 def _provider_fields(provider: llm.Provider, note: str | None) -> dict:
     return {"llm_used": llm.label(provider), "llm_note": note}
 
 
-_LATEX = {r"\le": "≤", r"\leq": "≤", r"\ge": "≥", r"\geq": "≥"}
+_LATEX = {"le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "ne": "≠", "neq": "≠", "times": "×", "approx": "≈", "pm": "±", "%": "%"}
+_INLINE_MATH = re.compile(r"\$([^$\n]{1,40})\$")
+
+
+def _plain_math(m: re.Match) -> str:
+    """"$\\le 3,00$" -> "≤ 3,00". Hanya rumus sederhana (simbol, angka); teks lain di antara dua tanda $
+    (mis. "$5 dan $10") dibiarkan apa adanya."""
+    inner = re.sub(r"\\(leq?|geq?|neq?|times|approx|pm|%)(?![A-Za-z])", lambda c: _LATEX[c.group(1)], m.group(1))
+    return m.group(0) if re.search(r"[A-Za-z\\{}^_]", inner) else inner.strip()
 
 
 def _normalize(answer: str) -> str:
     """Seragamkan keluaran antar model. gpt-oss (Groq) menulis sitasi sebagai 【4】 atau 【4†sumber】 dan
     memakai **tebal** Markdown, sedangkan UI menampilkan teks polos dan pemeriksa sitasi mencari [4]."""
     answer = re.sub(r"\s*【(\d+)(?:†[^】]*)?】", r" [\1]", answer)
-    # Gemini menulis simbol perbandingan sebagai LaTeX ("$\\le$ 3,50").
-    answer = re.sub(r"\$\s*(\\leq?|\\geq?|[<>])\s*\$", lambda m: _LATEX.get(m.group(1), m.group(1)), answer)
+    # Gemini menulis simbol perbandingan sebagai LaTeX ("$\\le$ 3,50", "$\\le 3,00$"; eval RAGAS 16 Des).
+    answer = _INLINE_MATH.sub(_plain_math, answer)
     return answer.replace("**", "")
 
 
@@ -385,6 +425,19 @@ def _generate(question: str, hits: list[dict], provider: llm.Provider, note: str
     return _finalize(question, answer, hits).model_copy(update=_provider_fields(used, note))
 
 
+def answer_from(question: str, hits: list[dict], provider: llm.Provider, note: str | None = None) -> tuple[ChatResponse, list[dict]]:
+    """Inti RAG tanpa cache dan penyimpanan: jawab dari `hits`; bila model menyatakan konteks tidak memuat jawaban,
+    cari sekali lagi dengan istilah lain lalu jawab dari potongan baru.
+
+    Mengembalikan (jawaban, potongan yang menjadi konteks jawaban akhir). Dipakai endpoint chat dan evaluasi RAGAS
+    (backend/eval/run_ragas.py), supaya yang dievaluasi persis alur yang dialami mahasiswa.
+    """
+    resp = _no_context(hits) or _generate(question, hits, provider, note)
+    if resp.escalate and (more := _search_again(question, hits, provider)):
+        return _generate(question, more, provider, note), more
+    return resp, hits
+
+
 def _role(user: User) -> str | None:
     return user.role.code if user.role else None
 
@@ -414,7 +467,7 @@ def _cache_key(turn: _Turn, hits: list[dict]) -> str | None:
     if (not get_settings().chat_cache_enabled or turn.masked or llm.is_sensitive(turn.question, [])
             or _no_context(hits) is not None):
         return None
-    return answer_cache.make_key(turn.question, turn.provider.key, SYSTEM_PROMPT, hits)
+    return answer_cache.make_key(turn.question, turn.provider.key, system_prompt(turn.provider), hits)
 
 
 def _cached(key: str | None) -> ChatResponse | None:
@@ -436,21 +489,36 @@ def _save_and_remember(db: Session, turn: _Turn, key: str | None, resp: ChatResp
     return saved
 
 
+def _route(db: Session, turn: _Turn) -> tuple[ChatResponse | None, list[LinkCard]]:
+    """(jawaban langsung tanpa RAG, tautan terkait). Jawaban langsung terisi untuk jalur "eskalasi" dan "layanan"."""
+    decision = routing.classify(turn.asked, turn.question, active_links(db))
+    cards = [LinkCard.model_validate(link) for link in decision.links]
+    if decision.route == routing.ROUTE_ESCALATE:
+        return ChatResponse(answer=routing.STAFF_ANSWER, sources=[], escalate=True, reason=decision.reason,
+                            route=decision.route), []
+    if decision.route == routing.ROUTE_SERVICE:
+        return ChatResponse(answer=routing.service_answer(decision.links), sources=[], escalate=False,
+                            reason=decision.reason, route=decision.route, links=cards), cards
+    return None, cards
+
+
 @router.post("", response_model=ChatResponse)
 def chat(body: ChatRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> ChatResponse:
     turn = _begin(db, user, body)
+    direct, related = _route(db, turn)
+    if direct is not None:
+        return _save_and_remember(db, turn, None, direct)
     hits, turn.spelling = _search(turn.question)
     key = _cache_key(turn, hits)
     seen = hits
     resp = None if body.fresh else _cached(key)
     if resp is None:
-        resp = _no_context(hits) or _generate(turn.question, hits, turn.provider, turn.note)
-        if resp.escalate and (more := _search_again(turn.question, hits, turn.provider)):
-            resp = _generate(turn.question, more, turn.provider, turn.note)
-            seen = hits + more
+        resp, context = answer_from(turn.question, hits, turn.provider, turn.note)
+        if context is not hits:
+            seen = hits + context
         _cache_answer(key, resp)
     resp = _with_suggestions(db, _role(user), turn, seen, resp)
-    return _save_and_remember(db, turn, key, resp)
+    return _save_and_remember(db, turn, key, resp.model_copy(update={"links": related}))
 
 
 def _sse(event: str, data: dict) -> str:
@@ -499,6 +567,16 @@ def _relay(question: str, hits: list[dict], provider: llm.Provider, note: str | 
 def chat_stream(body: ChatRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> StreamingResponse:
     turn = _begin(db, user, body)
     role = _role(user)
+    direct, related = _route(db, turn)
+    if direct is not None:
+        saved = _save_and_remember(db, turn, None, direct)
+
+        def direct_events() -> Iterator[str]:
+            yield _sse("token", {"text": saved.answer})
+            yield _sse("done", saved.model_dump(mode="json"))
+
+        return StreamingResponse(direct_events(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
     hits, turn.spelling = _search(turn.question)  # galat retrieval tetap jadi HTTP 503 biasa, sebelum stream dimulai
     key = _cache_key(turn, hits)
 
@@ -543,7 +621,7 @@ def chat_stream(body: ChatRequest, user: User = Depends(get_current_user), db: S
                 resp = second
                 seen = hits + more
         _cache_answer(key, resp)
-        resp = _with_suggestions(db, role, turn, seen, resp)
+        resp = _with_suggestions(db, role, turn, seen, resp).model_copy(update={"links": related})
         yield _sse("done", _save_and_remember(db, turn, key, resp).model_dump(mode="json"))
 
     # X-Accel-Buffering: Nginx meneruskan tiap event langsung, tidak ditahan di buffer.

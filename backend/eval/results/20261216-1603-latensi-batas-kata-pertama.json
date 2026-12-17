@@ -1,0 +1,286 @@
+{
+ "summary": {
+  "label": "batas-kata-pertama",
+  "model": "bawaan",
+  "target_seconds": 5.0,
+  "first_token": {
+   "n": 28,
+   "median": 1.48,
+   "p90": 17.24,
+   "p95": 26.47,
+   "max": 45.52,
+   "within_target": 21
+  },
+  "done": {
+   "n": 28,
+   "median": 1.94,
+   "p90": 18.54,
+   "p95": 27.08,
+   "max": 47.4,
+   "within_target": 20
+  },
+  "fallback": 26,
+  "first_token_without_fallback": {
+   "n": 2,
+   "median": 3.61,
+   "p90": 5.84,
+   "p95": 5.84,
+   "max": 5.84,
+   "within_target": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "tak-01",
+   "ttft": 5.84,
+   "done": 5.84,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "1f49f293-9655-447c-a7c1-019180ca4e47"
+  },
+  {
+   "id": "akd-01",
+   "ttft": 12.21,
+   "done": 12.32,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "e4e63f42-860e-484c-a9fd-804a8cbbc7b3"
+  },
+  {
+   "id": "akd-02",
+   "ttft": 3.9,
+   "done": 4.08,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "fc5aff04-3f55-4639-9cb9-21d78b3a8d34"
+  },
+  {
+   "id": "akd-03",
+   "ttft": 1.95,
+   "done": 2.12,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "bacfb9da-d578-4575-9a79-d06da9137209"
+  },
+  {
+   "id": "akd-04",
+   "ttft": 2.6,
+   "done": 2.61,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "2a25f680-b6be-4597-93ea-c0e01025ce66"
+  },
+  {
+   "id": "cuti-01",
+   "ttft": 26.47,
+   "done": 27.08,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "c437e598-0205-4d17-af26-9fabbd2127cd"
+  },
+  {
+   "id": "cuti-02",
+   "ttft": 12.89,
+   "done": 13.02,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "4550e56a-b042-4180-bd55-ab3072278f04"
+  },
+  {
+   "id": "kal-01",
+   "ttft": 0.99,
+   "done": 1.21,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "1fb3cfbb-6f97-4383-8f7e-6126efed9f07"
+  },
+  {
+   "id": "kal-02",
+   "ttft": 45.52,
+   "done": 47.4,
+   "llm_used": "Lokal (qwen2.5:7b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "f747fd7d-af49-4fdb-9c09-631e4b7a8559"
+  },
+  {
+   "id": "kal-03",
+   "ttft": 1.55,
+   "done": 1.7,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "98234e11-6055-4f39-ab71-8f831c99d58a"
+  },
+  {
+   "id": "kal-04",
+   "ttft": 1.37,
+   "done": 1.46,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "abc81e4c-25ec-4053-aef2-c66aeb7c481d"
+  },
+  {
+   "id": "kal-05",
+   "ttft": 3.93,
+   "done": 3.99,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "8e8bfd6f-0860-4219-8fbd-4ab037dfc618"
+  },
+  {
+   "id": "ta-01",
+   "ttft": 1.11,
+   "done": 1.86,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "e10aa6aa-45a1-483f-bb18-2acf8b71c6bb"
+  },
+  {
+   "id": "ta-02",
+   "ttft": 1.23,
+   "done": 1.24,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "1b10c66b-9979-4e46-8e37-78060f8d01ea"
+  },
+  {
+   "id": "ta-03",
+   "ttft": 0.97,
+   "done": 1.19,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "b71d5148-068b-473a-ac57-3ca73a2417e8"
+  },
+  {
+   "id": "ta-04",
+   "ttft": 1.38,
+   "done": 8.87,
+   "llm_used": "Gemini (gemini-flash-lite-latest)",
+   "fallback": false,
+   "escalate": false,
+   "conversation_id": "1ae84c9e-520e-4d4a-87f9-fc4f4d0228ef"
+  },
+  {
+   "id": "ta-05",
+   "ttft": 2.0,
+   "done": 2.01,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "dff9304a-cd88-4ccd-b6e5-bd640879f027"
+  },
+  {
+   "id": "ta-06",
+   "ttft": 1.23,
+   "done": 1.4,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "985b5c9c-16e8-4519-8441-2a8ca95ac183"
+  },
+  {
+   "id": "kp-01",
+   "ttft": 0.93,
+   "done": 1.46,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "2b87b0d3-e6c4-49d7-9222-76ecb0cdc910"
+  },
+  {
+   "id": "kp-02",
+   "ttft": 1.4,
+   "done": 1.59,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "5ad83bfb-5907-42f7-bed2-cef1dc981b1d"
+  },
+  {
+   "id": "kp-03",
+   "ttft": 2.89,
+   "done": 2.96,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "db5ce604-47de-407b-9e53-c87c5de1acfc"
+  },
+  {
+   "id": "mbkm-01",
+   "ttft": 1.34,
+   "done": 1.41,
+   "llm_used": "Gemini (gemini-3.1-flash-lite)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "139ad4c7-5f79-4873-96e3-656305bd2c6c"
+  },
+  {
+   "id": "ai-01",
+   "ttft": 13.07,
+   "done": 13.24,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "51280b7d-aaaa-43cf-ac9f-dc005199c897"
+  },
+  {
+   "id": "ai-02",
+   "ttft": 0.61,
+   "done": 0.99,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "a8c34997-9b4b-4c22-a20b-dded712a087a"
+  },
+  {
+   "id": "kur-01",
+   "ttft": 1.16,
+   "done": 1.37,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "3265417b-5622-4411-9504-688ddfc2fe74"
+  },
+  {
+   "id": "web-01",
+   "ttft": 0.73,
+   "done": 1.2,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "7c38eeee-3117-49dc-861a-3db2ec5f9a97"
+  },
+  {
+   "id": "web-02",
+   "ttft": 0.92,
+   "done": 1.12,
+   "llm_used": "Groq (openai/gpt-oss-120b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "dfb52bc8-43cc-46bd-be1d-03ef6b289ae7"
+  },
+  {
+   "id": "web-03",
+   "ttft": 17.24,
+   "done": 18.54,
+   "llm_used": "Lokal (qwen2.5:7b)",
+   "fallback": true,
+   "escalate": false,
+   "conversation_id": "f7869f4b-a8da-4d20-a17e-ff16d07b041e"
+  }
+ ]
+}
