@@ -43,3 +43,8 @@ class User(Base):
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     role: Mapped[Role] = relationship(lazy="joined")
+
+    @property
+    def local_login(self) -> bool:
+        """Bisa login dengan sandi lokal (akun SSO murni tidak punya sandi)."""
+        return self.password_hash is not None

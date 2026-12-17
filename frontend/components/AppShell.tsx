@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ReactNode, useState } from "react";
-import { IconChat, IconHome, IconInbox, IconLifebuoy, IconLogout, IconMenu, IconShield, IconSparkle } from "@/components/Icons";
-import { logout, User } from "@/lib/auth";
+import { FormEvent, ReactNode, useEffect, useState } from "react";
+import { IconChat, IconDoc, IconExternal, IconEye, IconHome, IconInbox, IconKey, IconLifebuoy, IconLogout, IconMenu, IconShield, IconSparkle, IconUsers } from "@/components/Icons";
+import { changePassword, logout, User } from "@/lib/auth";
 
 type Props = {
   user: User;
-  active: "home" | "chat" | "bantuan" | "admin" | "audit";
+  active: "home" | "chat" | "bantuan" | "admin" | "pemantauan" | "dokumen" | "tautan" | "pengguna" | "audit";
   /** Isi tambahan di bawah menu, mis. daftar riwayat percakapan. Menerima fungsi penutup drawer ponsel. */
   sidebarExtra?: (close: () => void) => ReactNode;
   children: ReactNode;
@@ -28,6 +28,10 @@ function navFor(user: User) {
     ? [
         ...nav.slice(0, 2),
         { key: "admin", href: "/admin", label: "Antrean Bantuan", icon: IconInbox },
+        { key: "pemantauan", href: "/admin/percakapan", label: "Pemantauan Percakapan", icon: IconEye },
+        { key: "dokumen", href: "/admin/dokumen", label: "Basis Pengetahuan", icon: IconDoc },
+        { key: "tautan", href: "/admin/tautan", label: "Tautan Layanan", icon: IconExternal },
+        { key: "pengguna", href: "/admin/pengguna", label: "Pengguna", icon: IconUsers },
         { key: "audit", href: "/admin/audit", label: "Log Audit", icon: IconShield },
       ]
     : nav;
@@ -36,6 +40,75 @@ function navFor(user: User) {
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/);
   return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() || "?";
+}
+
+/** Ganti sandi sendiri, mis. setelah menerima sandi awal dari admin. Hanya untuk akun bersandi lokal. */
+function PasswordDialog({ onClose }: { onClose: () => void }) {
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (next !== confirm) return setError("Konfirmasi sandi baru tidak sama.");
+    setBusy(true);
+    setError(null);
+    try {
+      await changePassword(current, next);
+      setDone(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const input = "mt-1 w-full rounded border border-gray-300 px-2 py-1.5 text-sm font-normal";
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <button aria-label="Tutup" className="absolute inset-0 bg-black/30" onClick={onClose} />
+      <div role="dialog" aria-modal="true" aria-labelledby="pw-title" className="relative w-full max-w-sm rounded-xl bg-white p-5 shadow-xl">
+        <h2 id="pw-title" className="font-semibold">Ganti sandi</h2>
+        {done ? (
+          <>
+            <p className="mt-2 text-sm text-gray-700">Sandi berhasil diganti. Gunakan sandi baru saat masuk berikutnya.</p>
+            <button onClick={onClose} className="mt-4 rounded bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700">Tutup</button>
+          </>
+        ) : (
+          <form onSubmit={submit} className="mt-3 space-y-3">
+            <label className="block text-xs font-medium text-gray-700">
+              Sandi saat ini
+              <input type="password" required autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} className={input} />
+            </label>
+            <label className="block text-xs font-medium text-gray-700">
+              Sandi baru <span className="font-normal text-gray-400">(minimal 10 karakter)</span>
+              <input type="password" required minLength={10} maxLength={128} autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} className={input} />
+            </label>
+            <label className="block text-xs font-medium text-gray-700">
+              Ulangi sandi baru
+              <input type="password" required minLength={10} maxLength={128} autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={input} />
+            </label>
+            {error && <p className="text-xs text-red-700">{error}</p>}
+            <div className="flex gap-2">
+              <button disabled={busy} className="rounded bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-50">
+                {busy ? "Menyimpan..." : "Simpan sandi baru"}
+              </button>
+              <button type="button" onClick={onClose} className="rounded border border-gray-300 px-3 py-1.5 text-xs hover:bg-gray-100">Batal</button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export function Brand({ compact = false }: { compact?: boolean }) {
@@ -59,6 +132,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
 export default function AppShell({ user, active, sidebarExtra, children }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
   const close = () => setOpen(false);
 
   const sidebar = (
@@ -95,6 +169,16 @@ export default function AppShell({ user, active, sidebarExtra, children }: Props
           <div className="truncate font-medium text-gray-900">{user.full_name}</div>
           <div className="truncate text-xs text-gray-500">{user.role.name}</div>
         </div>
+        {user.local_login && (
+          <button
+            onClick={() => { close(); setPasswordOpen(true); }}
+            title="Ganti sandi"
+            aria-label="Ganti sandi"
+            className="rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-800"
+          >
+            <IconKey size={18} />
+          </button>
+        )}
         <button
           onClick={async () => { await logout(); router.replace("/login"); }}
           title="Keluar"
@@ -131,6 +215,7 @@ export default function AppShell({ user, active, sidebarExtra, children }: Props
         </div>
         {children}
       </div>
+      {passwordOpen && <PasswordDialog onClose={() => setPasswordOpen(false)} />}
     </div>
   );
 }
