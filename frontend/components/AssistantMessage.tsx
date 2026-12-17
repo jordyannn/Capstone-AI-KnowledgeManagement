@@ -4,7 +4,7 @@ import { Fragment, ReactNode, useRef, useState } from "react";
 import AnswerText from "@/components/AnswerText";
 import EscalationPanel from "@/components/EscalationPanel";
 import { IconBolt, IconCheck, IconCopy, IconDoc, IconExternal, IconInfo, IconLock, IconSparkle, IconThumbDown, IconThumbUp } from "@/components/Icons";
-import { Feedback, MASK_LABEL, Message, sendFeedback, shorten } from "@/lib/chat";
+import { Feedback, LinkCard, MASK_LABEL, Message, sendFeedback, shorten } from "@/lib/chat";
 
 type Props = {
   message: Message;
@@ -19,6 +19,42 @@ type Props = {
   onCancelEscalate: () => void;
   onAsk: (question: string, fresh?: boolean) => void;
 };
+
+const host = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+};
+
+/** Tautan layanan resmi (F-08): jawaban utama untuk jalur "layanan", atau pelengkap jawaban dari dokumen. */
+function ServiceLinks({ links, primary }: { links: LinkCard[]; primary: boolean }) {
+  return (
+    <div className={primary ? "mt-2.5" : "mt-3 border-t border-gray-100 pt-2.5"}>
+      {!primary && <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400">Tautan terkait</p>}
+      <ul className="space-y-1.5">
+        {links.map((l) => (
+          <li key={l.url}>
+            <a
+              href={l.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-start gap-2.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs shadow-sm transition hover:border-red-300 hover:bg-red-50/50"
+            >
+              <IconExternal size={15} className="mt-0.5 shrink-0 text-red-700" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium text-gray-800 group-hover:text-red-800">{l.title}</span>
+                {l.description && <span className="mt-0.5 block text-gray-600">{l.description}</span>}
+                <span className="mt-0.5 block truncate text-[11px] text-gray-400">{host(l.url)}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function AssistantAvatar() {
   return (
@@ -163,6 +199,10 @@ export default function AssistantMessage({
                 ))}
               </ul>
             </div>
+          )}
+
+          {reply?.links && reply.links.length > 0 && (
+            <ServiceLinks links={reply.links} primary={reply.route === "layanan"} />
           )}
 
           {reply?.suggestions && reply.suggestions.length > 0 && (

@@ -3,6 +3,10 @@ import type { Suggestion } from "@/components/QuestionBox";
 
 export type Source = { number: number; title: string; page: number; url: string; score: number; snippet: string };
 export type Feedback = "membantu" | "tidak" | null;
+/** F-07: jalur jawaban. "layanan" = dijawab dengan tautan resmi, "eskalasi" = mahasiswa meminta staf. */
+export type Route = "pengetahuan" | "layanan" | "eskalasi";
+/** F-08: tautan layanan resmi (salinan saat jawaban dibuat). */
+export type LinkCard = { title: string; url: string; description: string };
 
 export type Reply = {
   answer: string;
@@ -23,6 +27,8 @@ export type Reply = {
   feedback?: Feedback;
   // Salah ketik yang dikoreksi saat mencari, mis. { yudisum: "yudisium" }.
   spelling?: Record<string, string>;
+  route?: Route | null;
+  links?: LinkCard[];
 };
 
 export type ModelOption = { code: string; label: string; model: string; local: boolean; default?: boolean };
@@ -37,6 +43,8 @@ export type StoredMessage = {
   reason: string | null;
   feedback?: Feedback;
   llm_used?: string | null;
+  route?: Route | null;
+  links?: LinkCard[];
 };
 
 export const MASK_LABEL: Record<string, string> = {
@@ -62,6 +70,8 @@ export function fromStored(m: StoredMessage): Message {
       message_id: m.id,
       llm_used: m.llm_used,
       feedback: m.feedback ?? null,
+      route: m.route ?? null,
+      links: m.links ?? [],
     },
   };
 }

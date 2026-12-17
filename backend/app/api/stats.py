@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app import answer_cache, llm
+from app import answer_cache, llm, routing
 from app.api.support import require_staff
 from app.core.db import get_db
 from app.models import Conversation, Message, Role, SupportMessage, SupportRequest, User
@@ -57,6 +57,9 @@ class Stats(BaseModel):
     # Topik pertanyaan ke asisten (aturan kata kunci, lihat app/topics.py), terbanyak dulu.
     by_topic: list[TopicCount]
     per_day: list[DayCount]
+    # F-07: hasil akhir tiap jawaban asisten. "layanan" = dijawab dengan tautan, "eskalasi" = ditawari eskalasi
+    # (diminta mahasiswa atau dokumen tidak cukup relevan), "pengetahuan" = dijawab dari dokumen.
+    by_route: dict[str, int] = {}
 
 
 def _aware(dt: datetime) -> datetime:
@@ -93,7 +96,7 @@ def stats(
 
     msgs = db.execute(
         select(Message.sender, Message.escalated, Message.feedback, Message.created_at, Message.content,
-               Message.conversation_id, Conversation.user_id)
+               Message.conversation_id, Message.route, Conversation.user_id)
         .join(Conversation, Message.conversation_id == Conversation.id)
         .where(Conversation.user_id.in_(student_ids), Message.created_at >= since)
         .order_by(Message.created_at)
@@ -101,6 +104,11 @@ def stats(
     questions = [m for m in msgs if m.sender == SENDER_STUDENT]
     answers = [m for m in msgs if m.sender == SENDER_ASSISTANT]
     escalated = sum(1 for m in answers if m.escalated)
+    by_route = dict.fromkeys(routing.ROUTES, 0)
+    for m in answers:
+        outcome = routing.ROUTE_SERVICE if m.route == routing.ROUTE_SERVICE else (
+            routing.ROUTE_ESCALATE if m.escalated else routing.ROUTE_KNOWLEDGE)
+        by_route[outcome] += 1
 
     per_day: dict[date, list[int]] = {}
     for m in msgs:
@@ -139,6 +147,7 @@ def stats(
         by_category=by_category,
         by_topic=_by_topic(msgs),
         per_day=[DayCount(date=d, questions=v[0], escalated=v[1]) for d, v in sorted(per_day.items())],
+        by_route=by_route,
     )
 
 

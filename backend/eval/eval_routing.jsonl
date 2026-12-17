@@ -1,0 +1,45 @@
+{"id": "rt-01", "question": "link igracias apa ya?", "expect": "layanan", "links": ["iGracias"]}
+{"id": "rt-02", "question": "Di mana daftar wisuda?", "expect": "layanan", "links": ["iGracias"]}
+{"id": "rt-03", "question": "Pendaftaran tes EPrT lewat aplikasi apa?", "expect": "layanan", "links": ["iGracias"]}
+{"id": "rt-04", "question": "Cek skor EPrT di website mana?", "expect": "layanan", "links": ["iGracias"]}
+{"id": "rt-05", "question": "link sempro", "expect": "layanan", "links": ["TA 1 Virtual FRI (seminar proposal)"]}
+{"id": "rt-06", "question": "Kemana saya mendaftar seminar proposal?", "expect": "layanan", "links": ["TA 1 Virtual FRI (seminar proposal)"]}
+{"id": "rt-07", "question": "form pendaftaran TA 1 dimana?", "expect": "layanan", "links": ["TA 1 Virtual FRI (seminar proposal)"]}
+{"id": "rt-08", "question": "Formulir komplain nilai ada di mana?", "expect": "layanan", "links": ["Form komplain dan masukan Prodi S1 Sistem Informasi"]}
+{"id": "rt-09", "question": "Mau kasih saran untuk prodi, linknya apa?", "expect": "layanan", "links": ["Form komplain dan masukan Prodi S1 Sistem Informasi"]}
+{"id": "rt-10", "question": "Bayar BPP lewat mana? ada link resminya?", "expect": "layanan", "links": ["Informasi pembayaran BPP"]}
+{"id": "rt-11", "question": "situs untuk aktivasi akun SSO", "expect": "layanan", "links": ["Panduan aktivasi akun SSO mahasiswa"]}
+{"id": "rt-12", "question": "Gimana cara login ke iGracias?", "expect": "layanan", "links": ["iGracias"]}
+{"id": "rt-13", "question": "Akses email kampus gimana?", "expect": "layanan", "links": ["Panduan aktivasi akun SSO mahasiswa"]}
+{"id": "rt-14", "question": "minta tautan pembayaran biaya kuliah", "expect": "layanan", "links": ["Informasi pembayaran BPP"]}
+{"id": "rt-15", "question": "Linktree prodi SI apa?", "expect": "layanan", "links": ["Form komplain dan masukan Prodi S1 Sistem Informasi"]}
+{"id": "rt-16", "question": "Saya mau bicara dengan staf prodi", "expect": "eskalasi", "links": []}
+{"id": "rt-17", "question": "bisa dihubungkan ke admin?", "expect": "eskalasi", "links": []}
+{"id": "rt-18", "question": "tolong sambungkan ke petugas", "expect": "eskalasi", "links": []}
+{"id": "rt-19", "question": "Admin", "expect": "eskalasi", "links": []}
+{"id": "rt-20", "question": "Saya butuh bantuan staf untuk masalah nilai saya", "expect": "eskalasi", "links": []}
+{"id": "rt-21", "question": "pengen ngobrol sama orang aja, bukan bot", "expect": "eskalasi", "links": []}
+{"id": "rt-22", "question": "Halo, ada CS?", "expect": "eskalasi", "links": []}
+{"id": "rt-23", "question": "Bisa chat langsung dengan admin prodi?", "expect": "eskalasi", "links": []}
+{"id": "rt-24", "question": "Saya ingin livechat dengan staf", "expect": "eskalasi", "links": []}
+{"id": "rt-25", "question": "hubungi admin", "expect": "eskalasi", "links": []}
+{"id": "rt-26", "question": "Apa syarat sidang tugas akhir?", "expect": "pengetahuan", "links": []}
+{"id": "rt-27", "question": "Berapa SKS maksimal jika IPS di atas 3?", "expect": "pengetahuan", "links": []}
+{"id": "rt-28", "question": "Kapan batas pembayaran BPP semester genap?", "expect": "pengetahuan", "links": []}
+{"id": "rt-29", "question": "Bagaimana cara menghubungi dosen wali?", "expect": "pengetahuan", "links": []}
+{"id": "rt-30", "question": "Nomor WhatsApp admin prodi berapa?", "expect": "pengetahuan", "links": []}
+{"id": "rt-31", "question": "Apa itu mata kuliah pemrograman web?", "expect": "pengetahuan", "links": []}
+{"id": "rt-32", "question": "Berapa skor EPrT minimal untuk sidang?", "expect": "pengetahuan", "links": []}
+{"id": "rt-33", "question": "Apa saja tahapan pendaftaran wisuda?", "expect": "pengetahuan", "links": []}
+{"id": "rt-34", "question": "Bagaimana alur komplain nilai?", "expect": "pengetahuan", "links": []}
+{"id": "rt-35", "question": "Kapan jadwal UTS semester ganjil?", "expect": "pengetahuan", "links": []}
+{"id": "rt-36", "question": "Apa itu SAGE?", "expect": "pengetahuan", "links": []}
+{"id": "rt-37", "question": "Berapa lama masa studi maksimal sarjana?", "expect": "pengetahuan", "links": []}
+{"id": "rt-38", "question": "Apa saja syarat KP?", "expect": "pengetahuan", "links": []}
+{"id": "rt-39", "question": "Dokumen apa yang harus diunggah untuk pendaftaran sidang?", "expect": "pengetahuan", "links": []}
+{"id": "rt-40", "question": "Siapa kaprodi S1 Sistem Informasi?", "expect": "pengetahuan", "links": []}
+{"id": "rt-41", "question": "Bagaimana prosedur cuti akademik?", "expect": "pengetahuan", "links": []}
+{"id": "rt-42", "question": "Apakah ada beasiswa untuk mahasiswa aktif?", "expect": "pengetahuan", "links": []}
+{"id": "rt-43", "question": "Bagaimana cara mengakses jurnal di perpustakaan?", "expect": "pengetahuan", "links": []}
+{"id": "rt-44", "question": "Apa yang dimaksud dengan TAK?", "expect": "pengetahuan", "links": []}
+{"id": "rt-45", "question": "Di mana lokasi ruang prodi SI?", "expect": "pengetahuan", "links": []}

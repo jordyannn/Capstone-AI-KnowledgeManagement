@@ -22,7 +22,41 @@ type Stats = {
   by_category: Record<string, number>;
   by_topic: { code: string; label: string; questions: number; escalated: number }[];
   per_day: { date: string; questions: number; escalated: number }[];
+  by_route?: Record<"pengetahuan" | "layanan" | "eskalasi", number>;
 };
+
+const ROUTE_ROWS: { key: "pengetahuan" | "layanan" | "eskalasi"; label: string }[] = [
+  { key: "pengetahuan", label: "Dijawab dari dokumen" },
+  { key: "layanan", label: "Diarahkan ke tautan layanan" },
+  { key: "eskalasi", label: "Ditawari bantuan staf" },
+];
+
+/** F-07: ke mana tiap pertanyaan diarahkan. Tiga angka saja, tidak perlu grafik. */
+function RouteSummary({ routes }: { routes: Record<string, number> }) {
+  const total = ROUTE_ROWS.reduce((n, r) => n + (routes[r.key] ?? 0), 0);
+  return (
+    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <h3 className="text-sm font-medium">Jalur jawaban asisten</h3>
+      <dl className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {ROUTE_ROWS.map((r) => {
+          const n = routes[r.key] ?? 0;
+          return (
+            <div key={r.key}>
+              <dt className="text-xs text-gray-500">{r.label}</dt>
+              <dd className="mt-0.5 text-xl font-semibold tabular-nums">
+                {n}
+                <span className="ml-1.5 text-xs font-normal text-gray-500">{total ? `${Math.round((100 * n) / total)}%` : "-"}</span>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+      <p className="mt-2 text-xs text-gray-500">
+        Bantuan staf mencakup permintaan langsung bicara dengan staf dan pertanyaan yang jawabannya tidak ditemukan di dokumen.
+      </p>
+    </div>
+  );
+}
 
 type ProviderState = { label: string; model: string; role: "utama" | "cadangan" | "lokal"; resting_reason: string | null; seconds_left: number | null };
 type LLMStatus = { chain: ProviderState[]; cache_entries: number; cache_hits: number; cache_misses: number };
@@ -46,7 +80,7 @@ function ModelStatus({ feedbackUp, feedbackDown }: { feedbackUp: number; feedbac
   const rated = feedbackUp + feedbackDown;
   const lookups = st ? st.cache_hits + st.cache_misses : 0;
   return (
-    <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
+    <div className="grid grid-cols-1 gap-3 lg:grid-cols-[2fr_1fr]">
       <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
         <h3 className="text-sm font-medium">Model AI</h3>
         <p className="mt-0.5 text-xs text-gray-500">Dicoba berurutan. Model yang gagal atau kena batas kuota diistirahatkan sementara.</p>
@@ -139,6 +173,7 @@ export default function StaffDashboard() {
           note={`median · ${s.support_livechat} livechat, ${s.support_ticket} tiket`}
         />
       </div>
+      {s.by_route && <RouteSummary routes={s.by_route} />}
       <ModelStatus feedbackUp={s.feedback_up} feedbackDown={s.feedback_down} />
       <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
         <h3 className="text-sm font-medium">Topik yang paling sering ditanyakan</h3>
@@ -152,7 +187,7 @@ export default function StaffDashboard() {
             <li
               key={t.code}
               title={`${t.label}: ${t.questions} pertanyaan, ${t.escalated} tidak terjawab`}
-              className="grid grid-cols-[8rem_1fr_auto] items-center gap-3 text-xs sm:grid-cols-[12rem_1fr_auto]"
+              className="grid grid-cols-[8rem_minmax(0,1fr)_auto] items-center gap-3 text-xs sm:grid-cols-[12rem_minmax(0,1fr)_auto]"
             >
               <span className="truncate text-gray-700">{t.label}</span>
               <span className="flex h-3 gap-0.5">
@@ -169,7 +204,7 @@ export default function StaffDashboard() {
           Topik ditentukan dari kata kunci pertanyaan. Topik dengan banyak bagian merah menandakan dokumennya perlu dilengkapi.
         </p>
       </div>
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <p className="text-xs font-medium text-gray-600">Pertanyaan per hari (merah = dieskalasi)</p>
           {s.per_day.length === 0 && <p className="mt-2 text-sm text-gray-400">Belum ada data.</p>}
