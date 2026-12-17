@@ -1,0 +1,1529 @@
+{
+  "summary": {
+    "label": "gemini",
+    "model": "bawaan server",
+    "n": 94,
+    "pertanyaan_contoh": {
+      "pass": 54,
+      "n": 55,
+      "gagal": [
+        "Berapa bobot SKS mata kuliah Kerja Praktek dan Pengabdian Masyarakat?"
+      ]
+    },
+    "kata_kunci": {
+      "pass": 18,
+      "n": 19,
+      "gagal": [
+        "siapa presiden indonesia"
+      ]
+    },
+    "topik": {
+      "pass": 18,
+      "n": 20,
+      "gagal": [
+        "Jelaskan tentang MBKM",
+        "Jelaskan tentang Lingkup Penilaian TAK menurut Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022"
+      ]
+    },
+    "seconds_median": 1.6,
+    "seconds_max": 62.0,
+    "dijawab_model_lokal": 21
+  },
+  "rows": [
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "answer": "Bagi mahasiswa program Sarjana dengan Indeks Prestasi Semester (IPS) di atas 3,00, kuota beban belajar maksimum yang boleh diambil adalah 24 SKS [1].",
+      "seconds": 1.4,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Kalau IPS saya 3,00 atau kurang, berapa SKS maksimal semester depan?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "answer": "Bagi mahasiswa Program Sarjana (S1), jika Indeks Prestasi Semester (IPS) 3,00 atau kurang, kuota beban belajar maksimum adalah 20 SKS [1].",
+      "seconds": 1.0,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Berapa lama masa studi maksimal program sarjana?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 19"
+      ],
+      "answer": "Masa studi maksimal untuk program sarjana (S1) adalah 14 (empat belas) semester [1].",
+      "seconds": 1.1,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Satu SKS setara dengan berapa jam belajar per semester?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta hal. 160",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 18"
+      ],
+      "answer": "Beban belajar 1 (satu) SKS setara dengan 45 (empat puluh lima) jam per semester [1][2].",
+      "seconds": 1.1,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Bagaimana cara mengajukan cuti akademik?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "answer": "Pengajuan permohonan cuti akademik untuk suatu semester dilakukan paling lambat di masa PRS pada semester berjalan [1]. Permohonan cuti akademik diajukan mahasiswa dan harus disetujui dosen wali, ketua program studi, admin Fakultas dan/atau UPPS, dan wakil dekan bidang akademik/wakil direktur akademik Fakultas dan/atau UPPS [1]. Dalam hal permohonan cuti akademik pada suatu semester telah diajukan",
+      "seconds": 1.4,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa syarat cuti akademik?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "answer": "Syarat bagi mahasiswa untuk dapat mengajukan permohonan cuti akademik meliputi ketentuan sebagai berikut:\na. Menderita sakit yang memerlukan perawatan cukup lama, yang dapat mengganggu kegiatan akademik [1].\nb. Mengalami kesulitan ekonomi atau kewajiban mengikuti suatu kegiatan tertentu yang membuat mahasiswa tidak dapat mengikuti perkuliahan [1].\nc. Memenuhi persyaratan administrasi yang dipersya",
+      "seconds": 1.6,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apakah mahasiswa yang cuti akademik tetap harus membayar biaya kuliah?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "answer": "Mahasiswa yang sedang melaksanakan cuti akademik tidak dikenakan kewajiban pembayaran BPP untuk semester yang bersangkutan, tetapi dikenakan kewajiban pembayaran biaya status sebesar 10 % (sepuluh persen) dari BPP paket sesuai ketentuan yang berlaku bagi mahasiswa tersebut [1].",
+      "seconds": 1.0,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa ketentuan peringatan akademik?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 42"
+      ],
+      "answer": "Ketentuan peringatan akademik bagi mahasiswa meliputi ketentuan pada masa studi normal dan masa studi tambahan sebagai berikut:\n\n(8) Mahasiswa pada masa studi normal yang tidak memenuhi kriteria diberikan peringatan akademik berupa ketentuan berikut:\na. Surat Peringatan 1 (SP -1) di masa studi normal diberikan pada awal semester III bagi mahasiswa yang tidak lulus semua mata kuliah tingkat-1 atau ",
+      "seconds": 2.2,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa syarat kelulusan studi?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 46"
+      ],
+      "answer": "Berdasarkan Pedoman Akademik Universitas Telkom 2026, kelulusan studi didasarkan pada kesesuaian penilaian hasil evaluasi studi mahasiswa terhadap ukuran capaian pembelajaran (*learning outcomes*) untuk memenuhi kompetensi program studi (PLO) yang telah dirumuskan pada setiap program studi [3]. Selain itu, kelulusan studi wajib memenuhi persyaratan sebagai berikut:\na. memiliki sertifikasi kecakapa",
+      "seconds": 1.4,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa syarat pindah dari kelas reguler ke kelas internasional?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 53"
+      ],
+      "answer": "Persyaratan perpindahan mahasiswa dari kelas reguler ke kelas internasional meliputi ketentuan berikut:\na. Mahasiswa hanya diperbolehkan pindah pada program studi yang sama [1].\nb. Nilai minimum kecakapan bahasa inggris setara dengan ECCT 3,25 dan TOEFL ITP 475 [1].\nc. IPK minimal 3,00 [1].\nd. Dilakukan paling lambat pada awal semester III [1].\ne. Membayar semua biaya pendidikan di kelas internasi",
+      "seconds": 1.3,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa ketentuan mendaftar kembali setelah tidak aktif kuliah?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 52"
+      ],
+      "answer": "Mahasiswa nonaktif akibat tidak registrasi, apabila pada semester berikutnya akan mendaftarkan diri kembali, wajib memenuhi ketentuan berikut:\n\n1. Mahasiswa harus mengajukan permohonan dengan diketahui oleh orang tua mahasiswa, yang dilampiri dengan surat rekomendasi dari dosen wali dan ketua program studi [1].\n2. Rekomendasi dosen wali dan ketua program studi diberikan berdasarkan dapat diterima ",
+      "seconds": 1.9,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja komponen evaluasi hasil belajar?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 38"
+      ],
+      "answer": "Untuk setiap basis evaluasi, komponen evaluasi terdiri atas beberapa alternatif yang meliputi sebagai berikut:\na. Kuis [1].\nb. Tugas Individu [1].\nc. Tugas Kelompok [1].\nd. Ujian [1].\ne. Forum Diskusi [1].",
+      "seconds": 1.3,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Kapan periode pengajuan cuti dan undur diri semester ganjil 2026-1?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2026 hal. 5"
+      ],
+      "answer": "Periode pengajuan cuti dan undur diri semester 2026-1 (semester ganjil) adalah tanggal 13 Juli - 25 September 2026 [1].",
+      "seconds": 1.5,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Kapan jadwal perubahan rencana studi semester 2026-1?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2026 hal. 5",
+        "Jadwal registrasi, perwalian, dan KRS tahun akademik 2026/2027 hal. 1",
+        "Kalender Pendidikan Universitas Telkom 2026 hal. 2"
+      ],
+      "answer": "Jadwal perubahan rencana studi semester 2026-1 adalah tanggal 21 - 25 September 2026 [1][2][4].",
+      "seconds": 1.4,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Kapan batas KRS?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Jadwal registrasi, perwalian, dan KRS tahun akademik 2026/2027 hal. 1"
+      ],
+      "answer": "Batas KRS semester genap 2026-2 adalah 12 Februari 2027 [1].",
+      "seconds": 1.0,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Kapan Flexible Study Week semester ganjil 2026/2027?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Flexible Study (FS) Week atau flexible week semester ganjil 2026/2027 hal. 1"
+      ],
+      "answer": "Kalender Pendidikan 2026 menandai satu Flexible Study (FS) Week atau flexible week pada semester ganjil 2026/2027 yaitu pada pekan 21 - 26 Desember 2026, yang berada di antara minggu kuliah ke-14 dan minggu ke-15 [1].",
+      "seconds": 1.2,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Kapan Wisuda I tahun akademik 2026/2027 dilaksanakan?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2026 hal. 6"
+      ],
+      "answer": "Wisuda I Tahun Akademik 2026/2027 dilaksanakan pada tanggal 27 - 28 November 2026 [2].",
+      "seconds": 1.3,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Kapan pendaftaran wisuda periode I tahun akademik 2026/2027?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2026 hal. 6",
+        "Kalender Pendidikan Universitas Telkom 2026 hal. 2"
+      ],
+      "answer": "Pendaftaran wisuda periode I Tahun Akademik 2026/2027 dilaksanakan pada tanggal 5 – 9 Oktober 2026 [2][3].",
+      "seconds": 1.2,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa syarat sidang tugas akhir?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 16"
+      ],
+      "answer": "Prasyarat sidang Tugas Akhir adalah sebagai berikut:\na) Lulus semua CPL/PLO yang diwajibkan Program Studi [2]\nb) Jumlah SKS lulus minimal 144 SKS dan maksimal 160 SKS (termasuk SKS Tugas Akhir) [2]\nc) Lulus tingkat 1, 2, 3 [2]\nd) Tidak ada mata kuliah yang belum lulus kecuali mata kuliah Tugas Akhir [2]\ne) SK Tugas Akhir masih aktif/berlaku di iGracias [2]\nf) Skor EPrT ≥ 450 yang masih berlaku, kh",
+      "seconds": 1.5,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa prasyarat untuk bisa mengambil mata kuliah Tugas Akhir?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 15"
+      ],
+      "answer": "Prasyarat mengambil Mata Kuliah Tugas Akhir bagi mahasiswa Program Studi S1 Sistem Informasi Telkom University Jakarta adalah sebagai berikut:\na) Sudah mengambil Mata Kuliah Penyusunan Proposal Ilmiah [1].\nb) Sudah lulus Mata Kuliah minimal 125 SKS [1].\nc) Sudah lulus seluruh Mata Kuliah Tingkat Pertama [1].\nd) Sudah lulus seluruh Mata Kuliah Praktikum [1].",
+      "seconds": 1.0,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Berapa SKS mata kuliah Tugas Akhir?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 15",
+        "Daftar mata kuliah semester 8 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Mata kuliah Tugas Akhir memiliki bobot SKS sebesar 4 SKS [1][2].",
+      "seconds": 1.1,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Berapa skor EPrT minimal untuk sidang tugas akhir?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 16"
+      ],
+      "answer": "Skor EPrT minimal untuk mengikuti sidang Tugas Akhir bagi mahasiswa Program Studi S1 Sistem Informasi adalah minimal 450 yang masih berlaku, dan khusus untuk kelas Internasional skor EPrT minimal 500 [1].",
+      "seconds": 1.0,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Di mana mahasiswa membuat SK Tugas Akhir?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 18"
+      ],
+      "answer": "Mahasiswa diwajibkan untuk membuat SK Tugas Akhir di iGracias [1].",
+      "seconds": 0.9,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mekanisme penilaian tugas akhir?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 49",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 9",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 52"
+      ],
+      "answer": "Berdasarkan Buku Panduan Tugas Akhir FRI 2024, penilaian Tugas Akhir untuk mahasiswa Sarjana (S1) dilakukan menggunakan tiga (3) jenis mekanisme, yaitu:\n1. Sidang Tugas Akhir\n2. Publikasi berbentuk Konferensi Ilmiah Internasional\n3. Publikasi berbentuk Jurnal Ilmiah",
+      "seconds": 1.0,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa syarat sidang yudisium?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 17"
+      ],
+      "answer": "Mahasiswa Program Studi S1 Sistem Informasi akan dinyatakan lulus dalam sidang yudisium jika telah memenuhi semua syarat akademik dan administrasi prasyarat sidang yudisium sebagai berikut:\na) Soft file Buku Tugas Akhir yang sudah disahkan oleh Pembimbing 1 dan 2 [2].\nb) Soft file makalah yang diunggah ke Open Library [2].\nc) Soft file slide presentasi sidang Tugas Akhir [2].\nd) Soft file referens",
+      "seconds": 2.6,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Dokumen apa saja yang harus disiapkan untuk yudisium setelah sidang TA?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 17"
+      ],
+      "answer": "Setelah mahasiswa selesai melaksanakan Sidang Tugas Akhir, mahasiswa akan diyudisiumkan jika telah memenuhi semua syarat akademik dan administrasi prasyarat sidang yudisium sebagai berikut:\na) Soft file Buku Tugas Akhir yang sudah disahkan oleh Pembimbing 1 dan 2 [2].\nb) Soft file makalah yang diunggah ke Open Library [2].\nc) Soft file slide presentasi sidang Tugas Akhir [2].\nd) Soft file referens",
+      "seconds": 2.1,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Ukuran dan jenis kertas apa yang dipakai untuk buku Tugas Akhir?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 47",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 40"
+      ],
+      "answer": "Dokumen laporan Tugas Akhir dicetak pada kertas HVS berukuran A4 dengan berat 80 g/m2 (HVS 80 GSM) [1][2].",
+      "seconds": 0.9,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa syarat mengambil Kerja Praktek dan Pengabdian Masyarakat (KPPM)?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "answer": "Persyaratan mahasiswa Program S1 untuk mengambil Mata Kuliah Kerja Praktek dan Pengabdian Masyarakat (KPPM) adalah sebagai berikut:\n1. Peserta KPPM adalah mahasiswa aktif Program S1 yang sudah lulus mata kuliah minimal 90 SKS dengan IPK ≥ 2,00, dan sudah dinyatakan lulus Tingkat I/ Tahap Pertama Bersama (TPB) [1].\n2. Durasi pelaksanaan KPPM adalah selama 8 (delapan) minggu di luar jadwal perkuliah",
+      "seconds": 1.4,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Bagaimana alur kerja praktek?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Alur Kerja Praktek (KP/KPPM) S1 Sistem Informasi Semester Ganjil 2026/2027 hal. 1"
+      ],
+      "answer": "Alur pelaksanaan Kerja Praktek (KP/KPPM) S1 Sistem Informasi Kampus Jakarta untuk mahasiswa sarjana (S1) reguler adalah sebagai berikut:\n1. Buat surat pengantar magang/KP melalui TOSS (toss.telkomuniversity.ac.id), dengan surat yang ditujukan ke bagian HR/SDM/pimpinan, bukan ke posisi magang yang dilamar [2].\n2. Kirim surat pengantar ke perusahaan [2].\n3. Tunggu konfirmasi diterima atau ditolak me",
+      "seconds": 3.0,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Di mana link TOSS untuk membuat surat pengantar kerja praktek?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Dokumen dan link penting Kerja Praktek (KP/KPPM) S1 Sistem Informasi hal. 1",
+        "Alur Kerja Praktek (KP/KPPM) S1 Sistem Informasi Semester Ganjil 2026/2027 hal. 1"
+      ],
+      "answer": "Link TOSS untuk membuat surat pengantar kerja praktek adalah toss.telkomuniversity.ac.id [1][2].",
+      "seconds": 0.9,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Berapa lama durasi pelaksanaan KPPM?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "answer": "Durasi pelaksanaan KPPM adalah selama 8 (delapan) minggu di luar jadwal perkuliahan, pada jam kerja penuh (8 jam per hari) dalam hari kerja penuh (5 hari per minggu) [1].",
+      "seconds": 1.2,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Berapa bobot SKS mata kuliah Kerja Praktek dan Pengabdian Masyarakat?",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa syarat mengambil Kerja Praktek dan Pengabdian Masyarakat (KPPM)?",
+        "Jelaskan tentang Tujuan Kerja Praktek dan Pengabdian Masyarakat menurut Buku Pedoman KPPM FRI 2025",
+        "Jelaskan tentang Ketentuan Kerja Praktek dan Pengabdian Masyarakat menurut Buku Pedoman KPPM FRI 2025",
+        "Jelaskan tentang Mekanisme Kerja Praktek dan Pengabdian Masyarakat menurut Buku Pedoman KPPM FRI 2025"
+      ],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 3.1,
+      "pass": false
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa tujuan KPPM?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 11"
+      ],
+      "answer": "Tujuan dari Kerja Praktek dan Pengabdian Masyarakat (KPPM) adalah:\n1. Agar mahasiswa memiliki pengalaman praktek sesuai program studinya masing-masing [4].\n2. Agar mahasiswa mempunyai gambaran nyata mengenai lingkungan kerjanya, seperti memahami struktur organisasi tempat KPPM, mengetahui unit/divisi yang terdapat pada perusahaan/organisasi/instansi tersebut [4].\n3. Melakukan kegiatan sosial dan k",
+      "seconds": 1.6,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa syarat mendaftar MBKM?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024 hal. 18"
+      ],
+      "answer": "Mahasiswa yang akan mendaftar kegiatan MBKM harus memenuhi beberapa persyaratan sebagai berikut:\n1. Mahasiswa merupakan mahasiswa aktif (tidak berstatus cuti atau undur diri) [1].\n2. Mahasiswa hanya dapat mengikuti satu kegiatan MBKM dalam satu waktu [1].\n3. Mahasiswa belum akan yudisium sampai akhir periode MBKM berjalan [1].\n4. Mahasiswa harus mendapatkan persetujuan dari Dosen Wali dan Kaprodi ",
+      "seconds": 1.9,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Bagaimana alur mendaftar MBKM?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024 hal. 22"
+      ],
+      "answer": "Berikut adalah alur pendaftaran dan pelaksanaan kegiatan MBKM:\n\n1. Program Owner membuka pendaftaran mahasiswa peserta MBKM dan pelaksanaan kegiatan MBKM [1]. Informasi pendaftaran program MBKM dapat dilakukan sendiri oleh Program Owner, atau dibantu dan difasilitasi oleh BPA dan dilanjutkan oleh Prodi [1].\n2. Program Owner mengumumkan hasil seleksi kepada mahasiswa dan melaporkan daftar mahasiswa",
+      "seconds": 1.8,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja jenis pembelajaran MBKM?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024 hal. 12"
+      ],
+      "answer": "Dalam pelaksanaannya, pembelajaran di luar program studi melalui kegiatan MBKM terbagi menjadi 4 jenis pembelajaran, yaitu:\na. Dalam program studi yang berbeda di dalam Universitas Telkom;\nb. Pada unit-unit internal di lingkungan Universitas Telkom;\nc. Dalam program studi yang sama atau program studi yang berbeda pada perguruan tinggi lain; atau\nd. Pada institusi/lembaga di luar Universitas [2].",
+      "seconds": 2.0,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Berapa lama maksimal mahasiswa boleh belajar di luar perguruan tinggi lewat MBKM?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024 hal. 16"
+      ],
+      "answer": "Berdasarkan ketentuan, mahasiswa dapat mengambil pembelajaran di luar Perguruan Tinggi melalui kegiatan MBKM selama maksimal 2 semester atau setara dengan 40 SKS [2].",
+      "seconds": 1.7,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mata kuliah semester 1?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Daftar mata kuliah semester 1 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Mata kuliah semester 1 S1 Sistem Informasi Kampus Jakarta, Kurikulum 2024, total 19 SKS adalah [1]:\n1. Agama (2 SKS) [1]\n2. Internalisasi Budaya dan Pembentukan Karakter (1 SKS) [1]\n3. Algoritma dan Pemrograman (4 SKS) [1]\n4. Matematika Diskrit (3 SKS) [1]\n5. Matematika untuk Sistem Informasi (3 SKS) [1]\n6. Pengantar Sistem Informasi (3 SKS) [1]\n7. Sistem Enterprise (3 SKS) [1]",
+      "seconds": 1.1,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mata kuliah semester 2?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Daftar mata kuliah semester 2 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Berdasarkan Kurikulum 2024, berikut adalah daftar mata kuliah semester 2 untuk mahasiswa S1 Sistem Informasi Kampus Jakarta dengan total 19 SKS [1]:\n1. Design Thinking (3 SKS) [1]\n2. Jaringan Komputer (3 SKS) [1]\n3. Kepemimpinan dan Komunikasi Interpersonal (2 SKS) [1]\n4. Manajemen Rantai Pasok (3 SKS) [1]\n5. Pemrograman Berorientasi Objek (3 SKS) [1]\n6. Probabilitas dan Statistik (2 SKS) [1]\n7. S",
+      "seconds": 1.3,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mata kuliah semester 3?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Daftar mata kuliah semester 3 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Berikut adalah daftar mata kuliah semester 3 S1 Sistem Informasi Kampus Jakarta (Kurikulum 2024) dengan total 20 SKS [1]:\n1. Analisis dan Perancangan Sistem Informasi (3 SKS) [1]\n2. Etika Profesi, Regulasi Teknologi Informasi dan Properti Intelektual (2 SKS) [1]\n3. Pemodelan Proses Bisnis (3 SKS) [1]\n4. Pengembangan Aplikasi Website (3 SKS) [1]\n5. Perancangan Interaksi (3 SKS) [1]\n6. Sistem Operas",
+      "seconds": 1.5,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mata kuliah semester 4?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Daftar mata kuliah semester 4 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Mata kuliah semester 4 S1 Sistem Informasi Kampus Jakarta, Kurikulum 2024, total 20 SKS adalah sebagai berikut [1]:\n1. Integrasi Aplikasi Enterprise (3 SKS) [1]\n2. Keamanan Sistem Informasi (3 SKS) [1]\n3. Manajemen Proyek Sistem Informasi (3 SKS) [1]\n4. Manajemen Sumber Daya Manusia (3 SKS) [1]\n5. Penambangan Data (3 SKS) [1]\n6. Pengujian dan Implementasi Sistem (2 SKS) [1]\n7. Rekayasa Proses Bisn",
+      "seconds": 1.1,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mata kuliah semester 5?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Daftar mata kuliah semester 5 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Berdasarkan Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta, daftar mata kuliah semester 5 dengan total 20 SKS adalah sebagai berikut [1]:\n1. Bahasa Inggris (2 SKS) [1]\n2. Arsitektur Enterprise (3 SKS) [1]\n3. Data Warehouse dan Business Intelligence (3 SKS) [1]\n4. Komputasi Awan (3 SKS) [1]\n5. Manajemen Data Enterprise (3 SKS) [1]\n6. Proyek Perangkat Lunak (3 SKS) [1]\n7. Sistem Informasi Akuntan",
+      "seconds": 1.5,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mata kuliah semester 6?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Daftar mata kuliah semester 6 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Berdasarkan Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta, mata kuliah semester 6 S1 Sistem Informasi dengan total 19 SKS adalah sebagai berikut [1]:\n1. Bahasa Indonesia (2 SKS) [1]\n2. Bahasa Inggris II (3 SKS) [1]\n3. Kecerdasan Artifisial dan Penerapannya (3 SKS) [1]\n4. Kerja Praktek dan Pengabdian Masyarakat (2 SKS) [1]\n5. Tata Kelola dan Manajemen Teknologi Informasi (3 SKS) [1]\n6. MK Pilih",
+      "seconds": 1.2,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mata kuliah semester 7?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Daftar mata kuliah semester 7 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Mata kuliah semester 7 S1 Sistem Informasi Kampus Jakarta (Kurikulum 2024) dengan total 17 SKS terdiri dari [1]:\n1. Kewirausahaan (2 SKS) [1]\n2. Capstone Design and Project (4 SKS) [1]\n3. Metode Penelitian dan Penyusunan Karya Ilmiah (2 SKS) [1]\n4. MK Pilihan Prodi III / MBKM / WRAP (3 SKS) [1]\n5. MK Pilihan Prodi IV / MBKM / WRAP (3 SKS) [1]\n6. MK Pilihan Prodi V / MBKM / WRAP (3 SKS) [1]",
+      "seconds": 1.3,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mata kuliah semester 8?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Daftar mata kuliah semester 8 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Mata kuliah semester 8 S1 Sistem Informasi Kampus Jakarta (Kurikulum 2024) dengan total 11 SKS adalah sebagai berikut [1]:\n1. Kewarganegaraan (2 SKS) [1]\n2. Pancasila (2 SKS) [1]\n3. Pelatihan dan Sertifikasi (3 SKS) [1]\n4. Tugas Akhir (4 SKS) [1]",
+      "seconds": 1.2,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja mata kuliah pilihan prodi Sistem Informasi?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Daftar mata kuliah pilihan prodi (peminatan) S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Mata kuliah pilihan prodi (MK pilihan, peminatan) S1 Sistem Informasi Kampus Jakarta Kurikulum 2024 masing-masing 3 SKS terdiri dari [1]:\n1. Arsitektur dan Pengembangan Backend\n2. Pengembangan UI Lanjut\n3. Penambangan Data Lanjut\n4. Pengantar Deep Learning\n5. Implementasi Arsitektur Enterprise\n6. Manajemen Layanan Teknologi Informasi\n7. Teknologi Terbaru Sistem Informasi\n8. Pengembangan Aplikasi B",
+      "seconds": 1.4,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Berapa poin TAK minimal untuk lulus program sarjana reguler?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Nota Dinas Pembaruan Pedoman TAK 2026 hal. 1"
+      ],
+      "answer": "Standar nilai minimal TAK untuk program Sarjana/D4 Reguler adalah 60 poin [2].",
+      "seconds": 1.1,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "TAK menjadi syarat untuk apa saja?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 4"
+      ],
+      "answer": "Transkrip Aktivitas Kemahasiswaan (TAK) berfungsi sebagai syarat bagi mahasiswa untuk:\n(1) Kelulusan di tingkat pertama, berupa kewajiban mahasiswa mengikuti dan lulus Pengenalan Kehidupan Kampus bagi Mahasiswa Baru (PKKMB) [1].\n(2) Mengajukan beasiswa [1].\n(3) Mengikuti seleksi mahasiswa berprestasi [1].\n(4) Mengikuti seleksi wisudawan berprestasi [1].\n(5) Kelulusan sidang yudisium [1].",
+      "seconds": 1.3,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apakah mahasiswa wajib menyatakan penggunaan AI dalam tugas?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Penggunaan AI untuk Pembelajaran dan Pengajaran 2025 hal. 19",
+        "Pedoman Penggunaan AI untuk Pembelajaran dan Pengajaran 2025 hal. 34",
+        "Pedoman Penggunaan AI untuk Pembelajaran dan Pengajaran 2025 hal. 27"
+      ],
+      "answer": "Ya, mahasiswa diwajibkan untuk menyatakan secara terbuka peran AI atau menyatakan secara eksplisit bagian yang dibantu AI dalam tugas atau karya ilmiah yang diserahkan [1][2][3].",
+      "seconds": 0.7,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Penggunaan AI seperti apa yang dilarang bagi mahasiswa?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Penggunaan AI untuk Pembelajaran dan Pengajaran 2025 hal. 28",
+        "Pedoman Penggunaan AI untuk Pembelajaran dan Pengajaran 2025 hal. 38"
+      ],
+      "answer": "Penggunaan AI yang termasuk dalam kategori risiko tidak dapat diterima (*unacceptable risk*) dilarang sepenuhnya bagi mahasiswa karena berpotensi besar melanggar etika, integritas akademik, dan perlindungan data pribadi [1]. Penggunaan AI yang termasuk kategori ini meliputi:\na. Pelanggaran privasi, seperti mentransfer data pribadi ke AI [1].\nb. Kecurangan akademik, seperti mengklaim hasil AI sebag",
+      "seconds": 3.7,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja bidang yang dipelajari di Laboratorium SAGE?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Laboratorium SAGE (Software and IT Governance Engineering) S1 Sistem Informasi hal. 1"
+      ],
+      "answer": "Bidang yang dipelajari di Laboratorium SAGE meliputi:\n1. Software dan sistem informasi: analisis kebutuhan, rekayasa perangkat lunak, basis data, dan dashboard [1].\n2. ERP dan integrasi proses bisnis: pemodelan proses, implementasi ERP, dan integrasi sistem [1].\n3. Framework dan tata kelola TI: IT governance, manajemen risiko, audit, dan keamanan informasi [1].",
+      "seconds": 2.5,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Apa saja bidang yang dipelajari di Laboratorium DELTA?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Laboratorium DELTA (Data Exploration, Learning and Translational Analytics) S1 Sistem Informasi hal. 1"
+      ],
+      "answer": "Bidang yang dipelajari di Laboratorium DELTA adalah data analytics dan visualisasi, machine learning dan AI (termasuk deep learning dan NLP), serta big data dan data engineering [2].",
+      "seconds": 1.4,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Laboratorium mana yang cocok jika tertarik machine learning?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Laboratorium DELTA (Data Exploration, Learning and Translational Analytics) S1 Sistem Informasi hal. 1"
+      ],
+      "answer": "Laboratorium yang cocok jika tertarik pada machine learning adalah Laboratorium DELTA (Data Exploration, Learning and Translational Analytics) untuk mahasiswa S1 Sistem Informasi, di mana bidang yang dipelajari mencakup machine learning dan AI (termasuk deep learning dan NLP) [3].",
+      "seconds": 1.3,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Berapa nomor WhatsApp layanan Program Studi S1 Sistem Informasi?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Kontak hal. 1"
+      ],
+      "answer": "Nomor WhatsApp untuk respons cepat layanan Program Studi S1 Sistem Informasi adalah +62 822-5856-9083 [2].",
+      "seconds": 0.9,
+      "pass": true
+    },
+    {
+      "kind": "pertanyaan_contoh",
+      "question": "Bagaimana cara menyampaikan komplain soal nilai mata kuliah?",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Komplain dan Masukan hal. 1"
+      ],
+      "answer": "Mahasiswa Program Studi S1 Sistem Informasi dapat mengisi komplain yang berkaitan dengan masalah nilai dengan cara:\n1. Menghubungi dosen pengampu MK atau dosen wali [1].\n2. Mengisi form komplain prodi di: https://linktr.ee/sisfor_tukj [1].",
+      "seconds": 1.2,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "SAGE",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa saja bidang yang dipelajari di Laboratorium SAGE?"
+      ],
+      "cited": [
+        "Laboratorium SAGE (Software and IT Governance Engineering) S1 Sistem Informasi hal. 1"
+      ],
+      "answer": "Laboratorium SAGE (Software and IT Governance Engineering) S1 Sistem Informasi adalah laboratorium yang mengerjakan tiga bidang:\n1. Software dan sistem informasi: analisis kebutuhan, rekayasa perangkat lunak, basis data, dan dashboard [2].\n2. ERP dan integrasi proses bisnis: pemodelan proses, implementasi ERP, dan integrasi sistem [2].\n3. Framework dan tata kelola TI: IT governance, manajemen risi",
+      "seconds": 1.2,
+      "id": "kk-01",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "peminatan SAGE",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa saja bidang yang dipelajari di Laboratorium SAGE?",
+        "Jelaskan tentang Daftar mata kuliah pilihan prodi (peminatan) S1 Sistem Informasi (Kurikulum 2024)",
+        "Jelaskan tentang Laboratorium SAGE (Software and IT Governance Engineering) S1 Sistem Informasi",
+        "Jelaskan tentang Memilih Peminatan S2 Sistem Informasi Telkom University"
+      ],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 4.0,
+      "id": "kk-02",
+      "expect": "answer_or_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "mata kuliah",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa saja mata kuliah pilihan prodi Sistem Informasi?",
+        "Apa saja mata kuliah semester 1?",
+        "Apa saja mata kuliah semester 2?",
+        "Jelaskan tentang Daftar mata kuliah semester 1 S1 Sistem Informasi (Kurikulum 2024)"
+      ],
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta hal. 48",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 58",
+        "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta hal. 186",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 59"
+      ],
+      "answer": "Berikut adalah rangkuman mengenai topik mata kuliah berdasarkan konteks yang tersedia:\n\nStruktur mata kuliah pada program sarjana/sarjana terapan di Universitas wajib memuat ketentuan kelompok mata kuliah sebagai berikut:\n1. Mata Kuliah Wajib Kurikulum (MKWK) yang terdiri dari agama, pancasila, kewarganegaraan, dan bahasa indonesia [2].\n2. Mata Kuliah Wajib Universitas (MKWU) yang merepresentasika",
+      "seconds": 2.2,
+      "id": "kk-03",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "mata kuliah sistem informasi",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa saja mata kuliah pilihan prodi Sistem Informasi?",
+        "Apa saja mata kuliah semester 1?",
+        "Apa saja mata kuliah semester 2?",
+        "Jelaskan tentang Daftar mata kuliah semester 2 S1 Sistem Informasi (Kurikulum 2024)"
+      ],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 2.9,
+      "id": "kk-04",
+      "expect": "answer_or_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "DELTA",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa saja bidang yang dipelajari di Laboratorium DELTA?"
+      ],
+      "cited": [
+        "Laboratorium DELTA (Data Exploration, Learning and Translational Analytics) S1 Sistem Informasi hal. 1"
+      ],
+      "answer": "DELTA Lab (Data Exploration, Learning & Translational Analytics) adalah laboratorium Program Studi S1 Sistem Informasi Telkom University Jakarta yang bergerak di bidang data science dan analytics [2]. Bidang yang dipelajari di laboratorium ini meliputi data analytics dan visualisasi, machine learning dan AI (termasuk deep learning dan NLP), serta big data dan data engineering [2]. \n\nManfaat bergab",
+      "seconds": 0.9,
+      "id": "kk-05",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "cuti akademik",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa syarat cuti akademik?",
+        "Bagaimana cara mengajukan cuti akademik?",
+        "Apakah mahasiswa yang cuti akademik tetap harus membayar biaya kuliah?",
+        "Jelaskan tentang Jadwal registrasi, perwalian, dan KRS tahun akademik 2026/2027"
+      ],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "answer": "Cuti akademik adalah izin yang diberikan oleh Pimpinan Fakultas dan/apakah UPPS melalui wakil pimpinan Fakultas dan/atau UPPS bagi mahasiswa untuk tidak mengikuti seluruh kegiatan akademik dalam waktu 1 (satu) semester penuh [1]. Cuti akademik tidak mengakibatkan bertambahnya batas masa studi maksimal [1]. \n\nSyarat bagi mahasiswa sarjana untuk dapat mengajukan permohonan cuti akademik meliputi ket",
+      "seconds": 3.1,
+      "id": "kk-06",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "yudisium",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa syarat sidang yudisium?",
+        "Dokumen apa saja yang harus disiapkan untuk yudisium setelah sidang TA?",
+        "Jelaskan tentang Evaluasi Kelulusan Studi/Yudisium menurut Pedoman Akademik Universitas Telkom 2026"
+      ],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 26",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 17"
+      ],
+      "answer": "Sidang Yudisium merupakan proses sidang akademik yang diselenggarakan pada tingkat Fakultas dan dipimpin oleh Wakil Dekan 1 Bidang Akademik yang mengundang seluruh dosen untuk penentuan kelulusan mahasiswa yang telah menyelesaikan sidang tugas akhir [2]. Pada proses ini, hal-hal yang dibahas meliputi nilai sidang tugas akhir, hasil dari revisi mahasiswa, kelengkapan persyaratan berkas yudisium, da",
+      "seconds": 17.3,
+      "id": "kk-07",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "TOSS",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Di mana link TOSS untuk membuat surat pengantar kerja praktek?"
+      ],
+      "cited": [
+        "Dokumen dan link penting Kerja Praktek (KP/KPPM) S1 Sistem Informasi hal. 1",
+        "Alur Kerja Praktek (KP/KPPM) S1 Sistem Informasi Semester Ganjil 2026/2027 hal. 1"
+      ],
+      "answer": "TOSS adalah tautan atau sistem yang digunakan mahasiswa Program Studi S1 Sistem Informasi Kampus Jakarta untuk membuat surat pengantar magang atau Kerja Praktek (KP/KPPM) [2][4]. Tautan resmi TOSS dapat diakses melalui `toss.telkomuniversity.ac.id` [2][4]. Dalam alurnya, surat pengantar yang dibuat melalui TOSS tersebut ditujukan ke bagian HR/SDM/pimpinan perusahaan, bukan ditujukan ke posisi maga",
+      "seconds": 1.3,
+      "id": "kk-08",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "KPPM",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa tujuan KPPM?",
+        "Berapa lama durasi pelaksanaan KPPM?",
+        "Apa syarat mengambil Kerja Praktek dan Pengabdian Masyarakat (KPPM)?",
+        "Jelaskan tentang Dokumen dan link penting Kerja Praktek (KP/KPPM) S1 Sistem Informasi"
+      ],
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 45",
+        "Buku Pedoman KPPM FRI 2025 hal. 31",
+        "Buku Pedoman KPPM FRI 2025 hal. 49",
+        "Buku Pedoman KPPM FRI 2025 hal. 26"
+      ],
+      "answer": "Kerja Praktek dan Pengabdian Masyarakat (KPPM) merupakan kegiatan yang dijalani mahasiswa dengan ketentuan pembimbingan, penulisan laporan, serta rencana kegiatan sebagai berikut:\n\n1. Mekanisme Pembimbingan KPPM: \nSelama proses pelaksanaan KPPM, mahasiswa dibimbing oleh seorang Pembimbing Akademik dan seorang Pembimbing Lapangan [4]. \n- Pembimbing Akademik: Dosen pembimbing yang ditunjuk oleh faku",
+      "seconds": 2.4,
+      "id": "kk-09",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "EPrT",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Berapa skor EPrT minimal untuk sidang tugas akhir?"
+      ],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 12",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 18"
+      ],
+      "answer": "English Proficiency Test (EPrT) adalah tes untuk mengukur kecakapan berbahasa Inggris, mencakup tiga aspek kompetensi utama, yaitu listening, grammar, dan reading, yang dikembangkan oleh Pusat Bahasa Universitas Telkom [1]. \n\nKeterangan terkait EPrT meliputi ketentuan berikut:\n1. Keterangan kecakapan bahasa Inggris EPrT dapat dianggap berlaku untuk persyaratan pendaftaran asesmen tugas akhir apabi",
+      "seconds": 7.2,
+      "id": "kk-10",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "TAK",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "TAK menjadi syarat untuk apa saja?",
+        "Berapa poin TAK minimal untuk lulus program sarjana reguler?",
+        "Jelaskan tentang Nota Dinas Pembaruan Pedoman TAK 2026"
+      ],
+      "cited": [
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 4",
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 6",
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 1"
+      ],
+      "answer": "Transkrip Aktivitas Kemahasiswaan (TAK) adalah rekap penilaian keaktifan mahasiswa dalam kegiatan kemahasiswaan selama menempuh pendidikan di Universitas Telkom [4]. TAK bertujuan membantu dan memberikan pembekalan *soft skill* kepada mahasiswa, serta untuk menunjang pengembangan kualitas mahasiswa khususnya ekstrakurikuler, minat, bakat, dan penalaran [4].\n\nFungsi TAK adalah mendukung pengembanga",
+      "seconds": 2.2,
+      "id": "kk-11",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "BPP",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Informasi Pembayaran BPP hal. 1"
+      ],
+      "answer": "Informasi terkait tata cara pembayaran BPP mahasiswa baru dan mahasiswa eksisting tersedia di tautan https://finance.telkomuniversity.ac.id/kb/topics/mahasiswa-lama/pembayaran/ [2].",
+      "seconds": 1.0,
+      "id": "kk-12",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "mata kuliah semester 3",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa saja mata kuliah semester 3?",
+        "Apa saja mata kuliah semester 1?",
+        "Apa saja mata kuliah semester 2?",
+        "Jelaskan tentang Daftar mata kuliah semester 1 S1 Sistem Informasi (Kurikulum 2024)"
+      ],
+      "cited": [
+        "Daftar mata kuliah semester 3 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Daftar mata kuliah semester 3 S1 Sistem Informasi Kampus Jakarta, Kurikulum 2024, total 20 SKS adalah sebagai berikut [1]:\n1. Analisis dan Perancangan Sistem Informasi (3 SKS) [1]\n2. Etika Profesi, Regulasi Teknologi Informasi dan Properti Intelektual (2 SKS) [1]\n3. Pemodelan Proses Bisnis (3 SKS) [1]\n4. Pengembangan Aplikasi Website (3 SKS) [1]\n5. Perancangan Interaksi (3 SKS) [1]\n6. Sistem Opera",
+      "seconds": 2.1,
+      "id": "kk-13",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "syarat sidang ta",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Apa syarat sidang tugas akhir?",
+        "Apa syarat sidang yudisium?",
+        "Berapa skor EPrT minimal untuk sidang tugas akhir?",
+        "Dokumen apa saja yang harus disiapkan untuk yudisium setelah sidang TA?"
+      ],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 16"
+      ],
+      "answer": "Berdasarkan Buku Panduan Tugas Akhir FRI 2024 (halaman 16), prasyarat untuk mengikuti Sidang Tugas Akhir adalah sebagai berikut:\na) Lulus semua CPL/PLO yang diwajibkan Program Studi [4].\nb) Jumlah SKS lulus minimal 144 SKS dan maksimal 160 SKS (termasuk SKS Tugas Akhir) [4].\nc) Lulus tingkat 1, 2, 3 [4].\nd) Tidak ada mata kuliah yang belum lulus kecuali mata kuliah Tugas Akhir [4].\ne) SK Tugas Akh",
+      "seconds": 7.8,
+      "id": "kk-14",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "rendang",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 1.8,
+      "id": "kk-n1",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "bitcoin",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 2.2,
+      "id": "kk-n2",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "cuaca jakarta",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 30.8,
+      "id": "kk-n3",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "siapa presiden indonesia",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [],
+      "cited": [
+        "Asal-usul Halal Bihalal dan Tradisi Uniknya di Indonesia hal. 1"
+      ],
+      "answer": "Presiden Soekarno meminta saran kepada KH Abdul Wahab Chasbullah untuk mencari cara agar para tokoh politik bisa duduk bersama dan saling memaafkan tanpa merasa canggung [3].",
+      "seconds": 1.3,
+      "id": "kk-n4",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": true,
+      "pass": false
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "harga iphone terbaru",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 17.1,
+      "id": "kk-n5",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Cuti Akademik menurut Pedoman Akademik Universitas Telkom 2026",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "answer": "Cuti akademik adalah izin yang diberikan oleh Pimpinan Fakultas dan/atau UPPS bagi mahasiswa untuk tidak mengikuti seluruh kegiatan akademik dalam waktu 1 (satu) semester penuh. Cuti akademik tidak mengakibatkan bertambahnya batas masa studi maksimal. Syarat untuk mengajukan permohonan cuti akademik meliputi:\n\n1. Menderita sakit yang memerlukan perawatan cukup lama, yang dapat mengganggu kegiatan ",
+      "seconds": 37.1,
+      "document": "Pedoman Akademik Universitas Telkom 2026",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Syarat Yudisium menurut Buku Panduan Tugas Akhir FRI 2024",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 17",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 26"
+      ],
+      "answer": "Syarat yudisium menurut Buku Panduan Tugas Akhir FRI 2024 adalah sebagai berikut [4]:\n\na) Soft file Buku Tugas Akhir yang sudah disahkan oleh Pembimbing 1 dan 2 [2]\nb) Soft file makalah yang diunggah ke Open Library [2]\nc) Soft file slide presentasi sidang Tugas Akhir [2]\nd) Soft file referensi (e-book) bila ada [2]\ne) Bukti persetujuan revisi (tangkap layar dari aplikasi sofi.virtualfri.id) [2]\nf",
+      "seconds": 29.2,
+      "document": "Buku Panduan Tugas Akhir FRI 2024",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Mekanisme Sidang Yudisium menurut Buku Panduan Tugas Akhir FRI 2024",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 27",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 26",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 25"
+      ],
+      "answer": "Mekanisme sidang yudisium bagi mahasiswa yang telah menyelesaikan revisi sidang tugas akhir dapat dilihat pada Gambar III-7. Sidang yudisium merupakan proses sidang akademik yang diselenggarakan pada tingkat fakultas dan dipimpin oleh Wakil Dekan 1 Bidang Akademik. Pada proses ini, yang menjadi pembahasannya adalah nilai sidang tugas akhir, hasil dari revisi mahasiswa, kelengkapan persyaratan berk",
+      "seconds": 21.8,
+      "document": "Buku Panduan Tugas Akhir FRI 2024",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Evaluasi Kelulusan Studi/Yudisium menurut Pedoman Akademik Universitas Telkom 2026",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 45"
+      ],
+      "answer": "Evaluasi kelulusan studi/yudisium menurut Pedoman Akademik Universitas Telkom 2026 [4] meliputi beberapa aspek:\n\n1. Mahasiswa program diploma dinyatakan lulus apabila telah menempuh seluruh beban belajar yang ditetapkan, memiliki capaian pembelajaran lulusan (PLO) yang ditargetkan oleh program studi, lulus semua mata kuliah termasuk tugas akhir, mempunyai IPK ≥ 2,00 dan memenuhi nilai minimum keca",
+      "seconds": 50.2,
+      "document": "Pedoman Akademik Universitas Telkom 2026",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang SOFI - Sidang Online FRI",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "SOFI - Sidang Online FRI hal. 1",
+        "Menjadi Ahli dalam Mengelola dan Meningkatkan Keuangan hal. 1",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 25"
+      ],
+      "answer": "SOFI - Sidang Online FRI adalah aplikasi yang dirancang untuk mendukung pelaksanaan sidang secara efisien, mudah, dan terintegrasi bagi mahasiswa Fakultas Rekayasa Industri Telkom University. Melalui platform ini, mahasiswa dapat mengakses jadwal sidang, mengunggah dokumen, dan mengikuti proses sidang dengan lancar dari mana saja. Proses penjadwalan sidang melalui aplikasi SOFI memerlukan penyesua",
+      "seconds": 37.9,
+      "document": "SOFI - Sidang Online FRI",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Sidang Akademik menurut Pedoman Akademik Universitas Telkom 2026",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 49"
+      ],
+      "answer": "Sidang akademik adalah sidang majelis dosen yang dilaksanakan oleh Fakultas dan/atau UPPS, yang dihadiri oleh pimpinan Fakultas dan/atau UPPS atau wakil pimpinan, ketua program studi, ketua KK, dosen wali, dan dosen. Sidang ini bertujuan untuk membahas agenda terkait evaluasi dan status studi mahasiswa, termasuk:\n\n1. Rekomendasi penetapan status dan yudisium kelulusan studi mahasiswa.\n2. Rekomenda",
+      "seconds": 54.8,
+      "document": "Pedoman Akademik Universitas Telkom 2026",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Buku Pedoman KPPM FRI 2025",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 37",
+        "Buku Pedoman KPPM FRI 2025 hal. 10"
+      ],
+      "answer": "Buku Pedoman KPPM FRI 2025 merupakan panduan pelaksanaan Kerja Praktek dan Pengabdian Masyarakat (KPPM) di tingkat Sarjana di Fakultas Rekayasa Industri Universitas Telkom. Buku ini disusun untuk menjadi acuan bagi mahasiswa, dosen pembimbing, dan mitra kerja dalam melaksanakan KPPM. Buku ini mencakup beberapa bab, di antaranya adalah:\n\n- Bab V. Analisis Hasil Pelaksanaan KPPM: berisi penjelasan m",
+      "seconds": 26.1,
+      "document": "Buku Pedoman KPPM FRI 2025",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Dokumen dan link penting Kerja Praktek (KP/KPPM) S1 Sistem Informasi",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Dokumen dan link penting Kerja Praktek (KP/KPPM) S1 Sistem Informasi hal. 1",
+        "Buku Pedoman KPPM FRI 2025 hal. 9",
+        "Buku Pedoman KPPM FRI 2025 hal. 15"
+      ],
+      "answer": "Dokumen dan link penting Kerja Praktek (KP/KPPM) S1 Sistem Informasi Telkom University Jakarta meliputi:\n\n1. Surat pengantar TOSS: Dapat dibuat melalui link TOSS di toss.telkomuniversity.ac.id.\n2. Surat balasan diterima: Diperlukan sebagai bukti pengajuan.\n3. Laporan akhir: Harus disiapkan dan diunggah di openlibrary.telkomuniversity.ac.id.\n4. Sertifikat atau surat selesai KP: Diperlukan untuk men",
+      "seconds": 31.4,
+      "document": "Dokumen dan link penting Kerja Praktek (KP/KPPM) S1 Sistem Informasi",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Alur Kerja Praktek (KP/KPPM) S1 Sistem Informasi Semester Ganjil 2026/2027",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Alur Kerja Praktek (KP/KPPM) S1 Sistem Informasi Semester Ganjil 2026/2027 hal. 1"
+      ],
+      "answer": "Alur Kerja Praktek (KP/KPPM) S1 Sistem Informasi Semester Ganjil 2026/2027 meliputi langkah-langkah sebagai berikut [1]:\n\n1. Buat surat pengantar magang/KP melalui TOSS (toss.telkomuniversity.ac.id). Surat ditujukan ke bagian HR/SDM/pimpinan, bukan ke posisi magang yang dilamar [1].\n2. Kirim surat pengantar ke perusahaan.\n3. Tunggu konfirmasi diterima atau ditolak melalui email, surat balasan, ata",
+      "seconds": 39.5,
+      "document": "Alur Kerja Praktek (KP/KPPM) S1 Sistem Informasi Semester Ganjil 2026/2027",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang MBKM",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024 hal. 1"
+      ],
+      "answer": "MBKM (Pembelajaran di Luar Program Studi) adalah program yang disusun oleh Universitas Telkom untuk menyediakan blok mata kuliah (MK) sebagai MK Konversi bagi setiap BKP MBKM, menetapkan Dosen Pembimbing Akademik (DPA) untuk setiap mahasiswa peserta, mengakui kegiatan MBKM ke dalam SKS dan/atau Surat Keterangan Pendamping Ijazah (SKPI), serta melaporkan hasil pengakuan nilai dan SKS mahasiswa kepa",
+      "seconds": 35.7,
+      "document": "MBKM",
+      "cites_own_document": false,
+      "pass": false
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Panduan Pembelajaran di Luar Program Studi (MBKM) 2024",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024 hal. 29",
+        "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024 hal. 1",
+        "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024 hal. 3"
+      ],
+      "answer": "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024 di Universitas Telkom mencakup beberapa aspek penting [2]. Panduan ini bertujuan untuk memberikan pengetahuan lebih tentang disiplin ilmu dari objek penelitian yang diambil, sehingga dapat dijadikan bekal dan dasar untuk menjadi peneliti masa depan [1]. Selain itu, panduan ini juga menjelaskan tentang program-program Merdeka Belajar Kampus Mer",
+      "seconds": 38.4,
+      "document": "Panduan Pembelajaran di Luar Program Studi (MBKM) 2024",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Nota Dinas Pembaruan Pedoman TAK 2026",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Nota Dinas Pembaruan Pedoman TAK 2026 hal. 1",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 22"
+      ],
+      "answer": "Nota Dinas Pembaruan Pedoman TAK 2026 merupakan surat edaran yang dikeluarkan oleh Direktur Kemahasiswaan Karir dan Alumni Telkom University [1]. Berikut penjelasannya:\n\n1. Pemberlakuan: Pedoman TAK berlaku bagi seluruh mahasiswa Universitas Telkom mulai angkatan 2022 dan seterusnya [1][3].\n\n2. Standar Nilai Minimal TAK:\n   - Sarjana/D4 Reguler: 60 poin [1]\n   - Diploma 3: 45 poin [1]\n   - Sarjana",
+      "seconds": 39.3,
+      "document": "Nota Dinas Pembaruan Pedoman TAK 2026",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 1"
+      ],
+      "answer": "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 merupakan peraturan yang ditetapkan oleh Rektor Universitas Telkom untuk menunjang pengembangan kualitas mahasiswa, terutama dalam hal ekstrakurikuler, minat, bakat, dan penalaran [2]. TAK bertujuan untuk memberikan rekap penilaian keaktifan mahasiswa dalam kegiatan kemahasiswaan selama menempuh pendidikan di Universitas Telkom.\n\nTranskrip Aktiv",
+      "seconds": 30.4,
+      "document": "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Fungsi TAK menurut Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 4",
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 1"
+      ],
+      "answer": "Fungsi TAK menurut Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 adalah [3]:\n\n1. Mendukung pengembangan karakter mahasiswa Universitas Telkom.\n2. Sebagai syarat bagi mahasiswa untuk:\n   - Kelulusan di tingkat pertama, berupa kewajiban mengikuti dan lulus PKKMB.\n   - Mengajukan beasiswa.\n   - Mengikuti seleksi mahasiswa berprestasi.\n   - Mengikuti seleksi wisudawan berprestasi.\n   - Kelulusa",
+      "seconds": 16.7,
+      "document": "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Lingkup Penilaian TAK menurut Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "suggestions": [
+        "Jelaskan tentang Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022",
+        "Jelaskan tentang Nilai Kumulatif Transkrip Aktivitas Kemahasiswaan (TAK) dan menurut Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022",
+        "Jelaskan tentang Fungsi TAK menurut Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022",
+        "Jelaskan tentang Pengurangan Nilai TAK menurut Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022"
+      ],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 1.6,
+      "document": "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022",
+      "cites_own_document": false,
+      "pass": false
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Rencana Studi S1 Sistem Informasi Jakarta",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Rencana Studi S1 Sistem Informasi Jakarta hal. 1"
+      ],
+      "answer": "Rencana Studi S1 Sistem Informasi Jakarta mengatur matakuliah yang harus diikuti oleh mahasiswa selama empat tahun belajar. Berikut rangkumannya:\n\n1. Semester 1 (1st Semester):\n   - Kode: UWI1E1, Nama: PEMBENTUKAN KARAKTER [1]\n   - Kode: UWJXA2, Nama: BAHASA INGGRIS [1]\n   - Kode: IFI1A3, Nama: KALKULUS [1]\n   - Kode: UWI1C2, Nama: LITERASI TEKNOLOGI [1]\n   - Kode: IFI1B3, Nama: PENGANTAR SISTEM I",
+      "seconds": 62.0,
+      "document": "Rencana Studi S1 Sistem Informasi Jakarta",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Jadwal registrasi, perwalian, dan KRS tahun akademik 2026/2027",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Jadwal registrasi, perwalian, dan KRS tahun akademik 2026/2027 hal. 1"
+      ],
+      "answer": "Jadwal registrasi dan perwalian untuk semester ganjil 2026-1 berlangsung dari 24 Agustus hingga 5 September 2026. Perubahan rencana studi (PRS) dapat dilakukan pada 21-25 September 2026. Untuk semester genap 2026-2, awal pembayaran registrasi adalah 4 Januari 2027, perwalian dan registrasi (KRS) bagi mahasiswa lama dilakukan pada 1-12 Februari 2027, dan perkuliahan dimulai pada 22 Februari 2027. B",
+      "seconds": 20.4,
+      "document": "Jadwal registrasi, perwalian, dan KRS tahun akademik 2026/2027",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Perubahan Rencana Studi menurut Pedoman Akademik Universitas Telkom 2026",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 49",
+        "Jadwal registrasi, perwalian, dan KRS tahun akademik 2026/2027 hal. 1"
+      ],
+      "answer": "Perubahan Rencana Studi (PRS) dijadwalkan selama satu minggu pada minggu kedua perkuliahan, yaitu pada tanggal 21 - 25 September 2026 untuk semester ganjil 2026-1. Perubahan yang diizinkan pada dasarnya hanya mengurangi jumlah mata kuliah yang diambil [2]. Penambahan jumlah mata kuliah hanya dapat dilakukan sebagai kompensasi pengurangan akibat pemindahan kelas mata kuliah akibat bentrok penjadwal",
+      "seconds": 17.3,
+      "document": "Pedoman Akademik Universitas Telkom 2026",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Mahasiswa Nonaktif menurut Pedoman Akademik Universitas Telkom 2026",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 52"
+      ],
+      "answer": "Mahasiswa nonaktif adalah mahasiswa yang tidak registrasi atau terkena sanksi skorsing. Mahasiswa nonaktif akibat tidak registrasi adalah mahasiswa yang tidak melaksanakan registrasi sesuai dengan jadwal dan ketentuan yang telah ditetapkan pada kalender pendidikan. Sementara itu, mahasiswa terkena sanksi skorsing adalah mahasiswa yang statusnya dibekukan akibat terkena sanksi pelanggaran akademik ",
+      "seconds": 34.3,
+      "document": "Pedoman Akademik Universitas Telkom 2026",
+      "cites_own_document": true,
+      "pass": true
+    },
+    {
+      "kind": "topik",
+      "question": "Jelaskan tentang Perwalian menurut Pedoman Akademik Universitas Telkom 2026",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 3",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 50"
+      ],
+      "answer": "Perwalian menurut Pedoman Akademik Universitas Telkom 2026 adalah hak bagi mahasiswa [2]. Pelaksanaannya dapat dilakukan melalui konsultasi individu maupun kelompok mahasiswa yang berada dalam bimbingan perwalian seorang dosen wali. Salah satu sesi perwalian yang wajib dilaksanakan adalah proses konsultasi dan persetujuan dosen wali mengenai rencana studi pada semester yang akan berjalan. [3]",
+      "seconds": 16.1,
+      "document": "Pedoman Akademik Universitas Telkom 2026",
+      "cites_own_document": true,
+      "pass": true
+    }
+  ]
+}

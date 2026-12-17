@@ -20,3 +20,11 @@ class UserOut(BaseModel):
     email: str
     full_name: str
     role: RoleOut
+    # Bisa masuk dengan sandi lokal: menentukan apakah menu "Ganti sandi" ditampilkan.
+    local_login: bool = False
+
+
+class PasswordChange(BaseModel):
+    current_password: str = Field(min_length=1, max_length=128)
+    # Panjang lebih menentukan kekuatan sandi daripada aturan campuran huruf/angka (NIST SP 800-63B).
+    new_password: str = Field(min_length=10, max_length=128)

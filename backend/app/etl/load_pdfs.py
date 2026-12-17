@@ -2,14 +2,13 @@
 
     python -m app.etl.load_pdfs /data/dokumen
 
-Dijalankan di container worker (pypdf hanya ada di image worker). Idempoten: kunci duplikat adalah
+Dijalankan lewat service etl (`docker compose run --rm etl ...`). Idempoten: kunci duplikat adalah
 SHA-256 isi file, jadi menjalankan ulang tidak menggandakan dokumen. Dokumen baru berstatus "pending"
 dan di-index oleh ingest worker seperti dokumen lain.
 """
 
 import argparse
 import hashlib
-import re
 import sys
 from pathlib import Path
 
@@ -17,6 +16,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.db import SessionLocal
+from app.etl.extract import numbered_pages, pdf_pages
 from app.models import Document, DocumentPage
 from app.models.document import ROLE_PUBLIC, STATUS_PENDING
 
@@ -34,24 +34,11 @@ KNOWN_TITLES = {
 }
 
 
-def _clean(text: str) -> str:
-    text = text.replace("\x00", " ")
-    text = re.sub(r"[ \t]+", " ", text)
-    return re.sub(r"\n{3,}", "\n\n", text).strip()
-
-
-def extract_pages(path: Path) -> list[str]:
-    from pypdf import PdfReader
-
-    reader = PdfReader(str(path))
-    return [_clean(page.extract_text() or "") for page in reader.pages]
-
-
 def load_pdf(db: Session, path: Path, known_hashes: set[str]) -> str:
     content_hash = hashlib.sha256(path.read_bytes()).hexdigest()
     if content_hash in known_hashes:
         return "dilewati (duplikat)"
-    pages = extract_pages(path)
+    pages = pdf_pages(path.read_bytes())
     title, category = KNOWN_TITLES.get(path.name.lower(), (path.stem.replace("_", " "), "akademik"))
     document = Document(
         title=title,
@@ -64,17 +51,16 @@ def load_pdf(db: Session, path: Path, known_hashes: set[str]) -> str:
         allowed_roles=[ROLE_PUBLIC],
         status=STATUS_PENDING,
     )
-    kept = 0
-    for number, text in enumerate(pages, start=1):
-        if len(text) >= 40:  # halaman sampul/pemisah tanpa teks dilewati, nomor halaman tetap asli
-            document.pages.append(DocumentPage(page_number=number, text=text))
-            kept += 1
-    if kept == 0:
+    # Halaman sampul/pemisah tanpa teks dilewati, nomor halaman tetap asli.
+    kept = numbered_pages(pages)
+    for number, text in kept:
+        document.pages.append(DocumentPage(page_number=number, text=text))
+    if not kept:
         return "gagal: tidak ada teks (PDF hasil pindaian?)"
     db.add(document)
     db.commit()
     known_hashes.add(content_hash)
-    return f"masuk ({kept}/{len(pages)} halaman berteks)"
+    return f"masuk ({len(kept)}/{len(pages)} halaman berteks)"
 
 
 def main(argv: list[str] | None = None) -> int:

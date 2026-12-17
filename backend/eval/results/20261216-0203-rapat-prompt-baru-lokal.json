@@ -1,0 +1,221 @@
+{
+  "summary": {
+    "label": "rapat-prompt-baru-lokal",
+    "model": "lokal",
+    "answered_by_requested": 11,
+    "n": 11,
+    "retrieval_n": 11,
+    "top1": 10,
+    "top3": 11,
+    "top6": 11,
+    "mrr": 0.955,
+    "pass": 10,
+    "answer_pass": 10,
+    "answer_n": 11,
+    "false_escalate": 1,
+    "missed_escalate": 0,
+    "strict_pass": 6,
+    "fact_citation_ok": 6,
+    "fact_citation_n": 10,
+    "seconds_median": 20.9,
+    "seconds_max": 50.1
+  },
+  "rows": [
+    {
+      "id": "rapat-01",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 17.2,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Batas KRS semester genap 2026-2 adalah 12 Februari 2027 [1].",
+      "cited": [
+        "Jadwal registrasi, perwalian, dan KRS ta hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-02",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 50.1,
+      "escalate": true,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": null,
+      "pass": false
+    },
+    {
+      "id": "rapat-03",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 14.5,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Flexible Study (FS) Week diadakan pada semester ganjil 2026/2027, yaitu pada pekan 21-26 Desember 2026. FS Week ini terletak di antara minggu kuliah ke-14 dan minggu ke-15. [1]",
+      "cited": [
+        "Flexible Study (FS) Week atau flexible w hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-04",
+      "topic": "kppm",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 41.9,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Alur kerja praktek (KP/KPPM) S1 Sistem Informasi Semester Ganjil 2026/2027 meliputi 11 langkah utama sebagai berikut [1]:\n\n1. Buat surat pengantar magang/KP melalui TOSS (toss.telkomuniversity.ac.id). Surat ditujukan ke bagian HR/SDM/pimpinan, bukan ke posisi magang yang dilamar.\n2. Kirim surat pengantar ke perusahaan.\n3. Tunggu konfirmasi diterima atau ditolak melalui email, surat balasan, atau W",
+      "cited": [
+        "Alur Kerja Praktek (KP/KPPM) S1 Sistem I hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": true
+    },
+    {
+      "id": "rapat-05",
+      "topic": "kppm",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 10.0,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Terdapat link TOSS untuk membuat surat pengantar di toss.telkomuniversity.ac.id [1].",
+      "cited": [
+        "Dokumen dan link penting Kerja Praktek ( hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-06",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 22.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Mata kuliah semester 3 S1 Sistem Informasi Kampus Jakarta, Kurikulum 2024, total 20 SKS, adalah sebagai berikut [1]:\n1. Analisis dan Perancangan Sistem Informasi (3 SKS)\n2. Etika Profesi, Regulasi Teknologi Informasi dan Properti Intelektual (2 SKS)\n3. Pemodelan Proses Bisnis (3 SKS)\n4. Pengembangan Aplikasi Website (3 SKS)\n5. Perancangan Interaksi (3 SKS)\n6. Sistem Operasi (3 SKS)\n7. Statistika I",
+      "cited": [
+        "Daftar mata kuliah semester 3 S1 Sistem  hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": true
+    },
+    {
+      "id": "rapat-07",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 36.8,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Mata kuliah semester 6 S1 Sistem Informasi Kampus Jakarta, Kurikulum 2024, total 19 SKS, terdiri dari [1]:\n1. Bahasa Indonesia (2 SKS)\n2. Bahasa Inggris II (3 SKS)\n3. Kecerdasan Artifisial dan Penerapannya (3 SKS)\n4. Kerja Praktek dan Pengabdian Masyarakat (2 SKS)\n5. Tata Kelola dan Manajemen Teknologi Informasi (3 SKS)\n6. MK Pilihan Prodi I / MBKM / WRAP (3 SKS)\n7. MK Pilihan Prodi II / MBKM / WR",
+      "cited": [
+        "Daftar mata kuliah semester 6 S1 Sistem  hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": true
+    },
+    {
+      "id": "rapat-08",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 25.3,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Mata kuliah pilihan prodi (peminatan) S1 Sistem Informasi Kampus Jakarta, Kurikulum 2024, meliputi [1]:\n\n1. Arsitektur dan Pengembangan Backend\n2. Pengembangan UI Lanjut\n3. Penambangan Data Lanjut\n4. Pengantar Deep Learning\n5. Implementasi Arsitektur Enterprise\n6. Manajemen Layanan Teknologi Informasi\n7. Teknologi Terbaru Sistem Informasi\n8. Pengembangan Aplikasi Bergerak\n9. Pengembangan Sistem Ce",
+      "cited": [
+        "Daftar mata kuliah pilihan prodi (pemina hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": true
+    },
+    {
+      "id": "rapat-09",
+      "topic": "ta",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 20.9,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Minimal skor EPrT untuk sidang tugas akhir adalah 450 untuk kelas lokal dan 500 untuk kelas internasional, berdasarkan syarat yang tercantum pada Buku Panduan Tugas Akhir FRI 2024 [1].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 16"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-10",
+      "topic": "lab",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 19.6,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Laboratorium SAGE (Software and IT Governance Engineering) fokus pada tiga bidang utama:\n1. Software dan sistem informasi: analisis kebutuhan, rekayasa perangkat lunak, basis data, dan dashboard.\n2. ERP dan integrasi proses bisnis: pemodelan proses, implementasi ERP, dan integrasi sistem.\n3. Framework dan tata kelola TI: IT governance, manajemen risiko, audit, dan keamanan informasi. [1]",
+      "cited": [
+        "Laboratorium SAGE (Software and IT Gover hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "rapat-11",
+      "topic": "lab",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 18.0,
+      "escalate": false,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "llm_note": null,
+      "answer": "Mahasiswa yang tertarik dengan machine learning dapat mempertimbangkan untuk bergabung dengan DELTA Lab [2]. Lab ini fokus pada data analytics, machine learning, dan AI, termasuk deep learning dan NLP, serta big data dan data engineering.",
+      "cited": [
+        "Laboratorium DELTA (Data Exploration, Le hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    }
+  ]
+}

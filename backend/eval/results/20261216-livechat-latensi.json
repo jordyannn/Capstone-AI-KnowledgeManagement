@@ -1,0 +1,49 @@
+{
+ "tanggal": "2026-12-16T15:32:58.836Z",
+ "poll_ms": 1500,
+ "queueDelay": 4731,
+ "visibility": [
+  "visible",
+  "visible"
+ ],
+ "staffToStudent": {
+  "n": 10,
+  "median": 810,
+  "p90": 1248,
+  "max": 1420,
+  "under2s": 10
+ },
+ "studentToStaff": {
+  "n": 10,
+  "median": 577,
+  "p90": 1123,
+  "max": 1280,
+  "under2s": 10
+ },
+ "raw": {
+  "staffToStudent": [
+   1240,
+   230,
+   1154,
+   528,
+   810,
+   1248,
+   872,
+   377,
+   496,
+   1420
+  ],
+  "studentToStaff": [
+   234,
+   577,
+   1123,
+   24,
+   518,
+   1280,
+   500,
+   1119,
+   867,
+   782
+  ]
+ }
+}

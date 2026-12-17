@@ -50,6 +50,10 @@ class Message(Base):
     feedback: Mapped[str | None] = mapped_column(String(16), nullable=True)  # F-12: "membantu" | "tidak"
     # Model yang menjawab (pesan asisten), mis. "Lokal (qwen2.5:7b)". Untuk pemantauan dan perbandingan.
     llm_used: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    # F-07: jalur yang dipilih untuk pertanyaan ini ("pengetahuan" | "layanan" | "eskalasi"); kosong untuk pesan
+    # sebelum fitur ini ada. Tautan layanan (F-08) yang ditampilkan disimpan sebagai salinan saat itu.
+    route: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    links: Mapped[list] = mapped_column(JSON, default=list)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
     conversation: Mapped[Conversation] = relationship(back_populates="messages")

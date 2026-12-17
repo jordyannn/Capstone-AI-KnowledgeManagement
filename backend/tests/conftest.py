@@ -29,6 +29,19 @@ from app.seed import seed_roles
 PASSWORD = "Sandi-Rahasia-123"
 
 
+@pytest.fixture(autouse=True)
+def _llm_rest_cleared():
+    # Status istirahat penyedia LLM disimpan di memori proses: jangan bocor antar-test.
+    # Begitu juga cache jawaban.
+    from app import answer_cache, llm
+
+    llm.reset_resting()
+    answer_cache.clear()
+    yield
+    llm.reset_resting()
+    answer_cache.clear()
+
+
 @pytest.fixture()
 def session_factory():
     engine = create_engine("sqlite://", poolclass=StaticPool, connect_args={"check_same_thread": False})

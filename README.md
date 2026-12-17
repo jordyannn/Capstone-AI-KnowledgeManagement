@@ -1,86 +1,63 @@
 # AI Knowledge Management System
 
+Asisten akademik berbasis AI untuk mahasiswa S1 Sistem Informasi Telkom University Jakarta.
 Capstone Kelompok 31, Prodi S1 Sistem Informasi, Telkom University Jakarta.
 
-Status saat ini:
-- login/logout (**SCRUM-28**) dan login SSO Microsoft (**SCRUM-73**);
-- pipeline data: ETL korpus ke Postgres (**SCRUM-36**) serta chunking, embedding, dan indexing ke
-  ChromaDB (**SCRUM-38**);
-- chat asisten berbasis RAG dengan sitasi dokumen + halaman, jawaban streaming, eskalasi bila
-  dokumen tidak memuat jawaban, dan riwayat percakapan per mahasiswa.
+Mahasiswa bertanya soal aturan akademik dan administrasi. Asisten menjawab dari dokumen resmi
+(pedoman akademik, kalender, panduan TA/KPPM, kurikulum, halaman web kampus) lengkap dengan sumber
+dan halamannya. Pertanyaan yang tidak terjawab diteruskan ke staf program studi.
 
-Belum ada: livechat/tiket, unggah dokumen lewat UI, halaman admin, PII masking, log audit.
+## Fitur utama
 
-## Arsitektur (yang sudah ada)
+**Untuk mahasiswa**
+- **Chat asisten**: jawaban muncul bertahap, disertai sumber (dokumen + halaman), riwayat percakapan,
+  dan pertanyaan lanjutan yang memahami konteks sebelumnya.
+- **Bantuan menulis pertanyaan**: saran pertanyaan saat mengetik, koreksi salah ketik otomatis, dan
+  "Mungkin maksud Anda" bila jawaban tidak ditemukan.
+- **Bantuan staf**: bila dokumen tidak memuat jawaban, mahasiswa bisa lanjut ke livechat (saat staf
+  online) atau tiket.
+- **Privasi**: NIM, nomor telepon, dan surel disamarkan otomatis. Pertanyaan yang memuat data pribadi
+  hanya dijawab model lokal.
+- **Tautan layanan**: pertanyaan seperti "link sempro di mana?" langsung dijawab dengan tautan resmi
+  (iGracias, pendaftaran seminar proposal, dan lainnya); permintaan bicara dengan staf langsung diarahkan.
+- **Beranda**: topik yang sering ditanyakan, tanggal penting dari kalender akademik, dan aktivitas terakhir.
+- Penilaian jawaban (membantu / tidak membantu) dan ganti sandi sendiri (akun bersandi lokal).
 
-```
-Browser -> Nginx (:HTTP_PORT)
-             |-- /      -> Frontend (Next.js)
-             '-- /api/  -> Backend (FastAPI) -> PostgreSQL (pengguna, dokumen, riwayat chat)
-                              |-- /search --> RAG service (embedding e5 + BM25) -> ChromaDB
-                              '-- /api/chat -> Ollama di host (qwen2.5:7b, GPU)
+**Untuk staf dan admin**
+- Antrean bantuan (livechat dan tiket).
+- **Basis pengetahuan**: unggah PDF/Markdown atau impor halaman web kampus, isi metadata, pantau status
+  pengindeksan, ubah atau hapus dokumen, tanpa mengubah kode.
+- **Tautan layanan**: kelola daftar tautan resmi yang ditampilkan asisten, lengkap dengan uji pertanyaan.
+- **Pengguna**: daftar akun, tambah akun (SSO atau sandi lokal), ubah peran, nonaktifkan, buat sandi baru.
+- **Pemantauan percakapan**: baca percakapan mahasiswa dengan asisten untuk evaluasi; identitas
+  disamarkan dan setiap akses tercatat.
+- Dasbor pemakaian: jumlah pertanyaan, jalur jawaban, topik terpopuler, pertanyaan yang tidak terjawab,
+  kualitas jawaban, dan status model AI.
+- Log audit.
 
-Ingest Worker --baca dokumen "pending"--> PostgreSQL
-              --tulis vektor------------> ChromaDB
-```
+**Lainnya**
+- Pencarian gabungan makna (embedding) dan kata kunci (BM25) atas dokumen PDF dan halaman web resmi.
+- Model bahasa lokal (Ollama) atau model cloud (Gemini, Groq, OpenRouter, dan lainnya). Bila kuota
+  model cloud habis, model cadangan dipakai otomatis.
+- Login email + kata sandi, atau SSO Microsoft dengan akun Telkom University.
+- Dua peran: Mahasiswa dan Admin/Staf.
 
-## Prasyarat
+## Kebutuhan
 
 - **Git**
-- **Docker Desktop**, dan harus dalam keadaan **berjalan** (ikon paus di system tray,
-  status *Engine running*) sebelum menjalankan perintah `docker compose` apa pun.
-- **Ollama** di komputer host (bukan di container), dengan model `qwen2.5:7b`. Lihat bagian
-  [Ollama (model bahasa)](#ollama-model-bahasa).
+- **Docker Desktop** dalam keadaan berjalan (*Engine running*), dengan memori minimal **4 GB**
+  (Settings → Resources). Dengan 2 GB, build gagal dan container bisa macet.
+- **Ollama** di komputer host dengan model `qwen2.5:7b` (±4,7 GB).
+  - GPU NVIDIA ≥ 6 GB disarankan. Tanpa GPU, jawaban model lokal bisa lebih dari 1 menit.
+  - Alternatifnya, pakai model cloud (lihat [Model cloud](#model-cloud-opsional)).
+- **Folder `data/`** berisi korpus dan PDF dokumen. Folder ini tidak di-commit, jadi minta ke pemegang repo.
+- Ruang disk beberapa GB untuk image Docker (PyTorch) dan model.
 
-Python dan Node.js di komputer **tidak diperlukan** untuk menjalankan aplikasi maupun test.
+Python dan Node.js tidak perlu dipasang di komputer.
 
-Ruang disk: image worker (PyTorch CPU + sentence-transformers) berukuran beberapa GB, dan model
-embedding (~470 MB) diunduh sekali saat dokumen pertama diproses. Build pertama jadi lebih lama.
+## Instalasi
 
-## Menjalankan (pertama kali)
-
-```powershell
-git clone https://github.com/jordyannn/Capstone-AI-KnowledgeManagement.git
-cd Capstone-AI-KnowledgeManagement
-
-copy .env.example .env      # Windows PowerShell. Di Git Bash/Linux/macOS: cp .env.example .env
-```
-
-Buka `.env` lalu ganti semua nilai `ganti-dengan-...`:
-
-| Variabel | Isi |
-|---|---|
-| `POSTGRES_PASSWORD` | Sandi database, bebas |
-| `SECRET_KEY` | String acak minimal 32 karakter. Jangan dibiarkan seperti contoh |
-| `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Akun admin untuk login pertama |
-
-Lalu jalankan:
-
-```powershell
-docker compose up -d --build
-```
-
-Build pertama memakan beberapa menit karena mengunduh image. Setelah selesai, buka
-**http://localhost:8080** dan masuk dengan `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`.
-
-> Satu-satunya akun saat ini adalah admin dari seed. Peran Kaprodi, Dosen, Staf Administrasi,
-> dan Mahasiswa sudah ada di tabel `roles`, tetapi belum ada penggunanya. Pembuatan pengguna
-> lewat UI belum dikerjakan.
-
-## Setup untuk anggota tim (laptop sendiri)
-
-Langkah lengkap supaya anggota tim bisa menjalankan aplikasi di laptopnya sendiri, termasuk login
-SSO dengan akun Telkom University. Aplikasi, database, dan dokumen berjalan di laptop masing-masing,
-jadi akun, riwayat chat, dan tiket **tidak tersambung** dengan laptop anggota lain.
-
-**Minta dulu ke pemegang repo (lewat chat pribadi, jangan di grup besar atau GitHub):**
-- `SSO_CLIENT_ID` dan `SSO_CLIENT_SECRET`
-- folder `data/` (±21 MB: `data/seed/corpus_clean.jsonl` + PDF di `data/dokumen/`). Folder ini tidak di-commit.
-
-**1. Install:** Git, Docker Desktop (jalankan sampai *Engine running*), dan Ollama.
-
-**2. Siapkan model bahasa** (sekali, ±4,7 GB). Lalu atur setelan GPU dan restart Ollama
-(tray → Quit, buka lagi). Penjelasannya ada di bagian [Ollama](#ollama-model-bahasa).
+**1. Siapkan Ollama** (sekali per komputer):
 
 ```powershell
 ollama pull qwen2.5:7b
@@ -88,11 +65,9 @@ setx OLLAMA_FLASH_ATTENTION 1
 setx OLLAMA_KV_CACHE_TYPE q8_0
 ```
 
-Tanpa GPU NVIDIA ≥ 6 GB, jawaban bisa lebih dari 1 menit. Alternatif yang lebih ringan:
-`ollama pull qwen2.5:3b`, lalu tambahkan `OLLAMA_MODEL=qwen2.5:3b` di `.env`. Model ini ±2x lebih
-cepat, tetapi lebih sering salah menolak pertanyaan.
+Lalu tutup Ollama lewat ikon tray → **Quit**, dan buka lagi.
 
-**3. Clone dan isi `.env`:**
+**2. Clone repo dan buat `.env`:**
 
 ```powershell
 git clone https://github.com/jordyannn/Capstone-AI-KnowledgeManagement.git
@@ -100,125 +75,144 @@ cd Capstone-AI-KnowledgeManagement
 copy .env.example .env
 ```
 
-Di `.env`: isi `POSTGRES_PASSWORD`, `SECRET_KEY`, `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` (bebas,
-milik sendiri), lalu aktifkan SSO:
+Buka `.env` dan ganti semua nilai `ganti-dengan-...`:
 
-```
-SSO_ENABLED=true
-SSO_CLIENT_ID=<dari pemegang repo>
-SSO_CLIENT_SECRET=<dari pemegang repo>
-```
+| Variabel | Isi |
+|---|---|
+| `POSTGRES_PASSWORD` | Sandi database, bebas |
+| `SECRET_KEY` | String acak minimal 32 karakter |
+| `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Akun admin untuk login pertama |
 
-Biarkan `HTTP_PORT=8080` dan `SSO_REDIRECT_URI` seperti bawaan. Redirect URI yang terdaftar di Azure
-adalah `http://localhost:8080/api/auth/sso/callback`, jadi port lain membuat SSO gagal.
+**3. Salin folder `data/`** ke root repo, sehingga ada `data/seed/` dan `data/dokumen/`.
 
-**4. Salin folder `data/`** ke root repo, sehingga ada `data/seed/corpus_clean.jsonl` dan `data/dokumen/*.pdf`.
-
-**5. Jalankan dan isi basis pengetahuan:**
+**4. Jalankan:**
 
 ```powershell
 docker compose up -d --build
-docker compose exec backend python -m app.etl.load_corpus /data/seed/corpus_clean.jsonl
-docker compose exec worker python -m app.etl.load_pdfs /data/dokumen
-docker compose logs -f worker      # tunggu sampai semua dokumen ter-index, lalu Ctrl+C
 ```
 
-Indexing pertama mengunduh model embedding dan butuh beberapa menit. Cek progres:
-`docker compose exec postgres psql -U kms -d kms -c "select status, count(*) from documents group by status;"`.
-Selesai bila semua `indexed`. Setelah itu muat ulang index kata kunci (BM25) di layanan retrieval,
-karena index itu dibangun sekali dan tidak otomatis ikut dokumen baru:
+**5. Isi basis pengetahuan** (sekali, aman diulang karena dokumen yang sama dilewati):
+
+```powershell
+docker compose run --rm etl python -m app.etl.load_corpus /data/seed/corpus_clean.jsonl
+docker compose run --rm etl python -m app.etl.load_corpus /data/seed/corpus_web_publik.jsonl
+docker compose run --rm etl python -m app.etl.load_pdfs /data/dokumen
+docker compose exec backend python -m app.etl.load_links
+```
+
+Perintah terakhir mengisi lima tautan layanan awal (`backend/app/etl/tautan_layanan.json`); tautan yang sudah ada dilewati.
+
+Perintah ini memakai service `etl`, satu-satunya yang membaca folder `data/`. Pertama kali dijalankan, image-nya dibangun dulu.
+
+- **Tunggu pengindeksan.** Kali pertama, model embedding ikut diunduh, jadi butuh beberapa menit. Cek dengan perintah di bawah; selesai bila semua dokumen berstatus `indexed`.
+
+```powershell
+docker compose exec postgres psql -U kms -d kms -c "select status, count(*) from documents group by status;"
+```
+
+- **Muat ulang index kata kunci** setelah semua dokumen ter-index:
 
 ```powershell
 docker compose restart rag
 ```
 
-Pesan `fontTools is required ...` saat `load_pdfs` hanya peringatan pypdf soal font Calibri dan bisa diabaikan.
+- **Bila `corpus_web_publik.jsonl` belum ada**, buat ulang dengan `python tools/scrape_publik.py data/seed/corpus_web_publik.jsonl`. Perintah ini perlu `pip install httpx trafilatura`.
 
-**6. Buka `http://localhost:8080`** (bukan `127.0.0.1`), lalu klik **"Masuk dengan akun Telkom
-University"**. Akun `@student.telkomuniversity.ac.id` otomatis dibuat sebagai Mahasiswa. Untuk
-membuka halaman admin (Antrean Bantuan), login dengan `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD`.
+**6. Buka http://localhost:8080** (pakai `localhost`, bukan `127.0.0.1`) dan masuk dengan akun admin dari `.env`.
 
-**Kalau ada masalah:**
-- Tombol SSO tidak muncul: `SSO_ENABLED` belum `true`, atau backend belum dibuat ulang (`docker compose up -d`).
-- Backend tidak mau start setelah SSO diaktifkan: client ID/secret kosong (`docker compose logs backend`).
-- Chat selalu menjawab "dokumen tidak memuat jawaban": langkah 5 belum selesai, atau Ollama belum jalan.
-- Secret SSO bocor: pemegang repo membuat secret baru di Azure (Certificates & secrets), menghapus
-  yang lama, dan membagikan yang baru.
+## Konfigurasi opsional
 
-## Sehari-hari
+### Model cloud (opsional)
+
+Tanpa pengaturan ini, semua jawaban memakai model lokal. Untuk memakai model cloud sebagai model utama, isi `.env` lalu jalankan `docker compose up -d`:
+
+```env
+COMMERCIAL_LLM_ENABLED=true
+LLM_DEFAULT=gemini
+GEMINI_API_KEY=<key dari Google AI Studio>
+# Cadangan bila model utama gagal/kuota habis, dicoba berurutan sebelum model lokal:
+LLM_FALLBACKS=gemini:gemini-3.1-flash-lite,gemini:gemini-flash-latest,groq
+```
+
+| Penyedia | Variabel |
+|---|---|
+| Google Gemini | `GEMINI_API_KEY`, `GEMINI_MODEL` |
+| Groq | `GROQ_API_KEY`, `GROQ_MODEL` |
+| OpenRouter | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` |
+| Cloudflare Workers AI | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_MODEL` |
+| API lain bergaya OpenAI (GitHub Models, NVIDIA NIM, dll.) | `CUSTOM_LLM_URL`, `CUSTOM_LLM_API_KEY`, `CUSTOM_LLM_MODEL`, `CUSTOM_LLM_LABEL` |
+
+Catatan:
+- Pada tier gratis, isi percakapan bisa dipakai penyedia untuk perbaikan produk.
+- Jangan membuat banyak akun untuk melipatgandakan kuota gratis, karena umumnya melanggar ketentuan penyedia.
+- API key hanya ditaruh di `.env`, jangan di-commit.
+
+### Login SSO Microsoft (opsional)
+
+1. Minta `SSO_CLIENT_ID` dan `SSO_CLIENT_SECRET` ke pemegang repo lewat chat pribadi.
+2. Isi `.env` dengan nilai berikut, lalu jalankan `docker compose up -d`:
+
+```env
+SSO_ENABLED=true
+SSO_CLIENT_ID=<dari pemegang repo>
+SSO_CLIENT_SECRET=<dari pemegang repo>
+```
+
+- **Port dan alamat:** biarkan `HTTP_PORT=8080`, dan buka aplikasi lewat `http://localhost:8080`. Redirect URI yang terdaftar di Azure adalah `http://localhost:8080/api/auth/sso/callback`.
+- **Akun mahasiswa:** akun `@student.telkomuniversity.ac.id` otomatis dibuat sebagai Mahasiswa.
+- **Akun lain:** email lain (dosen, staf) tidak dibuat otomatis. Admin menyiapkannya di menu **Pengguna** dengan cara masuk Microsoft SSO, lengkap dengan perannya.
+
+## Perintah sehari-hari
 
 | Keperluan | Perintah |
 |---|---|
 | Menjalankan | `docker compose up -d` |
 | Setelah `git pull` atau mengubah kode | `docker compose up -d --build` |
 | Melihat status | `docker compose ps` |
-| Melihat log backend | `docker compose logs -f backend` |
+| Melihat log | `docker compose logs -f backend` |
 | Berhenti (data tetap) | `docker compose down` |
 | Berhenti dan **hapus database** | `docker compose down -v` |
-
-Tanpa `--build`, container memakai image lama, sehingga perubahan kode tidak terlihat.
+| Menjalankan test | `docker compose exec backend pytest -q -p no:cacheprovider` |
+| Cadangan database | `powershell -File tools\backup_db.ps1` (lihat bagian Cadangan data) |
 
 ## Masalah umum
 
-**`failed to connect to the docker API ... dockerDesktopLinuxEngine`**
-Docker Desktop belum berjalan. Buka Docker Desktop, tunggu sampai *Engine running*, ulangi.
+| Gejala | Penyebab / solusi |
+|---|---|
+| `failed to connect to the docker API` | Docker Desktop belum berjalan. |
+| Postgres langsung berhenti, `POSTGRES_USER variable is not set` | File `.env` belum dibuat. |
+| Login gagal setelah mengubah sandi di `.env` | Sandi database dan akun admin hanya dibaca saat pertama kali. Reset dengan `docker compose down -v`, lalu `docker compose up -d`. Perintah ini **menghapus seluruh data**. |
+| Chat selalu menjawab "belum ditemukan" | Langkah 5 instalasi belum selesai, atau Ollama belum berjalan. |
+| Build gagal `error reading from server: EOF`, atau container `Restarting (137)` | Memori Docker kurang. Naikkan ke minimal 4 GB, lalu restart Docker Desktop. |
+| `docker compose up -d` berhenti di status `Created` | Jalankan `docker start <nama-container>`. Bila tidak kunjung selesai, ulangi; percobaan kedua biasanya berhasil. |
+| Tombol SSO tidak muncul | `SSO_ENABLED` belum `true`, atau backend belum dibuat ulang (`docker compose up -d`). |
+| Port 8080 sudah dipakai | Ubah `HTTP_PORT` di `.env`. SSO hanya jalan di port 8080. |
 
-**Postgres langsung berhenti, muncul warning `The "POSTGRES_USER" variable is not set`**
-File `.env` belum dibuat. Ikuti langkah `copy .env.example .env` di atas.
+## Cadangan data
 
-**Login gagal atau backend tidak bisa terhubung ke database setelah mengubah `.env`**
-Postgres hanya membaca `POSTGRES_PASSWORD` saat database pertama kali dibuat, dan admin hanya
-di-seed bila belum ada. Mengubah `POSTGRES_PASSWORD`, `SEED_ADMIN_EMAIL`, atau `SEED_ADMIN_PASSWORD`
-setelah run pertama tidak berpengaruh. Reset dengan `docker compose down -v` lalu
-`docker compose up -d`. Perintah ini **menghapus seluruh data database**.
+`tools/backup_db.ps1` membuat cadangan basis data (pengguna, dokumen, percakapan, bantuan, log audit) di
+folder `backups/` dan menyimpan 14 cadangan terbaru. File cadangan memuat data pribadi: folder ini tidak
+di-commit, jangan dibagikan. Vektor ChromaDB tidak ikut dicadangkan karena bisa dibangun ulang dari teks dokumen.
 
-**Worker tidak memproses apa pun / dokumen tetap `pending`**
-Lihat `docker compose logs worker`. Penyebab umum: model embedding belum selesai diunduh (tunggu),
-tidak ada koneksi internet saat unduhan pertama, atau ChromaDB belum sehat (`docker compose ps`).
-Selama masalahnya di infrastruktur, dokumen sengaja dibiarkan `pending`, bukan `failed`.
-
-**Port 8080 sudah dipakai aplikasi lain**
-Ubah `HTTP_PORT` di `.env` (misalnya `8081`), lalu `docker compose up -d`.
-
-## Ollama (model bahasa)
-
-Chat memakai Ollama yang berjalan langsung di Windows agar bisa memakai GPU. Container backend
-menghubunginya lewat `http://host.docker.internal:11434`.
+Jadwal harian lewat Task Scheduler (jalankan skrip sekali secara manual dulu supaya folder `backups/` ada).
+Docker Desktop harus berjalan pada jam itu; bila komputer mati, tugas dijalankan saat menyala kembali.
 
 ```powershell
-ollama pull qwen2.5:7b
+$act = New-ScheduledTaskAction -Execute "powershell.exe" -Argument '-NoProfile -ExecutionPolicy Bypass -Command "& C:\Capstone-AI-KnowledgeManagement\tools\backup_db.ps1 *>> C:\Capstone-AI-KnowledgeManagement\backups\backup.log"'
+Register-ScheduledTask -TaskName "KMS cadangan harian" -Action $act -Trigger (New-ScheduledTaskTrigger -Daily -At 02:00) -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable)
 ```
 
-**Setelan wajib** (sekali per komputer). Tanpa ini, di GPU 6 GB model tidak muat dan jawaban jauh
-lebih lambat. Hasil pengukuran: median 20 detik -> 12,5 detik.
+Memulihkan (menimpa seluruh data, diminta konfirmasi; `-Reindex` bila dokumen berubah sejak cadangan dibuat):
 
 ```powershell
-setx OLLAMA_FLASH_ATTENTION 1
-setx OLLAMA_KV_CACHE_TYPE q8_0
+powershell -File tools\restore_db.ps1 -File backups\kms-20261217-020000.dump
 ```
 
-Setelah itu tutup Ollama lewat ikon tray -> **Quit**, lalu buka lagi agar setelan terbaca. Untuk
-membatalkan: `setx OLLAMA_FLASH_ATTENTION 0` dan `setx OLLAMA_KV_CACHE_TYPE f16`, lalu restart Ollama.
+Untuk memeriksa isi cadangan lama tanpa menyentuh data aktif, tambahkan `-Database kms_arsip`.
 
-Setelan aplikasi terkait (`docker-compose.yml` / `.env`):
+## Evaluasi
 
-| Variabel | Default | Keterangan |
-|---|---|---|
-| `OLLAMA_MODEL` | `qwen2.5:7b` | `qwen2.5:3b` 2x lebih cepat tetapi lebih sering salah menolak pertanyaan |
-| `CHAT_TOP_K` | `4` | Jumlah potongan dokumen yang dikirim ke model. Lebih sedikit = lebih cepat |
-
-Backend memuat model ke GPU saat start dan menahannya 30 menit setelah dipakai terakhir. Untuk
-melepas VRAM (misalnya mau main game): `ollama stop qwen2.5:7b`.
-
-**Kebutuhan VRAM:** qwen2.5:7b (Q4_K_M) butuh +-5,2 GB. Di GTX 1660 6 GB hanya 25 dari 29 layer yang
-masuk GPU karena Windows ikut memakai VRAM, sehingga waktu respons 7-22 detik. Untuk target <= 5 detik
-dibutuhkan GPU >= 8 GB. Saat demo, tutup aplikasi yang memakai GPU (browser dengan hardware
-acceleration, game, overlay).
-
-## Evaluasi chat
-
-Set uji 34 pertanyaan ada di `backend/eval/eval_set.jsonl`. Hasil tiap run disimpan di
-`backend/eval/results/`.
+Set uji berisi 34 pertanyaan dengan kunci jawaban di `backend/eval/eval_set.jsonl`. Hasilnya disimpan di `backend/eval/results/`.
 
 ```powershell
 docker compose cp backend/eval/. backend:/tmp/eval/
@@ -226,160 +220,45 @@ docker compose exec -e EVAL_EMAIL=<email akun uji> -e EVAL_PASSWORD=<sandi> back
 docker compose cp backend:/tmp/eval-results/. backend/eval/results/
 ```
 
-`--no-chat` hanya mengukur retrieval (cepat, tanpa LLM). `stream_latency.py` mengukur waktu sampai
-kata pertama tampil. Gunakan pertanyaan baru untuk mengukur waktu: pertanyaan yang sama dengan run
-sebelumnya terkena cache Ollama sehingga angkanya terlalu bagus.
+Opsi skrip:
+- `--model gemini` menguji model cloud (bawaan: model lokal).
+- `--no-chat` hanya mengukur pencarian dokumen.
+- Percakapan yang dibuat evaluasi dihapus lagi setelah selesai supaya tidak ikut statistik dasbor; `--keep` untuk menyimpannya.
 
-## Pipeline data
-
-```
-corpus_clean.jsonl --ETL--> documents + document_pages (status: pending)
-                                   |  worker mengambil "pending"
-                                   v
-                     chunking -> embedding -> ChromaDB (collection kms_chunks) + tabel chunks
-                                   |
-                                   v  status: indexed (atau failed + error_message)
-```
-
-**1. Siapkan korpus.** Salin `corpus_clean.jsonl` (dari vault tim) ke `data/seed/corpus_clean.jsonl`.
-Folder `data/` sengaja tidak di-commit.
-
-**2. Muat ke Postgres (ETL).** Aman dijalankan berulang: dokumen dengan `content_hash` yang sama dilewati.
+Waktu sampai kata pertama tampil (yang dirasakan pengguna) dan waktu selesai, dengan model bawaan:
 
 ```powershell
-docker compose exec backend python -m app.etl.load_corpus /data/seed/corpus_clean.jsonl
+docker compose exec -e EVAL_EMAIL=<email akun uji> -e EVAL_PASSWORD=<sandi> backend python /tmp/eval/stream_latency.py --label nama-run
 ```
 
-Hasilnya laporan: dibaca, baru, dilewati (duplikat), dan baris gagal validasi beserta alasannya.
-
-**3. Biarkan worker meng-index.** Worker berjalan otomatis dan memproses dokumen `pending`.
-Pertama kali, ia mengunduh model embedding (beberapa menit). Pantau:
+**RAGAS** (*faithfulness*, *answer relevancy*, *context precision*; target Bab III masing-masing >= 0,80).
+Jawaban dibuat dengan alur chat yang sama, lalu dinilai model dari keluarga lain (bawaan: Groq). Coba dulu
+dengan beberapa soal; set lengkap memakai kuota model cloud yang juga dipakai pengguna.
 
 ```powershell
-docker compose logs -f worker
-docker compose exec postgres psql -U kms -d kms -c "select status, count(*) from documents group by status;"
+powershell -File tools\run_ragas.ps1 --limit 3 --label coba
+powershell -File tools\run_ragas.ps1 --label lengkap
 ```
 
-**4. Coba pencarian** (belum ada endpoint publik, hanya CLI di container worker):
+Bila kuota harian penilai habis, skrip berhenti rapi; lanjutkan esok hari dengan `--resume /tmp/eval/results/<berkas>.jsonl`.
+
+**Routing** (pengetahuan / layanan / eskalasi, 45 soal; tanpa model bahasa, jadi tidak memakai kuota). Setelah
+`docker compose cp backend/eval/. backend:/tmp/eval/` seperti di atas:
 
 ```powershell
-docker compose exec worker python -m app.retrieval.search_cli "bagaimana alur penundaan pembayaran BPP?" --k 5
-docker compose exec worker python -m app.retrieval.search_cli "..." --role mahasiswa
+docker compose exec -e EVAL_OUT=/tmp/eval-results backend python /tmp/eval/run_routing.py --save
 ```
 
-Tanpa `--role`, hanya dokumen `publik` yang dicari. `GET /api/health` kini juga mengecek ChromaDB.
+Bahan uji black box, UAT, dan kuesioner SUS ada di [`docs/pengujian`](docs/pengujian/README.md).
 
-**Index ulang.** Dokumen yang gagal tidak diulang otomatis. Kembalikan ke `pending` dengan:
-
-```powershell
-docker compose exec backend python -m app.ingest.requeue --failed   # hanya yang gagal
-docker compose exec backend python -m app.ingest.requeue --all      # semua (wajib bila EMBEDDING_MODEL diganti)
-```
-
-Catatan desain:
-- Akses dokumen disimpan di `documents.allowed_roles` (kode peran atau `publik`). Semua data seed
-  `publik` karena matriks RBAC (SCRUM-25) belum final. Filter akses dipakai ulang oleh SCRUM-44 lewat
-  `app/retrieval/access.py`.
-- ChromaDB tidak menerima list di metadata, jadi tiap peran disimpan sebagai flag (`role_publik`,
-  `role_dosen`, ...) dan difilter langsung di ChromaDB.
-- Vektor dihitung dari `"{judul}. {isi chunk}"`, bukan isi chunk saja (`embedding_text` di
-  `app/ingest/indexer.py`), supaya chunk yang tidak menyebut topik halamannya tetap ketemu. Teks yang
-  disimpan (Postgres dan ChromaDB) tetap isi aslinya. Mengubah fungsi itu juga berarti index ulang.
-- Mengganti `EMBEDDING_MODEL` mengubah ruang vektor: semua dokumen harus di-index ulang.
-
-## Autentikasi
-
-| Endpoint | Fungsi |
-|---|---|
-| `POST /api/auth/login` | Verifikasi email + kata sandi (bcrypt), set cookie `access_token` (JWT, httpOnly, SameSite=Lax) |
-| `POST /api/auth/logout` | Menghapus cookie |
-| `GET /api/auth/me` | Data pengguna + peran; memperpanjang sesi |
-| `GET /api/auth/sso/status` | `{"enabled": true/false}`; dipakai halaman login untuk menampilkan tombol SSO |
-| `GET /api/auth/sso/login` | Memulai login SSO Microsoft (redirect ke Microsoft). 404 bila SSO mati |
-| `GET /api/auth/sso/callback` | Tujuan redirect dari Microsoft; memasang cookie sesi yang sama. 404 bila SSO mati |
-
-- Sesi berakhir setelah `ACCESS_TOKEN_MINUTES` (bawaan 30) tanpa request terautentikasi.
-- Logout menghapus cookie di browser. Token yang sudah terlanjur disalin tetap valid sampai
-  kedaluwarsa (maksimal `ACCESS_TOKEN_MINUTES`).
-- Lima peran (Admin, Kaprodi, Dosen, Staf Administrasi, Mahasiswa) disimpan di tabel `roles`,
-  bukan hard-coded. Hak akses per peran menunggu matriks RBAC (SCRUM-25).
-- Belum ada: pembuatan pengguna lewat UI (manajemen pengguna), pembatasan percobaan login.
-
-## Login SSO Microsoft
-
-Tombol **"Masuk dengan akun Telkom University"** memakai Microsoft Entra ID (OpenID Connect,
-authorization code + PKCE). Login email + kata sandi tetap ada. SSO **mati bawaannya**.
-
-### Mengaktifkan
-
-1. Di Azure Portal, buka App registration aplikasi ini (`KMS SI Jakarta (dev)`). Salin
-   **Application (client) ID** dari halaman Overview.
-2. Buat client secret: **Certificates & secrets → New client secret**. Salin kolom **Value**
-   (bukan *Secret ID*). Nilainya hanya tampil sekali, dan secret punya masa berlaku: catat
-   tanggal kedaluwarsanya.
-3. Isi `.env` (file ini di-gitignore; **jangan pernah** menaruh secret di kode, README, atau commit):
-   ```
-   SSO_ENABLED=true
-   SSO_CLIENT_ID=<Application (client) ID>
-   SSO_CLIENT_SECRET=<Value dari langkah 2>
-   ```
-4. Terapkan: `docker compose up -d` (backend dibuat ulang karena env berubah).
-5. Buka **`http://localhost:8080/login`**, bukan `127.0.0.1`. Redirect URI di Azure dan cookie sesi
-   terikat ke `localhost`. Redirect URI yang terdaftar harus persis
-   `http://localhost:8080/api/auth/sso/callback`; bila `HTTP_PORT` diubah, ubah juga `SSO_REDIRECT_URI`
-   dan daftarkan URI barunya di Azure.
-
-Bila `SSO_ENABLED=true` tetapi client ID atau secret kosong, backend **sengaja menolak start** dengan
-pesan jelas (cek `docker compose logs backend`).
-
-### Aturan akun
-
-- Hanya akun dari tenant Entra ID Tel-U (`SSO_TENANT_ID`) dengan domain di `SSO_ALLOWED_DOMAINS`
-  yang diterima. Domain dicocokkan persis, bukan sebagai akhiran.
-- Email **`@student.telkomuniversity.ac.id`** yang belum terdaftar otomatis dibuat sebagai **Mahasiswa**.
-  Itu mencakup mahasiswa Tel-U mana pun, bukan hanya SI Jakarta; saat ini Mahasiswa hanya melihat
-  dokumen publik.
-- Email lain di domain yang diizinkan (Dosen, Staf, Kaprodi) **tidak dibuat otomatis**. Akunnya harus
-  dibuat admin lebih dulu (manajemen pengguna: SCRUM-30, belum ada). Hasilnya
-  "Akun belum terdaftar, hubungi admin prodi".
-- Akun yang sudah ada dengan email yang sama **ditautkan** pada login SSO pertama dan mempertahankan
-  perannya. Tautan ini mengandalkan klaim email dari Microsoft, yang bisa berubah; risikonya rendah
-  karena tenant dikelola IT Tel-U dan dibatasi domain, dan akun yang sudah tertaut ke identitas lain
-  tidak bisa diambil alih. Identitas selanjutnya dikenali lewat `oid`, bukan email.
-- Akun SSO tidak punya kata sandi dan **tidak bisa** login lewat form email + sandi.
-- Logout hanya mengakhiri sesi aplikasi, bukan sesi Microsoft di browser. Karena itu login selalu
-  meminta pengguna memilih akun.
-
-### Mematikan
-
-`SSO_ENABLED=false` di `.env`, lalu `docker compose up -d`. Tombol hilang dan endpoint SSO menjawab 404.
-Pengguna SSO yang sudah ada tetap tersimpan, tetapi tidak bisa masuk sampai SSO diaktifkan lagi
-(mereka tidak punya kata sandi).
-
-### Deploy ke server
-
-Microsoft hanya mengizinkan redirect URI `http://` untuk `localhost`. Untuk server dibutuhkan HTTPS dan
-domain, `COOKIE_SECURE=true`, `SSO_REDIRECT_URI` yang sesuai, dan URI itu didaftarkan di Azure.
-
-## Test
-
-Test backend dijalankan di dalam container dan memakai SQLite in-memory, jadi tidak menyentuh
-database Postgres:
-
-```powershell
-docker compose up -d --build
-docker compose exec backend pytest -q -p no:cacheprovider
-```
-
-Jalankan `--build` dulu bila test atau kode berubah, karena kode disalin ke image saat build.
-
-## Struktur
+## Struktur folder
 
 ```
-backend/    FastAPI: app/{core,api,models,schemas,etl,ingest,retrieval}, alembic/, tests/
-worker/     Dockerfile + dependensi ML untuk ingest worker (kodenya di backend/app/ingest)
-frontend/   Next.js (App Router, TypeScript, Tailwind)
-nginx/      nginx.conf
-data/       korpus seed (tidak di-commit)
-docker-compose.yml, .env.example
+backend/    API (FastAPI), pencarian dokumen, pipeline data, test, set evaluasi
+worker/     Dockerfile pengindeks dokumen (kodenya di backend/app/ingest)
+frontend/   Antarmuka web (Next.js)
+nginx/      Konfigurasi reverse proxy
+tools/      Cadangan/pemulihan database, evaluasi RAGAS, hitung SUS, pengumpul halaman web publik
+docs/       Bahan pengujian (black box, UAT, SUS)
+data/       Korpus dan PDF dokumen (tidak di-commit)
 ```

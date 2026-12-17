@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     secret_key: str = Field(min_length=32)
     jwt_algorithm: str = "HS256"
     # Sesi berakhir bila tidak ada aktivitas selama nilai ini (token diperbarui tiap request terautentikasi).
-    access_token_minutes: int = 30
+    access_token_minutes: int = 60  # NFR Bab III: sesi berakhir setelah 60 menit tanpa aktivitas
     cookie_name: str = "access_token"
     cookie_secure: bool = False
 
@@ -27,6 +27,17 @@ class Settings(BaseSettings):
     embedding_batch_size: int = 32
     worker_poll_seconds: float = 5.0
 
+    # Pengelolaan basis pengetahuan oleh admin (F-04). Batas ukuran unggahan juga diatur di nginx
+    # (client_max_body_size), yang harus sedikit lebih besar dari nilai ini.
+    kb_upload_max_mb: int = 20
+    # Impor dari URL hanya untuk domain resmi ini dan subdomainnya (dipisah koma). Sekaligus mencegah
+    # server diminta mengambil alamat internal (SSRF).
+    kb_url_allowed_domains: str = "telkomuniversity.ac.id"
+
+    @property
+    def kb_url_domains(self) -> list[str]:
+        return [d.strip().lower().lstrip(".") for d in self.kb_url_allowed_domains.split(",") if d.strip()]
+
     # Chat RAG versi awal. Retrieval lewat layanan internal "rag" (image worker, punya model embedding);
     # jawaban dari Ollama di host. Skor = kemiripan cosine; di bawah ambang tidak dipakai sebagai konteks.
     rag_url: str = "http://rag:8001"
@@ -39,13 +50,30 @@ class Settings(BaseSettings):
     ollama_keep_alive: str = "30m"
     chat_top_k: int = 4  # 4 potongan: akurasi sama dengan 6, waktu baca model turun (eval 10 Nov)
     chat_min_score: float = 0.80
+    # Memori percakapan: jumlah tanya-jawab terakhir yang dipakai memahami pertanyaan lanjutan (0 = mati).
+    chat_memory_turns: int = 3
+    # Cari sekali lagi dengan istilah lain sebelum mengeskalasi ke staf.
+    chat_retry_search: bool = True
+    # Cache jawaban untuk pertanyaan + potongan dokumen yang sama (lihat app/answer_cache.py).
+    chat_cache_enabled: bool = True
+    chat_cache_ttl_hours: float = 72.0
+    chat_cache_max_entries: int = 1000
 
     # Pilihan model (seperti proyek KP): lokal (Ollama) selalu ada dan menjadi bawaan. Model komersial
     # hanya muncul bila COMMERCIAL_LLM_ENABLED=true DAN API key penyedianya terisi. Pertanyaan yang
     # memuat data pribadi atau kata sensitif selalu dijawab model lokal, apa pun pilihan pengguna.
     commercial_llm_enabled: bool = False
+    # Model yang dipakai bila pengguna tidak memilih (kode: lokal, groq, gemini, mistral, cloudflare, openrouter,
+    # kustom).
+    # Bila model itu tidak tersedia (komersial belum diaktifkan atau API key kosong), dipakai model lokal.
+    llm_default: str = "lokal"
     commercial_max_tokens: int = 1024
     commercial_timeout_seconds: float = 60.0
+    # Batas menunggu data pertama dari model cloud pada langkah yang ditunggu pengguna: jawaban bertahap (stream),
+    # memahami pertanyaan lanjutan, dan kueri alternatif. Lewat dari ini, model berikutnya di rantai cadangan dicoba
+    # dan model yang diam diistirahatkan 60 detik. Uji 16 Des malam: dua model Gemini menggantung sampai batas
+    # 60 detik masing-masing, sehingga kata pertama baru muncul setelah 121 detik (dijawab Groq).
+    llm_first_token_seconds: float = 12.0
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-120b"
     gemini_api_key: str = ""
@@ -55,6 +83,18 @@ class Settings(BaseSettings):
     cloudflare_api_token: str = ""
     cloudflare_account_id: str = ""
     cloudflare_model: str = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    # OpenRouter: pilih model berakhiran ":free" supaya tidak memotong saldo. Kosong = tidak dipakai.
+    openrouter_api_key: str = ""
+    openrouter_model: str = ""
+    # Satu penyedia bergaya OpenAI lain tanpa mengubah kode: URL lengkap endpoint /chat/completions.
+    custom_llm_url: str = ""
+    custom_llm_api_key: str = ""
+    custom_llm_model: str = ""
+    custom_llm_label: str = ""
+    # Rantai cadangan bila model pilihan gagal (kuota habis, server sibuk), dicoba berurutan sebelum model lokal.
+    # Format: kode penyedia, opsional ":model" lain dari penyedia yang sama, dipisah koma. Contoh:
+    # "gemini:gemini-3.1-flash-lite,gemini:gemini-flash-latest,groq". Kuota harian Gemini dihitung per model.
+    llm_fallbacks: str = ""
     # Dipisah koma, dicocokkan sebagai bagian kata (huruf kecil).
     sensitive_keywords: str = "rahasia,pribadi,sakit,hamil,psikolog,depresi,kekerasan,pelecehan,disabilitas,kesehatan mental"
 

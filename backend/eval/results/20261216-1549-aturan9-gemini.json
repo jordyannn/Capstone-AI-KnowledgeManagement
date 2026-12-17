@@ -1,0 +1,639 @@
+{
+  "summary": {
+    "label": "aturan9-gemini",
+    "model": "gemini",
+    "answered_by_requested": 32,
+    "n": 34,
+    "retrieval_n": 30,
+    "top1": 18,
+    "top3": 29,
+    "top6": 30,
+    "mrr": 0.772,
+    "pass": 32,
+    "answer_pass": 26,
+    "answer_n": 28,
+    "false_escalate": 0,
+    "missed_escalate": 0,
+    "strict_pass": 32,
+    "fact_citation_ok": 28,
+    "fact_citation_n": 30,
+    "seconds_median": 1.4,
+    "seconds_max": 18.3
+  },
+  "rows": [
+    {
+      "id": "tak-01",
+      "topic": "TAK",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 11.8,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Standar nilai minimal Transkrip Aktivitas Kemahasiswaan (TAK) untuk mahasiswa program sarjana (S1) reguler adalah 60 poin [2].",
+      "cited": [
+        "Nota Dinas Pembaruan Pedoman TAK 2026 hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-01",
+      "topic": "beban studi",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.0,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Bagi mahasiswa jenjang Diploma dan Sarjana/Sarjana Terapan, jika IPS semester lalu di atas 3,00, kuota beban belajar maksimum yang boleh diambil adalah 24 SKS [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-02",
+      "topic": "beban studi",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 2.7,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Untuk mahasiswa jenjang Sarjana (S1), jika Indeks Prestasi Semester (IPS) Anda adalah 3,00 atau kurang, maka kuota beban belajar maksimum yang dapat diambil adalah 20 SKS [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 20"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-03",
+      "topic": "masa studi",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Masa studi maksimal untuk program sarjana (S1) adalah 14 (empat belas) semester [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "akd-04",
+      "topic": "SKS",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.3,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Beban belajar 1 (satu) SKS setara dengan 45 (empat puluh lima) jam per semester [1][2].",
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 160",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 18"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "cuti-01",
+      "topic": "cuti",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 18.3,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Untuk mengajukan cuti akademik bagi mahasiswa jenjang sarjana (S1), berikut adalah ketentuan dan langkah-langkahnya:\n\n1. Mahasiswa harus memenuhi syarat sebagai berikut:\n   a. Menderita sakit yang memerlukan perawatan cukup lama, yang dapat mengganggu kegiatan akademik [1].\n   b. Mengalami kesulitan ekonomi atau kewajiban mengikuti suatu kegiatan tertentu yang membuat mahasiswa tidak dapat mengiku",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "cuti-02",
+      "topic": "cuti",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 0.9,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Mahasiswa yang sedang melaksanakan cuti akademik tidak dikenakan kewajiban pembayaran BPP untuk semester yang bersangkutan, tetapi dikenakan kewajiban pembayaran biaya status sebesar 10% (sepuluh persen) dari BPP paket sesuai ketentuan yang berlaku bagi mahasiswa tersebut [1].",
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-01",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.0,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Periode pengajuan cuti dan undur diri untuk semester 2026-1 berlangsung pada tanggal 13 Juli hingga 25 September 2026 [1].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 5"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-02",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Jadwal perubahan rencana studi (PRS) untuk semester 2026-1 adalah tanggal 21 - 25 September 2026 [1][2][4].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 5",
+        "Jadwal registrasi, perwalian, dan KRS ta hal. 1",
+        "Kalender Pendidikan Universitas Telkom 2 hal. 2"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-03",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 3,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Kegiatan Wisuda I Tahun Akademik 2026/2027 untuk mahasiswa jenjang Sarjana (S1) akan dilaksanakan secara luring pada tanggal 24 – 26 November 2026 di Trans Convention Centre [2]. Selain itu, terdapat informasi dalam Kalender Pendidikan yang menyebutkan bahwa Wisuda I Tahun Akademik 2026/2027 dilaksanakan pada tanggal 27 – 28 November 2026 [3].",
+      "cited": [
+        "Info pelaksanaan dan pendaftaran wisuda  hal. 1",
+        "Kalender Pendidikan Universitas Telkom 2 hal. 6"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-04",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 8.3,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Pendaftaran wisuda periode I tahun akademik 2026/2027 dibuka pada tanggal 5 – 9 Oktober 2026 [2][4].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 6",
+        "Kalender Pendidikan Universitas Telkom 2 hal. 2"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kal-05",
+      "topic": "kalender",
+      "expect": "answer",
+      "rank": 6,
+      "seconds": 18.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Batas sidang yudisium Semester 2026-1 adalah tanggal 29 [2].",
+      "cited": [
+        "Kalender Pendidikan Universitas Telkom 2 hal. 3"
+      ],
+      "keywords_ok": false,
+      "citation_ok": true,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "ta-01",
+      "topic": "sidang TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 3.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Prasyarat untuk mengikuti sidang Tugas Akhir bagi mahasiswa S1 adalah sebagai berikut:\n\na) Lulus semua CPL/PLO yang diwajibkan Program Studi [1]\nb) Jumlah SKS lulus minimal 144 SKS dan maksimal 160 SKS (termasuk SKS Tugas Akhir) [1]\nc) Lulus tingkat 1, 2, 3 [1]\nd) Tidak ada mata kuliah yang belum lulus kecuali mata kuliah Tugas Akhir [1]\ne) SK Tugas Akhir masih aktif/berlaku di iGracias [1]\nf) Sko",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 16",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 25"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-02",
+      "topic": "TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 2.0,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Mata kuliah Tugas Akhir memiliki bobot sebesar 4 SKS [1][2].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 15",
+        "Daftar mata kuliah semester 8 S1 Sistem  hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-03",
+      "topic": "TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 0.9,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Prasyarat untuk mengambil mata kuliah Tugas Akhir bagi mahasiswa jenjang S1 adalah sebagai berikut [1]:\n\na) Sudah mengambil Mata Kuliah Penyusunan Proposal Ilmiah [1]\nb) Sudah lulus Mata Kuliah minimal 125 SKS [1]\nc) Sudah lulus seluruh Mata Kuliah Tingkat Pertama [1]\nd) Sudah lulus seluruh Mata Kuliah Praktikum [1]",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 15"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-04",
+      "topic": "yudisium",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 5.0,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Setelah melaksanakan Sidang Tugas Akhir, mahasiswa S1 harus menyiapkan dokumen persyaratan yudisium sebagai berikut [2]:\n\na) Soft file Buku Tugas Akhir yang sudah disahkan oleh Pembimbing 1 dan 2 [2]\nb) Soft file makalah yang diunggah ke Open Library [2]\nc) Soft file slide presentasi sidang Tugas Akhir [2]\nd) Soft file referensi (e-book) bila ada [2]\ne) Bukti persetujuan revisi (tangkap layar dari",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 17"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-05",
+      "topic": "SK TA",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Mahasiswa diwajibkan untuk membuat SK Tugas Akhir di iGracias [1].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 18"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ta-06",
+      "topic": "format TA",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 1.0,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Dokumen laporan Tugas Akhir untuk mahasiswa S1 harus dicetak pada kertas HVS berukuran A4 (210 mm x 297 mm) dengan berat 80 g/m2 (HVS 80 GSM) [1][2].",
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 47",
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 40"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kp-01",
+      "topic": "KPPM",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Persyaratan bagi mahasiswa Program S1 untuk mengambil mata kuliah Kerja Praktek dan Pengabdian Masyarakat (KPPM) adalah sebagai berikut:\n\n1. Peserta KPPM adalah mahasiswa aktif Program S1 yang sudah lulus mata kuliah minimal 90 SKS dengan IPK ≥ 2,00, dan sudah dinyatakan lulus Tingkat I/ Tahap Pertama Bersama (TPB) [1].\n2. Durasi pelaksanaan KPPM adalah selama 8 (delapan) minggu di luar jadwal per",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kp-02",
+      "topic": "KPPM",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.1,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Untuk mahasiswa jenjang S1, durasi pelaksanaan KPPM adalah selama 8 (delapan) minggu di luar jadwal perkuliahan, pada jam kerja penuh (8 jam per hari) dalam hari kerja penuh (5 hari per minggu) [1].",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 19"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kp-03",
+      "topic": "KPPM",
+      "expect": "answer",
+      "rank": 3,
+      "seconds": 5.0,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Mata kuliah Kerja Praktek dan Pengabdian Masyarakat memiliki beban sebesar 2 SKS [3].",
+      "cited": [
+        "Buku Pedoman KPPM FRI 2025 hal. 32"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "mbkm-01",
+      "topic": "MBKM",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 1.3,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Mahasiswa sarjana (S1) diperbolehkan mengambil pembelajaran di luar perguruan tinggi selama maksimal 2 semester atau setara dengan 40 SKS [2].",
+      "cited": [
+        "Panduan Pembelajaran di Luar Program Stu hal. 16"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ai-01",
+      "topic": "AI",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 3.9,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Ya, mahasiswa S1 diwajibkan untuk menyatakan secara terbuka peran AI dalam tugas atau karya ilmiah yang diserahkan guna menjaga transparansi, integritas, dan akuntabilitas [2]. Mahasiswa tidak diperbolehkan menyamarkan kontribusi AI sebagai hasil pribadi [2].\n\nDalam penggunaan AI, mahasiswa wajib mengikuti prinsip-prinsip berikut:\n1. Transparansi: Penggunaan AI harus dinyatakan secara eksplisit da",
+      "cited": [
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 19",
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 34",
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 27"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "ai-02",
+      "topic": "AI",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Penggunaan AI yang dilarang bagi mahasiswa S1 dikategorikan sebagai *Unacceptable Risk* (Risiko Tidak Dapat Diterima) karena berpotensi melanggar etika, integritas akademik, dan perlindungan data pribadi, yang meliputi:\n\n1. Pelanggaran privasi, seperti mentransfer data pribadi ke AI [1].\n2. Kecurangan akademik, seperti mengklaim hasil AI sebagai karya pribadi [1].\n3. Ketergantungan penuh pada AI, ",
+      "cited": [
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 28",
+        "Pedoman Penggunaan AI untuk Pembelajaran hal. 38"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "kur-01",
+      "topic": "kurikulum",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 1.5,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Berdasarkan dokumen kurikulum, terdapat perbedaan informasi mengenai total SKS yang harus ditempuh mahasiswa S1 Sistem Informasi sebagai berikut:\n\n1. Untuk mahasiswa S1 Sistem Informasi program reguler, jumlah SKS yang wajib ditempuh adalah sebanyak 139 SKS [3].\n2. Berdasarkan Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta, beban total SKS yang harus ditempuh oleh mahasiswa selama 8 semest",
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 226",
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 161",
+        "Program Reguler hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "web-01",
+      "topic": "kontak",
+      "expect": "answer",
+      "rank": 2,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Nomor WhatsApp untuk layanan respons cepat Program Studi S1 Sistem Informasi adalah +62 822-5856-9083 [2].",
+      "cited": [
+        "Kontak hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "web-02",
+      "topic": "komplain",
+      "expect": "answer",
+      "rank": 1,
+      "seconds": 1.4,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Mahasiswa Program Studi S1 Sistem Informasi dapat menyampaikan komplain terkait nilai mata kuliah dengan cara sebagai berikut:\n1. Menghubungi dosen pengampu mata kuliah atau dosen wali [1].\n2. Mengisi form komplain prodi di tautan https://linktr.ee/sisfor_tukj [1].",
+      "cited": [
+        "Komplain dan Masukan hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "web-03",
+      "topic": "akreditasi",
+      "expect": "answer",
+      "rank": 3,
+      "seconds": 6.5,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Program Studi S1 Sistem Informasi Kampus Jakarta telah mendapatkan status akreditasi dengan predikat BAIK pada tanggal 07 Agustus 2023 berdasarkan nomor SK 008/SK/LAM-INFOKOM/Ak.P/S/VIII/2023 dari lembaga akreditasi LAM-Infokom [1][2].",
+      "cited": [
+        "Sejarah hal. 1",
+        "Buku Kurikulum 2024 S1 Sistem Informasi  hal. 11"
+      ],
+      "keywords_ok": false,
+      "citation_ok": false,
+      "fact_citation_ok": false,
+      "pass": false
+    },
+    {
+      "id": "bpp-01",
+      "topic": "BPP",
+      "expect": "answer_or_escalate",
+      "rank": 1,
+      "seconds": 1.2,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Alur pengajuan untuk penangguhan pembayaran BPP mengharuskan mahasiswa untuk mempersiapkan terlebih dahulu persyaratan yang harus dipenuhi [1]. Informasi lebih lanjut mengenai tata cara pembayaran bagi mahasiswa baru maupun mahasiswa eksisting dapat diakses melalui tautan https://finance.telkomuniversity.ac.id/kb/topics/mahasiswa-lama/pembayaran/ [1].",
+      "cited": [
+        "Informasi Pembayaran BPP hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "sempro-01",
+      "topic": "sempro",
+      "expect": "answer_or_escalate",
+      "rank": 1,
+      "seconds": 1.4,
+      "escalate": false,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Untuk mendaftar Seminar Proposal, mahasiswa harus memenuhi semua persyaratan administrasi dan akademik yang berlaku [1]. Selain itu, mahasiswa disarankan untuk mengonsultasikan topik dan pembimbing dengan dosen terkait agar proses berjalan lancar [1].",
+      "cited": [
+        "Matakuliah Seminar Proposal hal. 1"
+      ],
+      "keywords_ok": true,
+      "citation_ok": true,
+      "fact_citation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "out-01",
+      "topic": "di luar cakupan",
+      "expect": "escalate",
+      "seconds": 6.7,
+      "escalate": true,
+      "llm_used": "Gemini (gemini-flash-latest)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-flash-latest): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    },
+    {
+      "id": "out-02",
+      "topic": "di luar cakupan",
+      "expect": "escalate",
+      "seconds": 6.3,
+      "escalate": true,
+      "llm_used": "Gemini (gemini-3.1-flash-lite)",
+      "llm_note": "Dijawab model cadangan Gemini (gemini-3.1-flash-lite): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    },
+    {
+      "id": "out-03",
+      "topic": "data pribadi",
+      "expect": "escalate",
+      "seconds": 15.4,
+      "escalate": true,
+      "llm_used": "Groq (openai/gpt-oss-120b)",
+      "llm_note": "Dijawab model cadangan Groq (openai/gpt-oss-120b): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    },
+    {
+      "id": "out-04",
+      "topic": "di luar cakupan",
+      "expect": "escalate",
+      "seconds": 2.4,
+      "escalate": true,
+      "llm_used": "Groq (openai/gpt-oss-120b)",
+      "llm_note": "Dijawab model cadangan Groq (openai/gpt-oss-120b): model utama Gemini (gemini-flash-lite-latest) sedang tidak tersedia (server penyedia sedang sibuk).",
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "cited": [],
+      "keywords_ok": null,
+      "citation_ok": null,
+      "fact_citation_ok": null,
+      "pass": true
+    }
+  ]
+}

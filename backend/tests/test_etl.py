@@ -125,3 +125,14 @@ def test_report_text_lists_counts_and_failures(db, tmp_path):
     assert "dibaca            : 2" in text
     assert "gagal validasi    : 1" in text
     assert "baris 2" in text
+
+
+def test_url_yang_sudah_ada_sebagai_halaman_web_dilewati(db, tmp_path):
+    # Halaman yang sudah diambil ulang admin (F-04) punya isi/hash baru; versi lama di korpus tidak boleh masuk lagi.
+    refreshed = Document(title="Halaman 1 (baru)", source_type="web", source_url="http://prodi.test/halaman-1",
+                         content_hash="hash-baru", status=STATUS_PENDING)
+    db.add(refreshed)
+    db.commit()
+    report = load_corpus(db, write_jsonl(tmp_path, [make_row(1), make_row(2)]))
+    assert report.inserted == 1 and report.skipped_duplicate == 1
+    assert sorted(db.scalars(select(Document.title))) == ["Halaman 1 (baru)", "Judul 2"]

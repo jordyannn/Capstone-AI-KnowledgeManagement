@@ -15,3 +15,6 @@ next-env.d.ts
 
 # Data seed/korpus (tidak di-commit)
 data/
+
+# Cadangan basis data (tools/backup_db.ps1): berisi data pribadi, jangan di-commit
+backups/

@@ -1,0 +1,206 @@
+{
+  "summary": {
+    "label": "coba",
+    "complete": true,
+    "generator_requested": "gemini",
+    "answered_by": {
+      "Gemini (gemini-flash-lite-latest)": 3
+    },
+    "judge": "Groq (openai/gpt-oss-120b)",
+    "same_family_as_judge": 0,
+    "n": 3,
+    "answered": 3,
+    "escalated": [],
+    "target": 0.8,
+    "faithfulness": 0.833,
+    "faithfulness_n": 3,
+    "faithfulness_pass": true,
+    "answer_relevancy": 0.933,
+    "answer_relevancy_n": 3,
+    "answer_relevancy_pass": true,
+    "context_precision": 0.833,
+    "context_precision_n": 3,
+    "context_precision_pass": true,
+    "answer_relevancy_random_baseline": 0.868,
+    "seconds_median": 4.6
+  },
+  "rows": [
+    {
+      "id": "tak-01",
+      "topic": "TAK",
+      "question": "Berapa poin TAK minimal untuk lulus program sarjana reguler?",
+      "reference": "60 poin (Nota Dinas Pembaruan Pedoman TAK 2026).",
+      "seconds": 10.9,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Standar nilai minimal TAK untuk mahasiswa program Sarjana/D4 Reguler adalah 60 poin [2].",
+      "escalated": false,
+      "contexts": [
+        {
+          "title": "Program Reguler",
+          "page": 1,
+          "chars": 1180
+        },
+        {
+          "title": "Nota Dinas Pembaruan Pedoman TAK 2026",
+          "page": 1,
+          "chars": 1435
+        },
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 25,
+          "chars": 1290
+        },
+        {
+          "title": "Buku Panduan Tugas Akhir FRI 2024",
+          "page": 16,
+          "chars": 965
+        }
+      ],
+      "same_family_as_judge": false,
+      "statements": [
+        {
+          "text": "Standar nilai minimal TAK untuk mahasiswa program Sarjana/D4 Reguler adalah 60 poin.",
+          "verdict": 1
+        }
+      ],
+      "faithfulness": 1.0,
+      "generated_questions": [
+        "Berapa nilai minimal yang harus dicapai mahasiswa Sarjana/D4 Reguler untuk lulus TAK?",
+        "Apa standar nilai minimal TAK bagi mahasiswa program Sarjana/D4 Reguler?",
+        "Berapa poin minimal yang diperlukan dalam TAK untuk mahasiswa reguler Sarjana/D4?"
+      ],
+      "noncommittal": false,
+      "answer_relevancy": 0.9319755227886742,
+      "context_verdicts": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "context_precision": 0.5
+    },
+    {
+      "id": "akd-01",
+      "topic": "beban studi",
+      "question": "Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00?",
+      "reference": "24 SKS (Tabel 1, Pedoman Akademik 2026).",
+      "seconds": 4.6,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Bagi mahasiswa jenjang Diploma dan Sarjana/Sarjana Terapan dengan Indeks Prestasi Semester (IPS) di atas 3,00, kuota beban belajar maksimum yang boleh diambil adalah 24 SKS [1].",
+      "escalated": false,
+      "contexts": [
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 20,
+          "chars": 1488
+        },
+        {
+          "title": "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta",
+          "page": 226,
+          "chars": 442
+        },
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 51,
+          "chars": 578
+        },
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 19,
+          "chars": 640
+        }
+      ],
+      "same_family_as_judge": false,
+      "statements": [
+        {
+          "text": "Mahasiswa jenjang Diploma memiliki Indeks Prestasi Semester (IPS) di atas 3,00.",
+          "verdict": 0
+        },
+        {
+          "text": "Mahasiswa jenjang Sarjana/Sarjana Terapan memiliki Indeks Prestasi Semester (IPS) di atas 3,00.",
+          "verdict": 0
+        },
+        {
+          "text": "Kuota beban belajar maksimum yang boleh diambil oleh mahasiswa jenjang Diploma dengan IPS di atas 3,00 adalah 24 SKS.",
+          "verdict": 1
+        },
+        {
+          "text": "Kuota beban belajar maksimum yang boleh diambil oleh mahasiswa jenjang Sarjana/Sarjana Terapan dengan IPS di atas 3,00 adalah 24 SKS.",
+          "verdict": 1
+        }
+      ],
+      "faithfulness": 0.5,
+      "generated_questions": [
+        "Berapa maksimal beban studi dalam SKS bagi mahasiswa Diploma yang memiliki IPS di atas 3,00?",
+        "Jika saya mahasiswa Sarjana Terapan dengan IPS 3,2, berapa SKS maksimum yang boleh saya ambil per semester?",
+        "Mahasiswa jenjang Sarjana dengan IPS 3,5 dapat mengambil berapa SKS maksimal dalam satu semester?"
+      ],
+      "noncommittal": false,
+      "answer_relevancy": 0.938696076466157,
+      "context_verdicts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "context_precision": 1.0
+    },
+    {
+      "id": "akd-02",
+      "topic": "beban studi",
+      "question": "Kalau IPS saya 3,00 atau kurang, berapa SKS maksimal semester depan?",
+      "reference": "20 SKS.",
+      "seconds": 1.2,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Untuk mahasiswa jenjang sarjana dengan Indeks Prestasi Semester (IPS) $\\le 3,00$, kuota beban belajar maksimum yang dapat diambil adalah 20 SKS [1].",
+      "escalated": false,
+      "contexts": [
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 20,
+          "chars": 1488
+        },
+        {
+          "title": "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta",
+          "page": 226,
+          "chars": 442
+        },
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 44,
+          "chars": 1322
+        },
+        {
+          "title": "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta",
+          "page": 227,
+          "chars": 754
+        }
+      ],
+      "same_family_as_judge": false,
+      "statements": [
+        {
+          "text": "Mahasiswa jenjang sarjana dengan Indeks Prestasi Semester (IPS) ≤ 3,00 memiliki kuota beban belajar maksimum 20 SKS.",
+          "verdict": 1
+        }
+      ],
+      "faithfulness": 1.0,
+      "generated_questions": [
+        "Berapa maksimal beban studi per semester bagi mahasiswa sarjana dengan IPS tidak lebih dari 3,00?",
+        "Jika IPS saya 2,95, berapa SKS maksimum yang boleh saya ambil?",
+        "Apakah ada batas maksimum SKS untuk mahasiswa sarjana yang IPS-nya ≤3,00?"
+      ],
+      "noncommittal": false,
+      "answer_relevancy": 0.9268870597712674,
+      "context_verdicts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "context_precision": 1.0
+    }
+  ]
+}

@@ -9,3 +9,8 @@ cryptography==50.0.2
 bcrypt==5.0.0
 pytest==9.1.1
 httpx==0.28.1
+# Unggah dokumen oleh admin (F-04): form multipart, teks PDF per halaman, teks utama halaman web.
+# pypdf disamakan dengan worker/requirements.txt supaya hasil ekstraksi unggahan sama dengan ETL.
+python-multipart==0.0.34
+pypdf==6.21.4
+trafilatura==2.4.0

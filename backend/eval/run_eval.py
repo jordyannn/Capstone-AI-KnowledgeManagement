@@ -88,13 +88,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="run")
     ap.add_argument("--only", default="")
+    ap.add_argument("--set", default="eval_set.jsonl", help="file soal, mis. eval_rapat.jsonl (pertanyaan yang gagal 27 Nov)")
     ap.add_argument("--no-chat", action="store_true", help="hanya ukur retrieval")
-    ap.add_argument("--model", default=None, help="kode model (lokal|groq|gemini|mistral|cloudflare); kosong = lokal")
+    ap.add_argument("--model", default="lokal", help="kode model (lokal|groq|gemini|mistral|cloudflare)")
     ap.add_argument("--sleep", type=float, default=0.0,
                     help="jeda antar pertanyaan (detik); untuk model cloud gratis yang dibatasi token/menit")
+    ap.add_argument("--keep", action="store_true",
+                    help="simpan percakapan uji (bawaan: dihapus setelah selesai supaya tidak ikut statistik dasbor "
+                         "dan daftar pemantauan percakapan)")
     args = ap.parse_args()
 
-    items = [json.loads(l) for l in (HERE / "eval_set.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    items = [json.loads(l) for l in (HERE / args.set).read_text(encoding="utf-8").splitlines() if l.strip()]
     if args.only:
         keep = set(args.only.split(","))
         items = [i for i in items if i["id"] in keep]
@@ -105,18 +109,32 @@ def main() -> None:
         r.raise_for_status()
 
     rows = []
+    created: list[str] = []
+    try:
+        _run(args, items, client, rows, created)
+    finally:
+        if created and not args.keep:
+            for cid in created:
+                client.delete(f"{API}/chat/conversations/{cid}")
+            print(f"percakapan uji dihapus: {len(created)}")
+    _summarize(args, rows)
+
+
+def _run(args, items: list[dict], client: httpx.Client, rows: list[dict], created: list[str]) -> None:
     for it in items:
         row = {"id": it["id"], "topic": it["topic"], "expect": it["expect"]}
         if it["sources"]:
             row["rank"] = retrieval_rank(it["question"], it["sources"])
         if not args.no_chat:
-            t = time.time()
             if args.sleep and rows:
                 time.sleep(args.sleep)
-            r = client.post(f"{API}/chat", json={"question": it["question"], "model": args.model})
+            t = time.time()  # setelah jeda: sebelum 13 Des jeda --sleep ikut terhitung sebagai waktu respons
+            r = client.post(f"{API}/chat", json={"question": it["question"], "model": args.model, "fresh": True})
             row["seconds"] = round(time.time() - t, 1)
             r.raise_for_status()
             body = r.json()
+            if body.get("conversation_id"):
+                created.append(body["conversation_id"])
             ans = norm(body["answer"])
             row["escalate"] = body["escalate"]
             row["llm_used"] = body.get("llm_used")
@@ -139,6 +157,8 @@ def main() -> None:
         rows.append(row)
         print(json.dumps({k: row.get(k) for k in ("id", "rank", "pass", "escalate", "keywords_ok", "citation_ok", "fact_citation_ok", "seconds")}, ensure_ascii=False), flush=True)
 
+
+def _summarize(args, rows: list[dict]) -> None:
     ranked = [r for r in rows if "rank" in r]
     summary = {
         "label": args.label,

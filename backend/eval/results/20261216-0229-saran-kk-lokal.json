@@ -1,0 +1,391 @@
+{
+  "summary": {
+    "label": "kk-lokal",
+    "model": "lokal",
+    "n": 19,
+    "kata_kunci": {
+      "pass": 19,
+      "n": 19,
+      "gagal": []
+    },
+    "seconds_median": 28.3,
+    "seconds_max": 94.8,
+    "dijawab_model_lokal": 19
+  },
+  "rows": [
+    {
+      "kind": "kata_kunci",
+      "question": "SAGE",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa saja bidang yang dipelajari di Laboratorium SAGE?"
+      ],
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta hal. 146",
+        "Laboratorium SAGE (Software and IT Governance Engineering) S1 Sistem Informasi hal. 1",
+        "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta hal. 148"
+      ],
+      "answer": "SAGE Laboratory (Software and IT Governance Engineering) adalah laboratorium yang mengerjakan tiga bidang utama: software dan sistem informasi, ERP dan integrasi proses bisnis, serta framework dan tata kelola TI. Laboratorium ini fokus pada analisis kebutuhan, rekayasa perangkat lunak, basis data, dan dashboard; pemodelan proses, implementasi ERP, dan integrasi sistem; serta IT governance, manajem",
+      "seconds": 18.2,
+      "id": "kk-01",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "peminatan SAGE",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa saja bidang yang dipelajari di Laboratorium SAGE?",
+        "Jelaskan tentang Laboratorium SAGE (Software and IT Governance Engineering) S1 Sistem Informasi",
+        "Jelaskan tentang Memilih Peminatan S2 Sistem Informasi Telkom University",
+        "Jelaskan tentang Daftar mata kuliah pilihan prodi (peminatan) S1 Sistem Informasi (Kurikulum 2024)"
+      ],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 33.9,
+      "id": "kk-02",
+      "expect": "answer_or_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "mata kuliah",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa saja mata kuliah pilihan prodi Sistem Informasi?",
+        "Apa saja mata kuliah semester 1?",
+        "Apa saja mata kuliah semester 2?",
+        "Jelaskan tentang Daftar mata kuliah semester 1 S1 Sistem Informasi (Kurikulum 2024)"
+      ],
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta hal. 48",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 58",
+        "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta hal. 186"
+      ],
+      "answer": "Mata kuliah dalam program studi S1 Sistem Informasi di Universitas Telkom Jakarta terdiri dari beberapa kelompok utama:\n\n1. Mata Kuliah Wajib Kurikulum (MKWK) yang mencakup agama, Pancasila, kewarganegaraan, dan bahasa Indonesia.\n2. Mata Kuliah Wajib Universitas (MKWU) yang mencakup bahasa Inggris, kewirausahaan, literasi data, literasi teknologi, literasi manusia, dan internalisasi budaya serta p",
+      "seconds": 24.4,
+      "id": "kk-03",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "mata kuliah sistem informasi",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa saja mata kuliah pilihan prodi Sistem Informasi?",
+        "Apa saja mata kuliah semester 1?",
+        "Apa saja mata kuliah semester 2?",
+        "Jelaskan tentang Daftar mata kuliah semester 1 S1 Sistem Informasi (Kurikulum 2024)"
+      ],
+      "cited": [
+        "Daftar mata kuliah semester 3 S1 Sistem Informasi (Kurikulum 2024) hal. 1",
+        "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta hal. 166",
+        "Daftar mata kuliah semester 2 S1 Sistem Informasi (Kurikulum 2024) hal. 1",
+        "Jurusan Sistem Informasi Kota Cerdas: Ini Mata Kuliahnya! hal. 1"
+      ],
+      "answer": "Mata kuliah yang berhubungan dengan sistem informasi yang disebutkan dalam konteks adalah:\n\n1. Pengantar Sistem Informasi [2][4]\n2. Analisis dan Perancangan Sistem Informasi [1]\n3. Sistem Basis Data [1][3]\n4. Sistem Operasi [1]\n5. Statistika Industri [1]\n\nMata kuliah Pengantar Sistem Informasi merupakan mata kuliah dasar yang memperkenalkan konsep dasar sistem informasi. Sedangkan Analisis dan Per",
+      "seconds": 21.4,
+      "id": "kk-04",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "DELTA",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa saja bidang yang dipelajari di Laboratorium DELTA?"
+      ],
+      "cited": [
+        "Laboratorium DELTA (Data Exploration, Learning and Translational Analytics) S1 Sistem Informasi hal. 1"
+      ],
+      "answer": "DELTA Lab (Data Exploration, Learning & Translational Analytics) adalah laboratorium S1 Sistem Informasi Telkom University Jakarta yang fokus pada data science dan analytics. Bidang yang dipelajari termasuk data analytics dan visualisasi, machine learning dan AI (termasuk deep learning dan NLP), serta big data dan data engineering. Mahasiswa yang bergabung dengan DELTA Lab mendapatkan manfaat sepe",
+      "seconds": 25.6,
+      "id": "kk-05",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "cuti akademik",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa syarat cuti akademik?",
+        "Bagaimana cara mengajukan cuti akademik?",
+        "Apakah mahasiswa yang cuti akademik tetap harus membayar biaya kuliah?",
+        "Jelaskan tentang Jadwal registrasi, perwalian, dan KRS tahun akademik 2026/2027"
+      ],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 51"
+      ],
+      "answer": "Cuti akademik adalah izin yang diberikan oleh Pimpinan Fakultas dan/atau UPPS bagi mahasiswa untuk tidak mengikuti seluruh kegiatan akademik dalam waktu 1 (satu) semester penuh. Cuti akademik tidak mengakibatkan bertambahnya batas masa studi maksimal. Syarat untuk mengajukan permohonan cuti akademik meliputi:\n\n1. Menderita sakit yang memerlukan perawatan cukup lama, yang dapat mengganggu kegiatan ",
+      "seconds": 46.7,
+      "id": "kk-06",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "yudisium",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa syarat sidang yudisium?",
+        "Dokumen apa saja yang harus disiapkan untuk yudisium setelah sidang TA?",
+        "Jelaskan tentang Evaluasi Kelulusan Studi/Yudisium menurut Pedoman Akademik Universitas Telkom 2026"
+      ],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 26"
+      ],
+      "answer": "Yudisium adalah proses sidang akademik yang diselenggarakan pada tingkat Fakultas dan dipimpin oleh Wakil Dekan 1 Bidang Akademik. Proses ini melibatkan penentuan kelulusan mahasiswa yang telah menyelesaikan sidang tugas akhir. Yang menjadi pembahasan pada sidang yudisium adalah nilai sidang tugas akhir, hasil revisi mahasiswa, kelengkapan persyaratan berkas yudisium, dan IPK mahasiswa. Predikat l",
+      "seconds": 28.3,
+      "id": "kk-07",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "TOSS",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Di mana link TOSS untuk membuat surat pengantar kerja praktek?"
+      ],
+      "cited": [
+        "Rencana Studi S1 Sistem Informasi Jakarta hal. 1",
+        "Dokumen dan link penting Kerja Praktek (KP/KPPM) S1 Sistem Informasi hal. 1",
+        "\"Build Personal Branding\" PengMas di SMK Telekomunikasi Telesandi hal. 1"
+      ],
+      "answer": "TOSS adalah sistem untuk membuat surat pengantar magang/KP. Anda dapat membuat surat pengantar melalui link TOSS di toss.telkomuniversity.ac.id. Surat pengantar ditujukan ke bagian HR/SDM/pimpinan, bukan ke posisi magang yang dilamar.",
+      "seconds": 22.9,
+      "id": "kk-08",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "KPPM",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa tujuan KPPM?",
+        "Berapa lama durasi pelaksanaan KPPM?",
+        "Apa syarat mengambil Kerja Praktek dan Pengabdian Masyarakat (KPPM)?",
+        "Jelaskan tentang Buku Pedoman KPPM FRI 2025"
+      ],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 94.8,
+      "id": "kk-09",
+      "expect": "answer_or_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "EPrT",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Berapa skor EPrT minimal untuk sidang tugas akhir?"
+      ],
+      "cited": [
+        "Pedoman Akademik Universitas Telkom 2026 hal. 12",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 18"
+      ],
+      "answer": "EPrT (English Proficiency Test) adalah tes untuk mengukur kecakapan berbahasa Inggris, mencakup tiga aspek kompetensi utama, yaitu listening, grammar, dan reading, yang dikembangkan oleh Pusat Bahasa Universitas Telkom [1]. Untuk persyaratan kelulusan studi, mahasiswa wajib memiliki skor minimal EPrT sebagaimana dimaksud pada ayat (2) dari Pedoman Akademik Universitas Telkom 2026 [2]. Skor minimal",
+      "seconds": 45.1,
+      "id": "kk-10",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "TAK",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "TAK menjadi syarat untuk apa saja?",
+        "Berapa poin TAK minimal untuk lulus program sarjana reguler?",
+        "Jelaskan tentang Nota Dinas Pembaruan Pedoman TAK 2026"
+      ],
+      "cited": [
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 4",
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 6",
+        "Pedoman Transkrip Aktivitas Kemahasiswaan (TAK) 2022 hal. 5"
+      ],
+      "answer": "TAK adalah Transkrip Aktivitas Kemahasiswaan. TAK merupakan rekap penilaian keaktifan mahasiswa dalam kegiatan kemahasiswaan selama menempuh pendidikan di Universitas Telkom. TAK bertujuan membantu dan memberikan pembekalan soft skill kepada mahasiswa. TAK juga mendukung pengembangan karakter mahasiswa Universitas Telkom dan menjadi syarat bagi mahasiswa untuk kelulusan di tingkat pertama, mengaju",
+      "seconds": 46.6,
+      "id": "kk-11",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "BPP",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [
+        "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta hal. 162",
+        "Informasi Pembayaran BPP hal. 1",
+        "Pedoman Akademik Universitas Telkom 2026 hal. 25"
+      ],
+      "answer": "BPP adalah singkatan dari Biaya Pendaftaran Perguruan Tinggi. Informasi terkait tata cara pembayaran mahasiswa baru dan mahasiswa eksisting tersedia di: https://finance.telkomuniversity.ac.id/kb/topics/mahasiswa-lama/pembayaran/. Untuk penundaan pembayaran, mahasiswa perlu mempersiapkan persyaratan yang harus dipenuhi.",
+      "seconds": 33.1,
+      "id": "kk-12",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "mata kuliah semester 3",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa saja mata kuliah semester 3?",
+        "Apa saja mata kuliah semester 1?",
+        "Apa saja mata kuliah semester 2?",
+        "Jelaskan tentang Daftar mata kuliah semester 1 S1 Sistem Informasi (Kurikulum 2024)"
+      ],
+      "cited": [
+        "Daftar mata kuliah semester 3 S1 Sistem Informasi (Kurikulum 2024) hal. 1"
+      ],
+      "answer": "Mata kuliah semester 3 S1 Sistem Informasi (Kurikulum 2024) meliputi tujuh mata kuliah dengan total 20 SKS, yaitu [1]:\n\n1. Analisis dan Perancangan Sistem Informasi (3 SKS)\n2. Etika Profesi, Regulasi Teknologi Informasi dan Properti Intelektual (2 SKS)\n3. Pemodelan Proses Bisnis (3 SKS)\n4. Pengembangan Aplikasi Website (3 SKS)\n5. Perancangan Interaksi (3 SKS)\n6. Sistem Operasi (3 SKS)\n7. Statistik",
+      "seconds": 42.3,
+      "id": "kk-13",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "syarat sidang ta",
+      "escalate": false,
+      "reason": null,
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [
+        "Apa syarat sidang tugas akhir?",
+        "Apa syarat sidang yudisium?",
+        "Berapa skor EPrT minimal untuk sidang tugas akhir?",
+        "Dokumen apa saja yang harus disiapkan untuk yudisium setelah sidang TA?"
+      ],
+      "cited": [
+        "Buku Panduan Tugas Akhir FRI 2024 hal. 16"
+      ],
+      "answer": "Syarat sidang tugas akhir (TA) berdasarkan Pedoman Akademik Universitas Telkom 2026 dan Buku Panduan Tugas Akhir FRI 2024 antara lain:\n\n1. Lulus semua CPL/PLO yang diwajibkan Program Studi.\n2. Jumlah SKS lulus minimal 144 SKS dan maksimal 160 SKS (termasuk SKS TA) [4].\n3. Lulus tingkat 1, 2, 3.\n4. Tidak ada mata kuliah yang belum lulus kecuali mata kuliah TA.\n5. SK Tugas Akhir masih aktif/berlaku ",
+      "seconds": 46.4,
+      "id": "kk-14",
+      "expect": "answer_or_suggest",
+      "keywords_ok": true,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "rendang",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 30.8,
+      "id": "kk-n1",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "bitcoin",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 21.5,
+      "id": "kk-n2",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "cuaca jakarta",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 17.9,
+      "id": "kk-n3",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "siapa presiden indonesia",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 17.9,
+      "id": "kk-n4",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": null,
+      "pass": true
+    },
+    {
+      "kind": "kata_kunci",
+      "question": "harga iphone terbaru",
+      "escalate": true,
+      "reason": "model menyatakan konteks tidak memuat jawaban",
+      "llm_used": "Lokal (qwen2.5:7b)",
+      "suggestions": [],
+      "cited": [],
+      "answer": "Maaf, jawaban untuk pertanyaan ini belum ditemukan di dokumen yang tersedia. Coba tulis ulang dengan kalimat yang lebih lengkap atau istilah lain, atau hubungi staf program studi.",
+      "seconds": 17.2,
+      "id": "kk-n5",
+      "expect": "escalate_no_suggest",
+      "keywords_ok": null,
+      "pass": true
+    }
+  ]
+}

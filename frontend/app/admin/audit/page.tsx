@@ -25,6 +25,20 @@ const ACTIONS: { code: string; label: string }[] = [
   { code: "bantuan_tutup", label: "Tutup bantuan" },
   { code: "status_online", label: "Online" },
   { code: "status_offline", label: "Offline" },
+  { code: "dokumen_tambah", label: "Tambah dokumen" },
+  { code: "dokumen_ubah", label: "Ubah dokumen" },
+  { code: "dokumen_index_ulang", label: "Index ulang dokumen" },
+  { code: "dokumen_hapus", label: "Hapus dokumen" },
+  { code: "tautan_tambah", label: "Tambah tautan" },
+  { code: "tautan_ubah", label: "Ubah tautan" },
+  { code: "tautan_hapus", label: "Hapus tautan" },
+  { code: "akun_tambah", label: "Tambah akun" },
+  { code: "peran_ubah", label: "Ubah peran" },
+  { code: "akun_nonaktif", label: "Nonaktifkan akun" },
+  { code: "akun_aktif", label: "Aktifkan akun" },
+  { code: "sandi_reset", label: "Buat sandi baru" },
+  { code: "sandi_ganti", label: "Ganti sandi sendiri" },
+  { code: "percakapan_lihat", label: "Buka percakapan mahasiswa" },
 ];
 const label = (code: string) => ACTIONS.find((a) => a.code === code)?.label ?? code;
 
@@ -78,19 +92,23 @@ export default function AuditPage() {
         </header>
         {error && <p className="px-4 py-2 text-xs text-red-700 md:px-6">{error}</p>}
         <div className="min-h-0 flex-1 overflow-auto px-4 py-4 md:px-6">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full text-left text-sm md:min-w-[640px]">
             <thead className="text-xs uppercase text-gray-500">
-              <tr><th className="py-2 pr-3">Waktu</th><th className="pr-3">Pelaku</th><th className="pr-3">Aksi</th><th className="pr-3">Objek</th><th>Detail</th></tr>
+              <tr><th className="py-2 pr-3">Waktu</th><th className="pr-3">Pelaku</th><th className="pr-3">Aksi</th><th className="hidden pr-3 md:table-cell">Objek</th><th className="hidden md:table-cell">Detail</th></tr>
             </thead>
             <tbody className="divide-y divide-gray-100 bg-white">
               {rows.length === 0 && <tr><td colSpan={5} className="py-6 text-gray-500">Belum ada catatan.</td></tr>}
               {rows.map((r) => (
                 <tr key={r.id} className="align-top">
                   <td className="whitespace-nowrap py-2 pr-3 text-gray-600">{formatTime(r.created_at)}</td>
-                  <td className="pr-3">{r.actor_name ?? "-"}<div className="text-xs text-gray-500">{r.actor_email}</div></td>
+                  <td className="pr-3">
+                    {r.actor_name ?? "-"}
+                    <div className="break-all text-xs text-gray-500">{r.actor_email}</div>
+                    <div className="mt-0.5 break-words text-xs text-gray-600 md:hidden">{Object.entries(r.detail).map(([k, v]) => `${k}: ${v}`).join(", ")}</div>
+                  </td>
                   <td className="pr-3"><span className={`rounded px-1.5 py-0.5 text-xs ${r.action === "login_gagal" ? "bg-red-100 text-red-800" : "bg-gray-100"}`}>{label(r.action)}</span></td>
-                  <td className="pr-3 text-xs text-gray-600">{r.target_id ? `${r.target_type} ${r.target_id.slice(0, 8)}` : "-"}</td>
-                  <td className="text-xs text-gray-600">{Object.entries(r.detail).map(([k, v]) => `${k}: ${v}`).join(", ") || "-"}</td>
+                  <td className="hidden pr-3 text-xs text-gray-600 md:table-cell">{r.target_id ? `${r.target_type} ${r.target_id.slice(0, 8)}` : "-"}</td>
+                  <td className="hidden text-xs text-gray-600 md:table-cell">{Object.entries(r.detail).map(([k, v]) => `${k}: ${v}`).join(", ") || "-"}</td>
                 </tr>
               ))}
             </tbody>

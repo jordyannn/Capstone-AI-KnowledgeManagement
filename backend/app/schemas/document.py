@@ -59,3 +59,91 @@ class CorpusRow(BaseModel):
     @classmethod
     def _blank_date_is_none(cls, value):
         return None if value in ("", None) else value
+
+
+# --- Pengelolaan basis pengetahuan oleh admin (F-04) ---
+
+CATEGORY_PATTERN = r"^[a-z0-9_]{2,64}$"
+
+
+def _http_url(value: str | None) -> str | None:
+    if value is None or not value.strip():
+        return None
+    value = value.strip()
+    if not value.lower().startswith(("http://", "https://")):
+        raise ValueError("harus diawali http:// atau https://")
+    return value
+
+
+class AdminDocument(DocumentOut):
+    updated_at: datetime
+    page_count: int = 0
+
+
+class DocumentPagePreview(BaseModel):
+    page_number: int
+    chars: int
+    preview: str
+
+
+class AdminDocumentDetail(AdminDocument):
+    pages: list[DocumentPagePreview]
+
+
+class DocumentList(BaseModel):
+    items: list[AdminDocument]
+    total: int
+    # Ringkasan status indeks seluruh basis pengetahuan (bukan hanya hasil saringan).
+    status_counts: dict[str, int]
+    categories: list[str]
+    source_types: list[str]
+
+
+class DocumentMeta(BaseModel):
+    """Metadata yang diisi admin. Peran akses tidak diubah di sini: semua dokumen untuk mahasiswa ("publik"),
+    sesuai cakupan dua peran (F-02)."""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    title: str | None = Field(default=None, max_length=500)
+    category: str = Field(pattern=CATEGORY_PATTERN)
+    tier: Literal["inti", "pendukung"] = "inti"
+    published_at: date | None = None
+    source_url: str | None = Field(default=None, max_length=2048)
+
+    @field_validator("source_url")
+    @classmethod
+    def _check_url(cls, value: str | None) -> str | None:
+        return _http_url(value)
+
+
+class UrlImport(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    url: str = Field(min_length=8, max_length=2048)
+    title: str | None = Field(default=None, max_length=500)
+    category: str = Field(pattern=CATEGORY_PATTERN)
+    tier: Literal["inti", "pendukung"] = "inti"
+    published_at: date | None = None
+
+
+class DocumentUpdate(BaseModel):
+    """Hanya field yang dikirim yang diubah. published_at dan source_url boleh dikosongkan (null)."""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    title: str | None = Field(default=None, min_length=1, max_length=500)
+    category: str | None = Field(default=None, pattern=CATEGORY_PATTERN)
+    tier: Literal["inti", "pendukung"] | None = None
+    published_at: date | None = None
+    source_url: str | None = Field(default=None, max_length=2048)
+
+    @field_validator("source_url")
+    @classmethod
+    def _check_url(cls, value: str | None) -> str | None:
+        return _http_url(value)
+
+
+class RefreshResult(BaseModel):
+    document: AdminDocument
+    changed: bool

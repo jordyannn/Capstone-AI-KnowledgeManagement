@@ -72,7 +72,7 @@ def staff_online(db: Session) -> bool:
 
 def require_staff(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> User:
     if not is_staff(user):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Hanya admin/staf yang dapat mengakses antrean.")
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Hanya admin/staf yang dapat mengakses halaman ini.")
     presence = db.get(StaffPresence, user.id)
     if presence is not None:  # heartbeat
         presence.last_seen_at = _now()

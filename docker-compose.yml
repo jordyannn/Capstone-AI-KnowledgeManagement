@@ -1,16 +1,18 @@
 services:
   nginx:
-    image: nginx:1.29-alpine
+    # Image nginx + nginx.conf (lihat nginx/Dockerfile). Setelah mengubah config: up -d --build nginx.
+    build: ./nginx
     ports:
-      - "${HTTP_PORT:-8080}:80"
-    volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # Hanya dari komputer ini. Akses dari luar lewat Tailscale Funnel (HTTPS), bukan langsung ke port ini.
+      - "127.0.0.1:${HTTP_PORT:-8080}:80"
     depends_on:
       - frontend
       - backend
+    restart: unless-stopped
 
   frontend:
     build: ./frontend
+    restart: unless-stopped
 
   backend:
     build: ./backend
@@ -37,8 +39,16 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
       # Jumlah potongan dokumen yang dikirim ke model. Lebih sedikit = lebih cepat dibaca model.
       CHAT_TOP_K: ${CHAT_TOP_K:-4}
+      # Memori percakapan (jumlah tanya-jawab terakhir, 0 = mati) dan pencarian ulang sebelum eskalasi.
+      CHAT_MEMORY_TURNS: ${CHAT_MEMORY_TURNS:-3}
+      CHAT_RETRY_SEARCH: ${CHAT_RETRY_SEARCH:-true}
+      # Cache jawaban (pertanyaan + potongan dokumen + model sama -> jawaban langsung, tanpa model). Lihat README.
+      CHAT_CACHE_ENABLED: ${CHAT_CACHE_ENABLED:-true}
+      CHAT_CACHE_TTL_HOURS: ${CHAT_CACHE_TTL_HOURS:-72}
       # Pilihan model komersial (mati bawaannya). API key hanya dari .env, jangan di-commit.
       COMMERCIAL_LLM_ENABLED: ${COMMERCIAL_LLM_ENABLED:-false}
+      # Model bawaan bila pengguna tidak memilih. Pertanyaan berdata pribadi tetap ke model lokal.
+      LLM_DEFAULT: ${LLM_DEFAULT:-gemini}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
@@ -48,11 +58,17 @@ services:
       CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
       CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
       CLOUDFLARE_MODEL: ${CLOUDFLARE_MODEL:-@cf/meta/llama-3.3-70b-instruct-fp8-fast}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      CUSTOM_LLM_URL: ${CUSTOM_LLM_URL:-}
+      CUSTOM_LLM_API_KEY: ${CUSTOM_LLM_API_KEY:-}
+      CUSTOM_LLM_MODEL: ${CUSTOM_LLM_MODEL:-}
+      CUSTOM_LLM_LABEL: ${CUSTOM_LLM_LABEL:-}
+      # Rantai cadangan bila model bawaan gagal/kuota habis, dicoba berurutan sebelum model lokal (lihat app/llm.py).
+      # Kuota harian Gemini free tier dihitung per model, jadi model Gemini lain tetap bisa dipakai.
+      LLM_FALLBACKS: ${LLM_FALLBACKS:-gemini:gemini-3.1-flash-lite,gemini:gemini-flash-latest,groq}
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    volumes:
-      # Data seed (korpus JSONL) dibaca oleh perintah ETL. Folder ini tidak di-commit.
-      - ./data:/data:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -65,6 +81,7 @@ services:
       timeout: 5s
       retries: 6
       start_period: 30s
+    restart: unless-stopped
 
   worker:
     build:
@@ -82,8 +99,6 @@ services:
     volumes:
       # Cache model Hugging Face, supaya tidak diunduh ulang setiap container dibuat ulang.
       - model_cache:/models
-      # Dokumen PDF untuk `python -m app.etl.load_pdfs /data/dokumen`. Folder ini tidak di-commit.
-      - ./data:/data:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -92,6 +107,25 @@ services:
       backend:
         condition: service_healthy # menunggu migrasi database selesai
     restart: unless-stopped
+
+  # Perintah ETL sekali jalan yang membaca folder ./data (korpus JSONL dan PDF), misalnya:
+  #   docker compose run --rm etl python -m app.etl.load_corpus /data/seed/corpus_clean.jsonl
+  # Tidak ikut `docker compose up`. Hanya service ini yang memakai bind mount ./data. Di Windows, file
+  # sharing Docker Desktop kadang macet sehingga container ber-mount gagal start; container yang berjalan
+  # terus (API, worker, nginx) sengaja tanpa bind mount supaya tidak ikut terdampak.
+  etl:
+    profiles: ["etl"]
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      SECRET_KEY: ${SECRET_KEY}
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   rag:
     # Layanan retrieval internal: image yang sama dengan worker (punya model embedding).
@@ -126,6 +160,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
 
   chromadb:
     # Versi server harus sama dengan chromadb-client di worker/requirements.txt.
@@ -141,6 +176,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
+    restart: unless-stopped
 
 volumes:
   postgres_data:

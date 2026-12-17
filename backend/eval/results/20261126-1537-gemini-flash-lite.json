@@ -1,4 +1,5 @@
 {
+  "note": "KOREKSI 13 Des 2026: kolom seconds di file ini ikut menghitung jeda --sleep 5 detik (bug run_eval.py), kecuali baris pertama. Waktu respons sebenarnya: median 4.0 dtk, maks 9.6 dtk, 28/34 soal <= 5 dtk. Skor lolos dan sitasi tidak terpengaruh.",
   "summary": {
     "label": "gemini-flash-lite",
     "model": "gemini",

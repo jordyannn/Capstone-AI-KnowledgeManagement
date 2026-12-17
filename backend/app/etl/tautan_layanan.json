@@ -1,0 +1,37 @@
+[
+  {
+    "judul": "iGracias",
+    "url": "https://igracias.telkomuniversity.ac.id/",
+    "deskripsi": "Portal akademik Telkom University (login akun SSO): pendaftaran wisuda, pendaftaran tes EPrT/ECCT, skor tes bahasa, dan bimbingan TA.",
+    "kata_kunci": "igracias, portal akademik, daftar wisuda, pendaftaran wisuda, daftar eprt, pendaftaran eprt, tes eprt, skor eprt, hasil eprt, sertifikat eprt, skor tes bahasa, daftar ecct",
+    "sumber": "halaman Wisuda, Tes EPrT, Tugas Akhir (korpus web resmi)"
+  },
+  {
+    "judul": "TA 1 Virtual FRI (seminar proposal)",
+    "url": "https://bis-jkt.telkomuniversity.ac.id/sempro/",
+    "deskripsi": "Pendaftaran, bimbingan, dan penilaian seminar proposal (TA 1) Fakultas Rekayasa Industri Kampus Jakarta.",
+    "kata_kunci": "sempro, seminar proposal, ta 1, ta1, tugas akhir 1, daftar sempro, pendaftaran sempro, proposal ta",
+    "sumber": "halaman Tugas Akhir (korpus web resmi)"
+  },
+  {
+    "judul": "Form komplain dan masukan Prodi S1 Sistem Informasi",
+    "url": "https://linktr.ee/sisfor_tukj",
+    "deskripsi": "Kumpulan tautan prodi, termasuk formulir komplain nilai/perkuliahan dan saran untuk prodi.",
+    "kata_kunci": "komplain, keluhan, pengaduan, kritik, saran untuk prodi, masukan untuk prodi, aspirasi",
+    "sumber": "halaman Komplain dan Masukan (korpus web resmi)"
+  },
+  {
+    "judul": "Informasi pembayaran BPP",
+    "url": "https://finance.telkomuniversity.ac.id/kb/topics/mahasiswa-lama/pembayaran/",
+    "deskripsi": "Panduan Direktorat Keuangan tentang cara dan kanal pembayaran BPP untuk mahasiswa lama.",
+    "kata_kunci": "bpp, pembayaran bpp, bayar bpp, biaya kuliah, tagihan kuliah, ukt, virtual account",
+    "sumber": "halaman Informasi Pembayaran BPP (korpus web resmi)"
+  },
+  {
+    "judul": "Panduan aktivasi akun SSO mahasiswa",
+    "url": "https://servicedesk.telkomuniversity.ac.id/panduan-aktivasi-sso-mahasiswa-tukj-2023/",
+    "deskripsi": "Langkah aktivasi akun SSO (dipakai untuk iGracias dan email kampus) dari Service Desk Telkom University.",
+    "kata_kunci": "aktivasi sso, akun sso, aktivasi akun, sso, akun microsoft, email kampus, email student",
+    "sumber": "halaman Aktivasi akun SSO mahasiswa (korpus web resmi)"
+  }
+]
