@@ -5,7 +5,7 @@ Dijalankan di laptop (bukan di container), lalu dimuat dengan ETL yang sudah ada
     pip install httpx trafilatura
     python tools/scrape_publik.py data/seed/corpus_web_publik.jsonl
     python tools/scrape_publik.py data/seed/tambahan.jsonl beasiswa sso   # hanya halaman yang URL-nya memuat kata itu
-    docker compose exec backend python -m app.etl.load_corpus /data/seed/corpus_web_publik.jsonl
+    docker compose run --rm etl python -m app.etl.load_corpus /data/seed/corpus_web_publik.jsonl
     (tunggu worker selesai meng-index, lalu) docker compose restart rag
 
 Aturan pengambilan (16 Des 2026):
