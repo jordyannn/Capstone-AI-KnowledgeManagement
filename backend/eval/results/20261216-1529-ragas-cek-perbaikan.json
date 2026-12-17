@@ -1,0 +1,147 @@
+{
+  "summary": {
+    "label": "cek-perbaikan",
+    "complete": true,
+    "generator_requested": "gemini",
+    "answered_by": {
+      "Gemini (gemini-flash-lite-latest)": 2
+    },
+    "judge": "Groq (openai/gpt-oss-120b)",
+    "same_family_as_judge": 0,
+    "n": 2,
+    "answered": 2,
+    "escalated": [],
+    "target": 0.8,
+    "faithfulness": 1.0,
+    "faithfulness_n": 2,
+    "faithfulness_pass": true,
+    "answer_relevancy": 0.934,
+    "answer_relevancy_n": 2,
+    "answer_relevancy_pass": true,
+    "context_precision": 1.0,
+    "context_precision_n": 2,
+    "context_precision_pass": true,
+    "answer_relevancy_random_baseline": 0.934,
+    "seconds_median": 4.35
+  },
+  "rows": [
+    {
+      "id": "akd-01",
+      "topic": "beban studi",
+      "question": "Berapa SKS maksimal yang boleh diambil jika IPS semester lalu di atas 3,00?",
+      "reference": "24 SKS (Tabel 1, Pedoman Akademik 2026).",
+      "seconds": 2.7,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Bagi mahasiswa jenjang Diploma dan Sarjana/Sarjana Terapan dengan Indeks Prestasi Semester (IPS) di atas 3,00, kuota beban belajar maksimum yang boleh diambil adalah 24 SKS [1].",
+      "escalated": false,
+      "contexts": [
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 20,
+          "chars": 1488
+        },
+        {
+          "title": "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta",
+          "page": 226,
+          "chars": 442
+        },
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 51,
+          "chars": 578
+        },
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 19,
+          "chars": 640
+        }
+      ],
+      "same_family_as_judge": false,
+      "statements": [
+        {
+          "text": "Mahasiswa jenjang Diploma dengan Indeks Prestasi Semester di atas 3,00 dapat mengambil maksimal 24 SKS.",
+          "verdict": 1
+        },
+        {
+          "text": "Mahasiswa jenjang Sarjana dengan Indeks Prestasi Semester di atas 3,00 dapat mengambil maksimal 24 SKS.",
+          "verdict": 1
+        },
+        {
+          "text": "Mahasiswa jenjang Sarjana Terapan dengan Indeks Prestasi Semester di atas 3,00 dapat mengambil maksimal 24 SKS.",
+          "verdict": 1
+        }
+      ],
+      "faithfulness": 1.0,
+      "generated_questions": [
+        "Berapa maksimal beban studi dalam SKS bagi mahasiswa Diploma yang memiliki IPS di atas 3,00?",
+        "Jika saya mahasiswa Sarjana Terapan dengan IPS 3,2, berapa SKS maksimum yang boleh saya ambil per semester?",
+        "Apakah ada batas maksimum beban belajar untuk mahasiswa Sarjana dengan IPS lebih dari 3,00, dan berapa jumlah SKS-nya?"
+      ],
+      "noncommittal": false,
+      "answer_relevancy": 0.933383992938816,
+      "context_verdicts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "context_precision": 1.0
+    },
+    {
+      "id": "akd-02",
+      "topic": "beban studi",
+      "question": "Kalau IPS saya 3,00 atau kurang, berapa SKS maksimal semester depan?",
+      "reference": "20 SKS.",
+      "seconds": 6.0,
+      "llm_used": "Gemini (gemini-flash-lite-latest)",
+      "llm_note": null,
+      "answer": "Bagi mahasiswa program sarjana reguler yang memiliki Indeks Prestasi Semester (IPS) ≤ 3,00, kuota beban belajar maksimum yang dapat diambil pada semester depan adalah 20 SKS [1].",
+      "escalated": false,
+      "contexts": [
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 20,
+          "chars": 1488
+        },
+        {
+          "title": "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta",
+          "page": 226,
+          "chars": 442
+        },
+        {
+          "title": "Pedoman Akademik Universitas Telkom 2026",
+          "page": 44,
+          "chars": 1322
+        },
+        {
+          "title": "Buku Kurikulum 2024 S1 Sistem Informasi Kampus Jakarta",
+          "page": 227,
+          "chars": 754
+        }
+      ],
+      "same_family_as_judge": false,
+      "statements": [
+        {
+          "text": "Mahasiswa program sarjana reguler dengan Indeks Prestasi Semester (IPS) ≤ 3,00 memiliki kuota beban belajar maksimum 20 SKS untuk semester depan.",
+          "verdict": 1
+        }
+      ],
+      "faithfulness": 1.0,
+      "generated_questions": [
+        "Berapa maksimal SKS yang dapat saya ambil pada semester berikutnya jika IPS saya 2,8 dan saya mahasiswa reguler?",
+        "Jika saya mahasiswa sarjana reguler dengan IPS 3,00, berapa kuota beban belajar maksimum yang boleh saya ambil?",
+        "Mahasiswa reguler dengan IPS ≤3,00 dapat mengambil berapa SKS pada semester depan?"
+      ],
+      "noncommittal": false,
+      "answer_relevancy": 0.9350861513951467,
+      "context_verdicts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "context_precision": 1.0
+    }
+  ]
+}
