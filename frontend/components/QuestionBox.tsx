@@ -105,6 +105,8 @@ export default function QuestionBox({
 
   function submit(e: FormEvent) {
     e.preventDefault();
+    // Server menolak pertanyaan di bawah 2 karakter; jangan dikirim supaya tidak muncul sebagai pesan gagal.
+    if (value.trim().length < MIN_CHARS) return;
     setDismissed(true);
     onSubmit(value);
   }

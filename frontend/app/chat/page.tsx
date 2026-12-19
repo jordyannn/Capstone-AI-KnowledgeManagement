@@ -37,7 +37,9 @@ export default function ChatPage() {
   const [escalating, setEscalating] = useState<number | null>(null);
   // Pilihan model (seperti proyek KP). Pemilih hanya tampil bila admin mengaktifkan model komersial.
   const [models, setModels] = useState<ModelOption[]>([]);
-  const [model, setModel] = useState("lokal");
+  // null = belum dipilih/daftar belum dimuat: server memakai model bawaannya. Jangan diisi "lokal", karena
+  // pertanyaan dari beranda bisa terkirim sebelum daftar model tiba.
+  const [model, setModel] = useState<string | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
 
   function questionBefore(index: number): string {
@@ -58,7 +60,7 @@ export default function ChatPage() {
       .then((list: ModelOption[]) => {
         setModels(list);
         const preferred = list.find((m) => m.default);
-        if (preferred) setModel(preferred.code);
+        if (preferred) setModel((m) => m ?? preferred.code);
       })
       .catch(() => setModels([]));
   }, [router, loadHistory]);
@@ -69,20 +71,29 @@ export default function ChatPage() {
     bottom.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, busy]);
 
+  // Percakapan aktif dicatat di hash alamat, supaya muat ulang halaman membukanya lagi. Hanya id yang ditulis,
+  // dan hash tidak dikirim ke server.
+  function rememberConversation(id: string | null) {
+    setConversationId(id);
+    // Jawaban bisa selesai setelah mahasiswa pindah halaman; alamat halaman lain tidak boleh diubah.
+    if (window.location.pathname !== "/chat") return;
+    window.history.replaceState(null, "", window.location.pathname + (id ? `#percakapan=${id}` : ""));
+  }
+
   async function openConversation(id: string) {
     if (busy) return;
     const res = await fetch(`/api/chat/conversations/${id}`, { credentials: "same-origin" });
     if (res.status === 401) return router.replace("/login");
     if (!res.ok) return;
     const data = await res.json();
-    setConversationId(id);
+    rememberConversation(id);
     setEscalating(null);
     setMessages((data.messages as StoredMessage[]).map(fromStored));
   }
 
   function newConversation() {
     if (busy) return;
-    setConversationId(null);
+    rememberConversation(null);
     setEscalating(null);
     setMessages([]);
   }
@@ -108,7 +119,7 @@ export default function ChatPage() {
     const turn: Message[] = [{ role: "user", text: question }, { role: "assistant", text: "" }];
     setMessages((m) => (fresh ? turn : [...m, ...turn]));
     if (fresh) {
-      setConversationId(null);
+      rememberConversation(null);
       setEscalating(null);
     }
     setInput("");
@@ -148,7 +159,7 @@ export default function ChatPage() {
           } else if (event === "done") {
             // Teks final dari server: sama dengan yang di-stream, atau pesan eskalasi.
             updateLast((m) => ({ ...m, text: data.answer, reply: data, ms: performance.now() - started }));
-            if (data.conversation_id) setConversationId(data.conversation_id);
+            if (data.conversation_id) rememberConversation(data.conversation_id);
           } else if (event === "error") {
             throw new Error(data.detail ?? "Terjadi kesalahan.");
           }
@@ -165,7 +176,7 @@ export default function ChatPage() {
 
   // Dari beranda: /chat#tanya=... langsung bertanya, /chat#percakapan=<id> membuka riwayat. Memakai hash,
   // bukan query string, supaya isi pertanyaan tidak tercatat di log server. Hash dihapus dulu agar muat
-  // ulang halaman tidak mengirim pertanyaan yang sama dua kali.
+  // ulang halaman tidak mengirim pertanyaan yang sama dua kali; setelah percakapan terbuka, id-nya ditulis lagi.
   useEffect(() => {
     if (!user) return;
     const params = new URLSearchParams(window.location.hash.slice(1));
@@ -234,7 +245,7 @@ export default function ChatPage() {
               <label className="flex items-center gap-2 text-xs text-gray-500">
                 <span className="hidden sm:inline">Model</span>
                 <select
-                  value={model}
+                  value={model ?? ""}
                   onChange={(e) => setModel(e.target.value)}
                   disabled={busy}
                   title={current ? `${current.label} · ${current.model}` : undefined}
