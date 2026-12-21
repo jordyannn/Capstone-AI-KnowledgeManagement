@@ -41,6 +41,7 @@ export default function ChatPage() {
   // pertanyaan dari beranda bisa terkirim sebelum daftar model tiba.
   const [model, setModel] = useState<string | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
+  const autoAsked = useRef(false);
 
   function questionBefore(index: number): string {
     for (let j = index - 1; j >= 0; j--) if (messages[j].role === "user") return messages[j].text;
@@ -64,6 +65,17 @@ export default function ChatPage() {
       })
       .catch(() => setModels([]));
   }, [router, loadHistory]);
+
+  useEffect(() => {
+    if (!user || autoAsked.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q")?.trim();
+    if (!q) return;
+    autoAsked.current = true;
+    window.history.replaceState(null, "", "/chat");
+    void ask(q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
   // Pakai blok: di Chromium terbaru scrollIntoView mengembalikan Promise, dan nilai kembalian
   // useEffect yang bukan fungsi membuat React gagal saat cleanup ("i is not a function").
