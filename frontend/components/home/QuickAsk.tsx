@@ -17,7 +17,7 @@ export default function QuickAsk() {
   function submitQuestion(text: string) {
     const clean = text.trim();
     if (!clean) return;
-    router.push(`/chat?q=${encodeURIComponent(clean)}`);
+    router.push(`/chat?tanya=${encodeURIComponent(clean)}`);
   }
 
   function onSubmit(e: FormEvent) {
@@ -26,7 +26,7 @@ export default function QuickAsk() {
   }
 
   return (
-    <section aria-label="Tanya cepat ke SIAI" className="space-y-3">
+    <section data-tour="quick-ask" aria-label="Tanya cepat ke SIAI" className="space-y-3">
       <form
         onSubmit={onSubmit}
         className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white p-2 focus-within:border-zinc-400"
@@ -35,15 +35,15 @@ export default function QuickAsk() {
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder="Tulis pertanyaan akademik untuk SIAI…"
-          aria-label="Tulis pertanyaan akademik untuk SIAI"
+          placeholder="Tulis pertanyaan untuk SIAI…"
+          aria-label="Tulis pertanyaan untuk SIAI"
           className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none md:text-base"
         />
         <button
           type="submit"
           disabled={!question.trim()}
           aria-label="Kirim pertanyaan"
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <span className="hidden sm:inline">Tanya</span>
           <SendIcon className="h-4 w-4" />

@@ -83,7 +83,7 @@ export default function BantuanPage() {
   return (
     <AppShell user={user} active="bantuan">
       <main className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <section className={`${selected ? "hidden md:flex" : "flex"} min-h-0 flex-col border-gray-200 bg-white md:w-80 md:shrink-0 md:border-r`}>
+        <section data-tour="support-list" className={`${selected ? "hidden md:flex" : "flex"} min-h-0 flex-col border-gray-200 bg-white md:w-80 md:shrink-0 md:border-r`}>
           <header className="border-b border-gray-200 px-4 py-3">
             <h1 className="text-lg font-semibold">Bantuan Staf</h1>
             <p className="text-xs text-gray-500">Livechat dan tiket Anda. Untuk membuat yang baru, gunakan tombol &quot;Hubungi Admin&quot; di Chat Asisten.</p>

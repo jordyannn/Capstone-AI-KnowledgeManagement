@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../components/siai/mascot.css";
 
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;

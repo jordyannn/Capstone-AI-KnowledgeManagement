@@ -65,7 +65,7 @@ export default function ShortcutGrid({ staff }: { staff: boolean }) {
   const items = staff ? STAFF_SHORTCUTS : STUDENT_SHORTCUTS;
 
   return (
-    <section aria-label="Pintasan utama">
+    <section data-tour="shortcuts" aria-label="Pintasan utama">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {items.map((item) => (
           <Link

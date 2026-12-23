@@ -53,6 +53,20 @@ def me(user: User = Depends(get_current_user)) -> User:
     return user
 
 
+@router.post("/tour", status_code=status.HTTP_204_NO_CONTENT)
+def complete_tour(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> None:
+    """Tandai tur navigator sudah selesai atau dilewati untuk akun ini."""
+    user.tour_completed_at = datetime.now(timezone.utc)
+    db.commit()
+
+
+@router.delete("/tour", status_code=status.HTTP_204_NO_CONTENT)
+def reset_tour(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> None:
+    """Reset status tur navigator agar dapat diputar ulang lintas perangkat."""
+    user.tour_completed_at = None
+    db.commit()
+
+
 @router.post("/password", status_code=status.HTTP_204_NO_CONTENT)
 def change_password(body: PasswordChange, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> None:
     """Ganti sandi sendiri, mis. setelah menerima sandi awal dari admin (F-03). Hanya untuk akun bersandi lokal."""

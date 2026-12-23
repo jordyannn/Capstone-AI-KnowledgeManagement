@@ -76,6 +76,7 @@ export default function HeroCarousel() {
 
   return (
     <section
+      data-tour="carousel"
       aria-roledescription="carousel"
       aria-label="Informasi SIAI"
       onMouseEnter={() => setPaused(true)}
@@ -144,7 +145,7 @@ export default function HeroCarousel() {
             type="button"
             onClick={prev}
             aria-label="Slide sebelumnya"
-            className="rounded-lg border border-zinc-200 p-1.5 text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900"
+            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-zinc-200 p-2 text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900"
           >
             <ChevronLeftIcon className="h-4 w-4" />
           </button>
@@ -152,7 +153,7 @@ export default function HeroCarousel() {
             type="button"
             onClick={next}
             aria-label="Slide berikutnya"
-            className="rounded-lg border border-zinc-200 p-1.5 text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900"
+            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-zinc-200 p-2 text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900"
           >
             <ChevronRightIcon className="h-4 w-4" />
           </button>

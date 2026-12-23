@@ -3,7 +3,7 @@
 import { Fragment, ReactNode, useRef, useState } from "react";
 import AnswerText from "@/components/AnswerText";
 import EscalationPanel from "@/components/EscalationPanel";
-import { IconBolt, IconCheck, IconCopy, IconDoc, IconExternal, IconInfo, IconLock, IconSparkle, IconThumbDown, IconThumbUp } from "@/components/Icons";
+import { IconBolt, IconCheck, IconCopy, IconDoc, IconExternal, IconInfo, IconLock, IconThumbDown, IconThumbUp } from "@/components/Icons";
 import { Feedback, LinkCard, MASK_LABEL, Message, sendFeedback, shorten } from "@/lib/chat";
 
 type Props = {
@@ -57,11 +57,7 @@ function ServiceLinks({ links, primary }: { links: LinkCard[]; primary: boolean 
 }
 
 export function AssistantAvatar() {
-  return (
-    <div aria-hidden className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-red-800 text-white shadow-sm">
-      <IconSparkle size={16} />
-    </div>
-  );
+  return null;
 }
 
 export default function AssistantMessage({

@@ -48,8 +48,9 @@ class Settings(BaseSettings):
     # Model tetap di memori GPU selama ini setelah dipakai terakhir. Tanpa ini Ollama melepasnya
     # setelah 5 menit dan pertanyaan berikutnya menunggu +-2 menit untuk memuat ulang.
     ollama_keep_alive: str = "30m"
-    chat_top_k: int = 4  # 4 potongan: akurasi sama dengan 6, waktu baca model turun (eval 10 Nov)
-    chat_min_score: float = 0.80
+    chat_top_k: int = 6
+    chat_min_score: float = 0.74
+    web_search_enabled: bool = True
     # Memori percakapan: jumlah tanya-jawab terakhir yang dipakai memahami pertanyaan lanjutan (0 = mati).
     chat_memory_turns: int = 3
     # Cari sekali lagi dengan istilah lain sebelum mengeskalasi ke staf.

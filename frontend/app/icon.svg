@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#dc2626"/>
-      <stop offset="1" stop-color="#991b1b"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="8" fill="url(#g)"/>
-  <path d="M16 7.5l2.1 4.6 4.9 1.9-4.9 1.9L16 20.5l-2.1-4.6L9 14l4.9-1.9z" fill="#fff"/>
-  <path d="M16 4.5v1.8M16 21.7v1.8M23.5 22.5l1.2 1.2M8.5 22.5l-1.2 1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  <rect width="32" height="32" rx="8" fill="#ffffff"/>
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="#e4e4e7" stroke-width="1.5"/>
+  <!-- Open red book crown -->
+  <path d="M7 7.5C10.5 8 14 9 16 11C18 9 21.5 8 25 7.5L24.5 13C21 13.4 18 14.4 16 16.2C14 14.4 11 13.4 7.5 13Z" fill="#dc2626" stroke="#18181b" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- Headphone ears -->
+  <rect x="2.8" y="15.5" width="3.2" height="7.5" rx="1.6" fill="#94a3b8" stroke="#18181b" stroke-width="1.2"/>
+  <rect x="26" y="15.5" width="3.2" height="7.5" rx="1.6" fill="#94a3b8" stroke="#18181b" stroke-width="1.2"/>
+  <!-- Head frame -->
+  <rect x="5.5" y="12.5" width="21" height="14.5" rx="5" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <!-- Dark screen -->
+  <rect x="8" y="15" width="16" height="9.5" rx="3.2" fill="#1e2025"/>
+  <!-- Happy curved eyes -->
+  <path d="M11 20.4C11.4 18.2 13.6 18.2 14 20.4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M18 20.4C18.4 18.2 20.6 18.2 21 20.4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" fill="none"/>
 </svg>

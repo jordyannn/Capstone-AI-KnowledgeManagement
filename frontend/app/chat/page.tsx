@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import AppShell from "@/components/AppShell";
 import AssistantMessage, { AssistantAvatar } from "@/components/AssistantMessage";
-import { IconLock, IconPlus, IconSend, IconSparkle, IconTrash } from "@/components/Icons";
+import { IconLock, IconPlus, IconSend, IconTrash } from "@/components/Icons";
+import SiaiMascot from "@/components/siai/SiaiMascot";
 import QuestionBox from "@/components/QuestionBox";
 import { fetchMe, User } from "@/lib/auth";
 import { ConversationSummary, fromStored, Message, ModelOption, relativeTime, StoredMessage } from "@/lib/chat";
@@ -192,7 +193,7 @@ export default function ChatPage() {
   useEffect(() => {
     if (!user) return;
     const params = new URLSearchParams(window.location.hash.slice(1));
-    const question = params.get("tanya");
+    const question = params.get("tanya") ?? params.get("q");
     const conversation = params.get("percakapan");
     if (!question && !conversation) return;
     window.history.replaceState(null, "", window.location.pathname);
@@ -205,7 +206,7 @@ export default function ChatPage() {
   if (!user) return <p className="p-8 text-sm text-gray-500">Memuat...</p>;
 
   const historyPanel = (close: () => void) => (
-    <div className="space-y-2 border-t border-gray-100 pt-4">
+    <div data-tour="chat-history" className="space-y-2 border-t border-gray-100 pt-4">
       <button
         onClick={() => { newConversation(); close(); }}
         className="flex w-full items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-sm font-medium text-gray-700 shadow-sm transition hover:border-red-300 hover:text-red-700"
@@ -253,24 +254,6 @@ export default function ChatPage() {
                 <IconLock size={12} /> NIM, telepon, dan surel otomatis disamarkan
               </p>
             </div>
-            {models.length > 1 && (
-              <label className="flex items-center gap-2 text-xs text-gray-500">
-                <span className="hidden sm:inline">Model</span>
-                <select
-                  value={model ?? ""}
-                  onChange={(e) => setModel(e.target.value)}
-                  disabled={busy}
-                  title={current ? `${current.label} · ${current.model}` : undefined}
-                  className="max-w-[16rem] rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs text-gray-700 shadow-sm"
-                >
-                  {models.map((m) => (
-                    <option key={m.code} value={m.code}>
-                      {m.local ? "Lokal (server kampus)" : `${m.label} (cloud)`} · {m.model}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
           </div>
           {current && !current.local && (
             <p className="mx-auto mt-2 max-w-3xl rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] text-amber-800">
@@ -284,8 +267,8 @@ export default function ChatPage() {
             {messages.length === 0 && (
               <div className="pt-4 md:pt-10">
                 <div className="text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-red-800 text-white shadow-md">
-                    <IconSparkle size={24} />
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-200 bg-white shadow-sm">
+                    <SiaiMascot size={40} pose="wave" animated cropHead />
                   </div>
                   <h2 className="mt-3 text-xl font-semibold text-gray-900">Ada yang bisa dibantu, {user.full_name.split(" ")[0]}?</h2>
                   <p className="mx-auto mt-1 max-w-md text-sm text-gray-500">
@@ -368,21 +351,40 @@ export default function ChatPage() {
           </div>
         </div>
 
-        <div className="border-t border-gray-200 bg-white px-4 pb-3 pt-3 md:px-8">
-          <QuestionBox
-            value={input}
-            onChange={setInput}
-            onSubmit={ask}
-            busy={busy}
-            placement="above"
-            placeholder="Tulis pertanyaan tentang akademik atau administrasi..."
-            ariaLabel="Pertanyaan"
-            buttonLabel={<><IconSend size={16} /><span className="hidden sm:inline">Kirim</span></>}
-            buttonAriaLabel="Kirim pertanyaan"
-            className="mx-auto max-w-3xl"
-            inputClassName="min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-[15px] shadow-sm outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:ring-4 focus:ring-red-100"
-            buttonClassName="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-red-700 disabled:opacity-50"
-          />
+        <div data-tour="chat-input" className="border-t border-gray-200 bg-white px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 md:px-8">
+          <div className="mx-auto flex max-w-3xl flex-col gap-2 sm:flex-row sm:items-center">
+            {models.length > 1 && (
+              <select
+                data-tour="model-picker"
+                aria-label="Pilih model AI"
+                value={model ?? ""}
+                onChange={(e) => setModel(e.target.value)}
+                disabled={busy}
+                title={current ? `${current.label} · ${current.model}` : undefined}
+                className="min-h-[44px] w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-700 shadow-sm outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100 disabled:opacity-50 sm:w-auto sm:max-w-[14rem] sm:shrink-0"
+              >
+                {models.map((m) => (
+                  <option key={m.code} value={m.code}>
+                    {m.local ? "Lokal (server kampus)" : `${m.label} (cloud)`} · {m.model}
+                  </option>
+                ))}
+              </select>
+            )}
+            <QuestionBox
+              value={input}
+              onChange={setInput}
+              onSubmit={ask}
+              busy={busy}
+              placement="above"
+              placeholder="Tulis pertanyaan tentang akademik atau administrasi..."
+              ariaLabel="Pertanyaan"
+              buttonLabel={<><IconSend size={16} /><span className="hidden sm:inline">Kirim</span></>}
+              buttonAriaLabel="Kirim pertanyaan"
+              className="min-w-0 flex-1"
+              inputClassName="min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-[15px] shadow-sm outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:ring-4 focus:ring-red-100"
+              buttonClassName="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-red-700 disabled:opacity-50"
+            />
+          </div>
           <p className="mx-auto mt-1.5 max-w-3xl text-center text-[11px] text-gray-400">
             Asisten AI bisa keliru. Periksa sumbernya, atau hubungi staf untuk keputusan resmi.
           </p>
