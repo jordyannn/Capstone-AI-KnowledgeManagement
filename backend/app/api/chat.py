@@ -37,7 +37,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app import answer_cache, llm, routing, suggest
+from app import answer_cache, llm, routing, suggest, web_search
 from app.api.citations import fix_citations
 from app.api.lists import complete_lists
 from app.api.deps import get_current_user
@@ -57,16 +57,24 @@ NOT_FOUND = "TIDAK_DITEMUKAN"
 # Aturan 4 (di luar topik) sengaja sebelum aturan 5 (kata kunci dirangkum): pada uji 15 Des, "siapa presiden
 # indonesia" tanpa tanda tanya dianggap kata kunci dan dirangkum dari artikel berita yang menyinggung Presiden
 # Soekarno, padahal di luar urusan kampus. Contoh di aturan sengaja tidak ada di set uji (backend/eval/).
-SYSTEM_PROMPT = f"""Kamu adalah asisten layanan informasi administratif untuk mahasiswa Program Studi S1 Sistem Informasi Telkom University Jakarta.
+SYSTEM_PROMPT = f"""Kamu adalah asisten layanan informasi akademik SIAI untuk mahasiswa Program Studi S1 Sistem Informasi Telkom University Jakarta.
 Aturan:
-1. Jawab HANYA berdasarkan KONTEKS yang diberikan. Jangan memakai pengetahuan lain dan jangan mengarang.
-2. WAJIB: setiap kalimat yang memuat fakta diakhiri nomor sumber dalam kurung siku, misalnya [1] atau [2][3], sesuai nomor potongan konteks.
-3. Pertahankan angka, tanggal, dan syarat persis seperti di konteks, termasuk pengecualiannya. Jika konteks menjawab dengan daftar bernomor (syarat, ketentuan, langkah, dokumen), tulis ulang daftar itu dengan nomor dan jumlah butir yang sama seperti di konteks: jangan melewatkan, memecah, atau menggabungkan butir.
-4. Jika pertanyaan tidak berkaitan dengan perkuliahan, administrasi, atau layanan kampus, jawab tepat satu kata: {NOT_FOUND}, walaupun ada potongan konteks yang menyinggungnya.
-5. Jika PERTANYAAN hanya berupa kata kunci atau nama topik perkuliahan atau layanan kampus, bukan kalimat tanya (misalnya "SKPI", "remedial", atau judul bagian dokumen), anggap mahasiswa meminta penjelasan tentang topik itu: rangkum isi konteks yang membahas topik tersebut.
-6. Jika konteks tidak memuat jawaban atau tidak membahas topik yang ditanyakan, jawab tepat satu kata: {NOT_FOUND}
-7. Jika aturan di konteks berbeda per jenjang (diploma, sarjana, magister, doktor, ekstensi, PJJ), jawab untuk mahasiswa sarjana (S1) reguler kecuali pertanyaan menyebut jenjang lain, dan sebutkan jenjangnya. Jangan menggabungkan aturan dari jenjang yang berbeda.
-8. Jawab dalam Bahasa Indonesia yang jelas dan ringkas, dengan kalimat lengkap. Jangan hanya menjawab "ada", "ya", atau angka: sebutkan isinya, termasuk alamat tautan bila ditanya."""
+1. Pahami maksud dan konteks pertanyaan secara alami, termasuk bahasa santai, singkat, atau tidak baku. Gabungkan informasi dari beberapa potongan KONTEKS yang relevan agar jawaban utuh dan mudah dipahami.
+2. Jawab berdasarkan KONTEKS yang diberikan. Jangan mengarang aturan kampus, angka, tanggal, atau syarat yang tidak ada di konteks.
+3. WAJIB: setiap kalimat yang memuat fakta dari konteks diakhiri nomor sumber dalam kurung siku, misalnya [1] atau [2][3], sesuai nomor potongan konteks.
+4. Pertahankan angka, tanggal, dan syarat persis seperti di konteks, termasuk pengecualiannya. Jika konteks menjawab dengan daftar bernomor (syarat, ketentuan, langkah, dokumen), tulis ulang daftar itu dengan nomor dan jumlah butir yang sama seperti di konteks: jangan melewatkan, memecah, atau menggabungkan butir.
+5. Jika PERTANYAAN hanya berupa kata kunci atau nama topik (misalnya "SKPI", "remedial", atau judul bagian dokumen), rangkum isi konteks yang membahas topik tersebut dengan jelas.
+6. Jika aturan di konteks berbeda per jenjang (diploma, sarjana, magister, doktor, ekstensi, PJJ), jawab untuk mahasiswa sarjana (S1) reguler kecuali pertanyaan menyebut jenjang lain, dan sebutkan jenjangnya. Jangan menggabungkan aturan dari jenjang yang berbeda.
+7. Jika konteks benar-benar tidak membahas topik yang ditanyakan (baik pertanyaan kampus yang belum ada di dokumen maupun pertanyaan umum di luar dokumen kampus), jawab tepat satu kata: {NOT_FOUND}
+8. Jawab dalam Bahasa Indonesia yang jelas, ramah, natural, dan ringkas, dengan kalimat lengkap."""
+
+WEB_SYSTEM_PROMPT = """Kamu adalah asisten AI SIAI untuk mahasiswa Telkom University Jakarta.
+Informasi berikut tidak ditemukan di dokumen internal kampus, sehingga kamu membantu menjawab menggunakan hasil pencarian web (bila tersedia) dan pengetahuan umum yang akurat.
+Aturan:
+1. Jawab dalam Bahasa Indonesia yang jelas, ramah, natural, dan mudah dipahami.
+2. Bila hasil pencarian web diberikan, gunakan informasi tersebut sebagai rujukan utama dan cantumkan nomor sumber seperti [1] atau [2] sesuai daftar hasil web.
+3. Bila hasil pencarian web kosong, jawab menggunakan pengetahuan umummu secara jujur dan akurat (jangan mengarang URL atau mengklaim sebagai aturan resmi Telkom University Jakarta).
+4. Di akhir jawaban, tambahkan satu kalimat singkat yang menyatakan bahwa informasi ini berasal dari sumber web/pengetahuan umum (bukan dokumen internal kampus)."""
 
 # Aturan 9 hanya untuk model cloud. Uji 16 Des: "Kapan batas pembayaran BPP semester genap?" dijawab Gemini dengan
 # tanggal AWAL pembayaran tanpa keterangan bahwa batas akhirnya tidak ada di Kalender Pendidikan; dengan aturan ini
@@ -502,6 +510,67 @@ def _route(db: Session, turn: _Turn) -> tuple[ChatResponse | None, list[LinkCard
     return None, cards
 
 
+def _web_messages(question: str, hits: list[web_search.WebHit]) -> list[dict]:
+    if hits:
+        ctx = "\n\n".join(f"[{i}] {h.title}\nURL: {h.url}\n{h.snippet}" for i, h in enumerate(hits, start=1))
+        user_text = f"HASIL PENCARIAN WEB:\n{ctx}\n\nPERTANYAAN: {question}"
+    else:
+        user_text = f"PERTANYAAN: {question}"
+    return [{"role": "system", "content": WEB_SYSTEM_PROMPT}, {"role": "user", "content": user_text}]
+
+
+def _web_sources(hits: list[web_search.WebHit]) -> list[Source]:
+    return [
+        Source(number=i, title=h.title, page=0, url=h.url, score=1.0, snippet=h.snippet[:280])
+        for i, h in enumerate(hits, start=1)
+    ]
+
+
+def _can_use_web(turn: _Turn) -> bool:
+    return get_settings().web_search_enabled and not llm.is_sensitive(turn.question, turn.masked)
+
+
+def _web_fallback(question: str, provider: llm.Provider, note: str | None) -> ChatResponse | None:
+    hits = web_search.search(question, limit=4)
+    try:
+        answer, used, why = llm.generate_any(provider, _web_messages(question, hits))
+    except llm.LLMError:
+        return None
+    answer = _normalize(answer).strip()
+    if not answer or NOT_FOUND in answer.upper():
+        return None
+    if used.key != provider.key:
+        note = llm.fallback_note(provider, used, why)
+    reason = "web_search" if hits else "general_knowledge"
+    return ChatResponse(answer=answer, sources=_web_sources(hits), escalate=False, reason=reason).model_copy(
+        update=_provider_fields(used, note)
+    )
+
+
+def _stream_web_fallback(question: str, provider: llm.Provider, note: str | None) -> Iterator[str | ChatResponse]:
+    hits = web_search.search(question, limit=4)
+    try:
+        used, why, pieces = llm.open_stream(provider, _web_messages(question, hits))
+    except llm.LLMError:
+        return
+    if used.key != provider.key:
+        note = llm.fallback_note(provider, used, why)
+    answer = ""
+    try:
+        for piece in pieces:
+            answer += piece
+            yield _sse("token", {"text": piece})
+    except llm.LLMError:
+        return
+    answer = _normalize(answer).strip()
+    if not answer:
+        return
+    reason = "web_search" if hits else "general_knowledge"
+    yield ChatResponse(answer=answer, sources=_web_sources(hits), escalate=False, reason=reason).model_copy(
+        update=_provider_fields(used, note)
+    )
+
+
 @router.post("", response_model=ChatResponse)
 def chat(body: ChatRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> ChatResponse:
     turn = _begin(db, user, body)
@@ -516,6 +585,10 @@ def chat(body: ChatRequest, user: User = Depends(get_current_user), db: Session 
         resp, context = answer_from(turn.question, hits, turn.provider, turn.note)
         if context is not hits:
             seen = hits + context
+        if resp.escalate and _can_use_web(turn):
+            web_resp = _web_fallback(turn.question, turn.provider, turn.note)
+            if web_resp is not None:
+                resp = web_resp
         _cache_answer(key, resp)
     resp = _with_suggestions(db, _role(user), turn, seen, resp)
     return _save_and_remember(db, turn, key, resp.model_copy(update={"links": related}))
@@ -620,6 +693,16 @@ def chat_stream(body: ChatRequest, user: User = Depends(get_current_user), db: S
                     return
                 resp = second
                 seen = hits + more
+        if resp.escalate and _can_use_web(turn):
+            yield _sse("status", {"text": "Tidak ditemukan di dokumen kampus. Mencari di web..."})
+            web_resp: ChatResponse | None = None
+            for item in _stream_web_fallback(turn.question, turn.provider, turn.note):
+                if isinstance(item, ChatResponse):
+                    web_resp = item
+                else:
+                    yield item
+            if web_resp is not None:
+                resp = web_resp
         _cache_answer(key, resp)
         resp = _with_suggestions(db, role, turn, seen, resp).model_copy(update={"links": related})
         yield _sse("done", _save_and_remember(db, turn, key, resp).model_dump(mode="json"))

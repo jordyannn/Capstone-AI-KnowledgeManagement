@@ -22,6 +22,8 @@ class UserOut(BaseModel):
     role: RoleOut
     # Bisa masuk dengan sandi lokal: menentukan apakah menu "Ganti sandi" ditampilkan.
     local_login: bool = False
+    # Sudah menyelesaikan atau melewati tur navigator.
+    tour_done: bool = False
 
 
 class PasswordChange(BaseModel):

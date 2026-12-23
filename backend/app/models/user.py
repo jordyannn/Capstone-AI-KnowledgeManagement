@@ -41,6 +41,8 @@ class User(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Kapan pengguna menyelesaikan/melewati tur navigator. Kosong = belum pernah, tur ditampilkan.
+    tour_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     role: Mapped[Role] = relationship(lazy="joined")
 
@@ -48,3 +50,8 @@ class User(Base):
     def local_login(self) -> bool:
         """Bisa login dengan sandi lokal (akun SSO murni tidak punya sandi)."""
         return self.password_hash is not None
+
+    @property
+    def tour_done(self) -> bool:
+        """Sudah pernah menyelesaikan atau melewati tur navigator."""
+        return self.tour_completed_at is not None

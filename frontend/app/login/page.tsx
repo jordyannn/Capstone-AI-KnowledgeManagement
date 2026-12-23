@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { Brand } from "@/components/AppShell";
-import { IconCheck, IconSparkle } from "@/components/Icons";
+import { IconCheck } from "@/components/Icons";
+import SiaiMascot from "@/components/siai/SiaiMascot";
 import { fetchMe, fetchSsoEnabled, login } from "@/lib/auth";
 
 // Kode `?error=` dari alur SSO. Yang ditampilkan hanya teks di sini, tidak pernah teks dari URL,
@@ -58,12 +59,12 @@ export default function LoginPage() {
       <section className="relative hidden overflow-hidden bg-gradient-to-br from-red-700 via-red-800 to-red-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
         <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-white/5" />
-        <div className="relative flex items-center gap-3">
-          <div aria-hidden className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-            <IconSparkle size={22} />
+        <div className="relative flex items-center gap-3.5">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-md">
+            <SiaiMascot size={46} pose="wave" animated label="Maskot SIAI" />
           </div>
           <div className="leading-tight">
-            <div className="font-semibold">Asisten Akademik</div>
+            <div className="text-lg font-bold tracking-tight">SIAI</div>
             <div className="text-sm text-red-100">S1 Sistem Informasi · Telkom University Jakarta</div>
           </div>
         </div>
@@ -107,7 +108,7 @@ export default function LoginPage() {
               {/* Tautan biasa, bukan fetch: alur OIDC memakai redirect browser penuh ke Microsoft. */}
               <a
                 href="/api/auth/sso/login"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-center text-sm font-medium text-gray-800 shadow-sm transition hover:bg-gray-50"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-center text-sm font-medium text-gray-800 shadow-sm transition hover:bg-gray-50"
               >
                 <MicrosoftMark />
                 Masuk dengan akun Telkom University
@@ -128,7 +129,7 @@ export default function LoginPage() {
               autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100"
             />
           </label>
 
@@ -140,14 +141,14 @@ export default function LoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100"
             />
           </label>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-red-700 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-red-800 disabled:opacity-60"
+            className="min-h-[44px] w-full rounded-xl bg-red-700 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-red-800 disabled:opacity-60"
           >
             {submitting ? "Memproses..." : "Masuk"}
           </button>

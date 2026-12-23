@@ -1,5 +1,5 @@
 export type Role = { code: string; name: string };
-export type User = { id: number; email: string; full_name: string; role: Role; local_login?: boolean };
+export type User = { id: number; email: string; full_name: string; role: Role; local_login?: boolean; tour_done?: boolean };
 
 // Same-origin lewat Nginx, jadi cookie httpOnly ikut terkirim tanpa konfigurasi CORS.
 async function request(path: string, init?: RequestInit): Promise<Response> {
@@ -50,4 +50,12 @@ export async function changePassword(current: string, next: string): Promise<voi
 
 export async function logout(): Promise<void> {
   await request("/api/auth/logout", { method: "POST" });
+}
+
+export async function completeTour(): Promise<void> {
+  await request("/api/auth/tour", { method: "POST" });
+}
+
+export async function resetTour(): Promise<void> {
+  await request("/api/auth/tour", { method: "DELETE" });
 }

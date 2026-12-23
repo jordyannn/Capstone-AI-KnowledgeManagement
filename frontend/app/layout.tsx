@@ -1,19 +1,24 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Asisten Akademik · AI Knowledge Management System",
-  description: "Asisten AI untuk informasi akademik dan administrasi mahasiswa S1 Sistem Informasi Telkom University Jakarta.",
-};
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
-export const viewport: Viewport = {
-  themeColor: "#b91c1c",
+export const metadata: Metadata = {
+  title: "SIAI",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id">
-      <body className="min-h-screen bg-gray-50 text-gray-900 antialiased">{children}</body>
+    <html lang="id" className={jakarta.variable}>
+      <body suppressHydrationWarning className="min-h-screen bg-[#FBFBFD] font-sans text-zinc-900 antialiased">
+        {children}
+      </body>
     </html>
   );
 }
